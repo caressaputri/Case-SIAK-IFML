@@ -1,0 +1,22 @@
+---
+# GitLab CI for a standalone thesis repository.
+# If uithesis.cls is not in the repository root, it is installed automatically via tlmgr.
+default:
+  image: docker.io/texlive/texlive:latest
+
+stages:
+  - build
+
+compile:
+  stage: build
+  script:
+    - |
+      if [ ! -f uithesis.cls ] && ! kpsewhich uithesis.cls > /dev/null 2>&1; then
+        tlmgr install uithesis
+      fi
+    - latexmk -bibtex -pdf -interaction=nonstopmode -time thesis.tex
+  artifacts:
+    name: "thesis-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - thesis.pdf
+    expire_in: 1 week

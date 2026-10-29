@@ -1,0 +1,32 @@
+\documentclass[
+  format=monograph,
+  type=Skripsi,
+  jenjang=Sarjana,
+  lang=indonesian,
+  citation=apa,
+  print=oneside,
+  spacing=semantic,
+  paragraph=indent
+]{uithesis}
+
+\input{config/settings}
+
+\bibliography{config/references}
+
+\begin{document}
+
+\makefrontmatter
+
+\input{src/01-body/bab1}
+\input{src/01-body/bab2}
+\input{src/01-body/bab3}
+% \input{src/01-body/bab4}
+% \input{src/01-body/bab5}
+% \input{src/01-body/kesimpulan}
+
+\makebibliography
+
+% \appendix
+% \input{src/99-backMatter/lampiran}
+
+\end{document}
