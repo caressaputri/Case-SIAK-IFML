@@ -1,3 +1,167 @@
 \chapter{METODOLOGI PENELITIAN}
 \label{chap:bab3}
-% TODO
+
+Bab ini merinci cara penelitian dijalankan agar setiap rumusan masalah dapat dijawab dengan data yang dapat diperiksa ulang. Penelitian ini mengevaluasi integrasi variabilitas struktural dan variabilitas proses melalui studi kasus tunggal dengan beberapa unit analisis (\textit{single embedded case study}) \citep{runeson2009}. Kasusnya adalah satu SPL pada domain nyata, sedangkan unit analisisnya adalah setiap produk yang diturunkan. Studi kasus ini bersifat eksploratif dan menilai kelayakan. Hasilnya tidak dimaksudkan sebagai klaim sebab-akibat, dan generalisasinya bersifat analitis, bukan statistik. Alur penelitian terdiri atas enam tahap seperti ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Setiap tahap menghasilkan luaran yang menjadi masukan bagi tahap berikutnya, dan luaran tahap derivasi, pengujian, serta evaluasi digunakan untuk menjawab ketiga rumusan masalah pada Bab~\ref{chap:bab1}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        st/.style={draw, rounded corners, align=center, text width=3.4cm, minimum height=0.9cm, font=\scriptsize},
+        luaran/.style={draw, dashed, align=left, text width=4.6cm, minimum height=0.9cm, font=\scriptsize},
+        rq/.style={draw, rounded corners, inner sep=3pt, font=\scriptsize}]
+        \node[font=\scriptsize\bfseries] at (-3,0.9) {Tahap};
+        \node[font=\scriptsize\bfseries] at (2.3,0.9) {Luaran};
+        \node[st] (t1) at (-3,0) {1. Studi literatur};
+        \node[st] (t2) at (-3,-1.4) {2. Analisis domain studi kasus};
+        \node[st] (t3) at (-3,-2.8) {3. Pemodelan};
+        \node[st] (t4) at (-3,-4.2) {4. Derivasi dan pembangkitan kode};
+        \node[st] (t5) at (-3,-5.6) {5. Pengujian produk};
+        \node[st] (t6) at (-3,-7.0) {6. Evaluasi};
+        \node[luaran] (o1) at (2.3,0) {Landasan teori, alur masukan dan keluaran antar-\textit{tool}};
+        \node[luaran] (o2) at (2.3,-1.4) {Daftar fitur, entitas domain, variasi alur, dan \textit{oracle} urutan};
+        \node[luaran] (o3) at (2.3,-2.8) {\textit{Feature model}, model UML-DOP, model varBPMN, dan berkas pemetaan};
+        \node[luaran] (o4) at (2.3,-4.2) {Produk yang berjalan dan log intervensi manual};
+        \node[luaran] (o5) at (2.3,-5.6) {Kasus uji dan hasil eksekusinya, matriks lintas produk};
+        \node[luaran] (o6) at (2.3,-7.0) {Jawaban rumusan masalah 1 sampai 3};
+        \foreach \i in {1,...,6} {\draw[->] (t\i) -- (o\i);}
+        \draw[->] (t1) -- (t2); \draw[->] (t2) -- (t3); \draw[->] (t3) -- (t4);
+        \draw[->] (t4) -- (t5); \draw[->] (t5) -- (t6);
+        \node[rq, anchor=west] (r1) at (5.4,-4.2) {Rumusan masalah 1 dan 2};
+        \node[rq, anchor=west] (r3) at (5.4,-5.6) {Rumusan masalah 3};
+        \draw[->] (o4.east) -- (r1.west);
+        \draw[->] (o5.east) -- (r3.west);
+    \end{tikzpicture}
+    \caption{Alur penelitian beserta luaran setiap tahap}
+    \label{fig:alur-penelitian}
+\end{figure}
+
+\section{Studi Literatur}
+
+Studi literatur dilakukan untuk membangun landasan teori dan memahami \textit{tool} yang digunakan. Kajian mencakup SPLE dan \textit{feature model}, DOP beserta VMJ dan WinVMJ, profil UML-DOP, BPMN dan variabilitas proses, transformasi ATL, pembangkitan kode dari BPMN, serta pengujian berbasis BPMN. Selain literatur, dikaji pula dokumentasi PRICES-IDE \citep{pricesmanual} serta kode sumber \textit{plugin} derivasi varBPMN dan BPMN to WinVMJ \citep{bpmnwinvmjrepo}. Luaran tahap ini adalah pemahaman tentang bagaimana keluaran setiap \textit{tool} menjadi masukan bagi \textit{tool} berikutnya.
+
+\section{Analisis Domain Studi Kasus}
+
+\subsection{Kriteria Pemilihan Studi Kasus}
+
+Studi kasus dipilih dengan empat kriteria berikut:
+
+\begin{enumerate}
+    \item \textbf{Nyata}: variasi alurnya bersumber dari regulasi atau praktik yang terdokumentasi, bukan rekaan peneliti.
+    \item \textbf{Memuat kedua jenis variabilitas}: fitur yang berbeda memerlukan entitas domain yang berbeda, dan aktivitas prosesnya dapat bersifat opsional atau berbeda urutan.
+    \item \textbf{Dapat dikelola}: ukurannya cukup kecil sehingga setiap produk terpilih dapat diturunkan dan diuji secara lengkap dalam satu penelitian.
+    \item \textbf{Dapat direplikasi}: sumber domainnya dapat diakses publik.
+\end{enumerate}
+
+Studi kasus yang digunakan adalah fitur pembayaran dan pengisian rencana studi pada sistem informasi akademik. Pemenuhan keempat kriteria oleh studi kasus tersebut dijelaskan pada Bab~4. Konsekuensi kriteria ketiga adalah jumlah fitur yang kecil, sehingga hasil penelitian ini menunjukkan kelayakan pada skala tersebut dan tidak dimaksudkan untuk menilai skalabilitas.
+
+\subsection{Identifikasi Variabilitas dan \textit{Oracle} Urutan}
+
+Regulasi dan praktik domain dianalisis untuk menentukan \textit{commonality} dan \textit{variability}-nya. Bila tersedia, entitas domain juga diselaraskan dengan model SPL yang sudah ada pada domain yang sama. Dari sumber domain yang sama, disusun tabel urutan yang diharapkan untuk setiap varian alur sebelum model proses dibuat. Tabel ini berfungsi sebagai \textit{oracle} yang tidak berasal dari model BPMN, sehingga kesalahan pada model dapat terdeteksi saat pengujian. Luaran tahap ini adalah daftar fitur, daftar entitas domain, variasi alur proses, dan tabel \textit{oracle} urutan.
+
+\section{Pemodelan}
+
+Berdasarkan hasil analisis domain, disusun tiga model yang saling terhubung:
+
+\begin{enumerate}
+    \item \textbf{\textit{Feature model}} dalam UVL yang dikelola dengan FeatureIDE. Model ini menjadi acuan bersama bagi variabilitas struktural dan variabilitas proses.
+    \item \textbf{Model UML-DOP} yang memodelkan entitas domain sebagai \textit{core module} dan perilaku yang berbeda antarfitur sebagai \textit{delta module}. Model ini dibangkitkan menjadi modul WinVMJ, lalu setiap modul dipetakan ke fitur yang memerlukannya pada berkas \texttt{feature\_to\_module.json}.
+    \item \textbf{Model varBPMN} yang memodelkan alur proses beserta anotasi variabilitasnya. Nilai anotasi untuk setiap fitur dituliskan pada berkas JSON pemetaan fitur ke varBPMN.
+\end{enumerate}
+
+Ketiga model harus memenuhi dua aturan konsistensi. Aturan pertama berlaku pada tingkat SPL: setiap fitur yang memengaruhi proses memiliki berkas pemetaan varBPMN, setiap fitur yang memerlukan entitas domain memiliki entri pada \texttt{feature\_to\_module.json}, dan setiap identitas elemen yang dirujuk berkas pemetaan varBPMN ada pada model varBPMN. Aturan kedua berlaku pada setiap produk yang dievaluasi: setiap \textit{task} yang tersisa pada BPMN turunan didukung oleh modul yang ikut tersusun pada produk tersebut, yaitu terdapat modul yang memuat entitas domain yang diperlukan \textit{task} itu beserta operasi yang namanya sama dengan nama \textit{endpoint} \textit{task} tersebut. Kesamaan nama ini memudahkan penelusuran dari \textit{task} ke operasi domain yang dipanggilnya. Pemeriksaannya dilakukan secara manual dengan membandingkan daftar \textit{task} pada BPMN turunan dengan daftar modul dan operasi produk.
+
+\subsection{Aturan Pemilihan Konfigurasi}
+
+Jumlah konfigurasi valid dihitung dengan FeatureIDE. Dari seluruh konfigurasi valid, dipilih sebagian konfigurasi dengan aturan sebagai berikut:
+
+\begin{enumerate}
+    \item Setiap fitur yang mengatur urutan proses dipilih oleh setidaknya satu produk, sehingga setiap varian urutan terwakili.
+    \item Setiap modul, baik \textit{core module} maupun \textit{delta module}, tersusun pada setidaknya satu produk.
+    \item Setiap aktivitas opsional disertakan pada setidaknya satu produk dan dilewati pada setidaknya satu produk lain.
+\end{enumerate}
+
+Aturan pertama menjamin bahwa setiap fitur yang mengubah urutan aktivitas terwakili, sedangkan aturan ketiga menjamin bahwa anotasi \textit{include} dan \textit{skip} sama-sama dievaluasi. \citet{halin2019} menunjukkan bahwa pengujian seluruh konfigurasi layak dilakukan bila ruang konfigurasinya kecil. Penelitian ini tetap memilih sebagian konfigurasi karena setiap produk diturunkan melalui antarmuka PRICES-IDE dan dapat memerlukan perbaikan manual. Oleh karena itu, setiap konfigurasi yang tidak dipilih dilaporkan beserta alasannya, termasuk konfigurasi yang valid menurut \textit{feature model} tetapi diperkirakan tidak dapat dikompilasi atau tidak dapat menyelesaikan prosesnya. Konsistensi model dan perilaku pada konfigurasi tersebut tidak dievaluasi dan dicatat sebagai keterbatasan.
+
+\section{Derivasi dan Pembangkitan Kode Produk}
+
+Sebelum derivasi per produk, model UML-DOP dibangkitkan sekali menjadi modul WinVMJ pada tingkat SPL. Badan operasi domain pada modul tersebut masih berupa kerangka kosong, sehingga logika bisnis yang diperlukan untuk menjalankan alur diisi secara manual dan dicatat sebagai intervensi. Data awal berupa berkas SQL juga disiapkan sekali pada direktori \texttt{sql/} proyek karena tidak dibangkitkan oleh \textit{tool}, sehingga ikut disalin ke setiap produk saat kompilasi. Penyiapan data awal ini juga dicatat sebagai intervensi. Untuk setiap konfigurasi terpilih, prosedur pada Gambar~\ref{fig:prosedur-derivasi} kemudian dijalankan melalui antarmuka PRICES-IDE. Setiap kendala yang memerlukan perubahan manual, termasuk penyesuaian versi pustaka pada berkas \textit{build} produk, dicatat dalam log intervensi beserta gejala, akar masalah, berkas yang diubah, dan cara penanganannya. Perubahan tersebut kemudian diklasifikasikan menurut \textit{tool} penyebabnya.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        st/.style={draw, rounded corners, align=center, text width=3.2cm, minimum height=0.9cm, font=\scriptsize},
+        lg/.style={draw, align=center, text width=3.2cm, minimum height=0.9cm, font=\scriptsize, fill=gray!15}]
+        \node[st] (a) at (0,0) {Pilih konfigurasi produk (FeatureIDE)};
+        \node[st] (b) at (0,-1.4) {Derivasi varBPMN menjadi BPMN turunan (ATL)};
+        \node[st] (c) at (0,-2.8) {Susun modul produk (\textit{Set As Current Configuration})};
+        \node[st] (d) at (0,-4.2) {Bangkitkan \textit{resource} proses (BPMN to WinVMJ)};
+        \node[st] (e) at (0,-5.6) {Kompilasi produk (WinVMJ Composer)};
+        \node[st] (f) at (0,-7.0) {Jalankan produk dengan PostgreSQL dan data awal};
+        \draw (3.6,-6.3) -- (4.2,-5.95) -- (4.8,-6.3) -- (4.2,-6.65) -- cycle;
+        \node[font=\scriptsize] at (4.2,-6.3) {?};
+        \node[lg] (g) at (4.2,-3.5) {Perbaikan manual dan pencatatan pada log intervensi};
+        \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+        \draw[->] (d) -- (e); \draw[->] (e) -- (f);
+        \draw[->] (e.east) -- (3.6,-5.6) -- (3.6,-6.3);
+        \draw[->] (f.east) -- (4.2,-7.0) -- (4.2,-6.65);
+        \draw[->] (4.2,-5.95) -- node[right, font=\scriptsize] {gagal} (g.south);
+        \draw[->] (g.north) |- node[right, pos=0.3, font=\scriptsize] {ulangi dari langkah terkait} (b.east);
+        \draw[->] (4.8,-6.3) -- (5.4,-6.3) node[right, font=\scriptsize] {berhasil: lanjut ke pengujian};
+    \end{tikzpicture}
+    \caption{Prosedur derivasi per produk beserta pencatatan intervensi manual}
+    \label{fig:prosedur-derivasi}
+\end{figure}
+
+\section{Pengujian Produk}
+
+Rancangan pengujian ditunjukkan pada Gambar~\ref{fig:rancangan-pengujian}. Kasus uji proses dibangkitkan dari BPMN turunan setiap produk menggunakan \textit{plugin} pembangkit kasus uji yang dikembangkan sebagai bagian dari penelitian ini. \textit{Plugin} ini mengenumerasi jalur dari \textit{start event} ke \textit{end event}, lalu membangkitkan kelas uji JUnit 5 yang memanggil \textit{method endpoint} pada kelas \textit{resource} proses produk yang telah dikompilasi secara langsung, tanpa melalui \textit{server} HTTP. \textit{Endpoint} dipanggil berdasarkan namanya, sehingga kelas uji yang sama dapat dijalankan terhadap produk lain, dan \textit{endpoint} yang tidak tersedia tercatat sebagai hasil uji, bukan sebagai galat kompilasi. Implementasi \textit{plugin} dijelaskan pada Bab~4. Kasus uji dikelompokkan ke dalam empat kategori:
+
+\begin{enumerate}
+    \item \textbf{\textit{Happy path}}: seluruh \textit{task} dijalankan sesuai urutan pada BPMN turunan, dan setiap langkah harus berhasil.
+    \item \textbf{Pelanggaran prasyarat}: suatu \textit{task} dipanggil sebelum prasyaratnya dijalankan, dan setiap panggilan tersebut harus ditolak.
+    \item \textbf{Urutan produk lain}: urutan milik produk lain yang memilih fitur urutan berbeda dijalankan, dan setiap panggilan yang melanggar urutan produk yang diuji harus ditolak.
+    \item \textbf{\textit{Edge case}}: \textit{payload} kosong pada \textit{task} pertama harus tetap menghasilkan identitas proses; identitas proses kosong atau tidak dikenal harus ditolak; metode HTTP selain POST tidak boleh menimbulkan \textit{exception}; dan langkah pada satu proses tidak boleh memengaruhi proses lain.
+\end{enumerate}
+
+Keempat kategori dibangkitkan oleh \textit{plugin}. Untuk kategori 3, \textit{plugin} membaca BPMN turunan produk lain yang didaftarkan pada berkas pemetaan, lalu urutan yang identik dengan urutan produk yang diuji tidak dibangkitkan karena tidak dapat membedakan produk. Kasus uji pelanggaran prasyarat disusun dari urutan aktivitas pada jalur, sehingga hanya digunakan apabila aktivitas pada BPMN turunan tersusun berurutan tanpa cabang paralel. Sebelum dijalankan, urutan pada kasus uji \textit{happy path} dibandingkan dengan tabel \textit{oracle} urutan dari tahap analisis domain. Ketidaksesuaian pada tahap ini mengindikasikan kesalahan sebelum tahap pembangkitan kode, yaitu pada model varBPMN, berkas pemetaannya, atau derivasinya.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        b/.style={draw, rounded corners, align=center, text width=2.9cm, minimum height=0.9cm, font=\scriptsize}]
+        \node[b] (dom) at (-4.5,0) {Sumber domain (regulasi, praktik)};
+        \node[b] (or) at (-4.5,-1.8) {Tabel \textit{oracle} urutan};
+        \node[b] (bp) at (0,0) {BPMN turunan};
+        \node[b] (gen) at (0,-1.8) {Pembangkit kasus uji};
+        \node[b] (tc) at (0,-3.6) {Kasus uji kategori 1--4};
+        \node[b] (prod) at (4.5,-3.6) {Kode produk hasil kompilasi};
+        \node[b] (res) at (0,-5.4) {Hasil uji per produk dan matriks lintas produk};
+        \draw[->] (dom) -- (or);
+        \draw[->] (bp) -- (gen);
+        \draw[->] (gen) -- (tc);
+        \draw[->, dashed] (or) |- node[below, pos=0.75, font=\scriptsize] {dibandingkan} (tc.west);
+        \draw[->] (tc) -- node[above, font=\scriptsize] {dijalankan} (prod);
+        \draw[->] (prod) |- (res);
+        \draw[->] (tc) -- (res);
+    \end{tikzpicture}
+    \caption{Rancangan pengujian dengan \textit{oracle} yang independen dari model proses}
+    \label{fig:rancangan-pengujian}
+\end{figure}
+
+Untuk menilai daya beda pengujian, yaitu kemampuannya membedakan urutan proses antarproduk, hasil kasus uji \textit{happy path} dan kategori 3 setiap produk disusun sebagai matriks lintas produk. Baris matriks adalah produk asal urutan, sedangkan kolomnya adalah produk yang diuji. Sel diagonal diisi hasil \textit{happy path}, dan sel di luar diagonal diisi hasil menjalankan urutan produk baris pada produk kolom tanpa mengubah urutan langkahnya. Setiap sel memuat hasil yang diharapkan menurut \textit{oracle} dan hasil yang teramati. Setiap penolakan dicatat beserta alasannya, yaitu (a) ditolak oleh pemeriksaan urutan atau (b) ditolak karena \textit{endpoint} tidak tersedia pada produk tersebut. Hanya alasan (a) yang dihitung sebagai bukti penegakan urutan. Pengujian dinyatakan memiliki daya beda apabila sel diagonal berhasil, sel di luar diagonal untuk pasangan produk yang memilih fitur urutan berbeda ditolak dengan alasan (a), dan sel lainnya sesuai dengan hasil yang diharapkan.
+
+Selain pengujian proses, \textit{endpoint} CRUD setiap modul dipanggil melalui HTTP dengan siklus simpan, baca, ubah, dan hapus, menggunakan akun dari data awal untuk \textit{endpoint} yang memerlukan autentikasi, sebagai bukti bahwa produk dapat dijalankan (kriteria keberhasilan kompilasi dan eksekusi pada Subbab~\ref{sec:evaluasi-hasil}). Panggilan tersebut disusun sebagai koleksi Postman beserta asersinya agar dapat dijalankan ulang.
+
+\section{Evaluasi Hasil}
+\label{sec:evaluasi-hasil}
+
+Evaluasi dilakukan terhadap setiap produk terpilih dengan empat kriteria berikut:
+
+\begin{enumerate}
+    \item \textbf{Kebenaran sintaksis BPMN turunan}: BPMN turunan lolos validasi BPMN2 Modeler tanpa \textit{error} \citep{mens2006}.
+    \item \textbf{Kebenaran struktural BPMN turunan}: BPMN turunan memiliki satu \textit{start event} dan setidaknya satu \textit{end event}, setiap aktivitas terhubung, dan setiap jalur dari \textit{start event} mencapai \textit{end event} \citep{larosa2017, britodias2019}. Urutan aktivitasnya sesuai dengan tabel \textit{oracle} urutan, dan setiap \textit{task} didukung oleh modul produk.
+    \item \textbf{Keberhasilan kompilasi dan eksekusi}: produk dapat dikompilasi, dijalankan, dan melayani siklus CRUD setiap modulnya.
+    \item \textbf{Kesesuaian perilaku produk}: seluruh kasus uji \textit{happy path} berhasil, seluruh panggilan yang melanggar urutan ditolak, kasus uji \textit{edge case} memberikan hasil sesuai harapan, dan matriks lintas produk menunjukkan daya beda.
+\end{enumerate}
+
+Rumusan masalah pertama dijawab dengan kriteria pertama sampai ketiga, rumusan masalah kedua dengan jumlah dan jenis intervensi manual yang tercatat selama derivasi, dan rumusan masalah ketiga dengan kriteria keempat.
