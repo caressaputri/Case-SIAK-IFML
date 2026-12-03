@@ -5,6 +5,7 @@ import Brand from "../Brand";
 import NavbarItem from "./NavbarItem";
 import useNavigation from "./useNavigation";
 import useAuth from "@/commons/auth";
+import useAkun from "@/commons/hooks/useAkun";
 import { Icon } from "@/icons"
 import loadPlugin from "@/pluginLoader";
 
@@ -16,6 +17,7 @@ const Navbar = React.memo(function Navbar() {
   const { checkPermission } = useAuth();
   const { handleLogout, isAuthenticated, isNotAuthPage, navbarMenus } =
     useNavigation();
+  const akun = useAkun();
 
   return (
     <nav className="sticky top-0 navbar justify-between w-full py-0 px-4 bg-primary text-primary-content z-20 shadow-xl">
@@ -35,6 +37,11 @@ const Navbar = React.memo(function Navbar() {
             </Link>
           )}
         </div>
+      )}
+      {isAuthenticated && akun?.nama && (
+        <span className="hidden lg:inline-flex items-center ml-auto mr-2 text-sm font-semibold">
+          {akun.nama} ({akun.npm || akun.nip || akun.peran})
+        </span>
       )}
       {isAuthenticated && (
         <button

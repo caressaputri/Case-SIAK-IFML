@@ -64,7 +64,7 @@ useEffect(() => {
 		singularName={"IRS"}
 		isLoading={isLoading.isiIRS}
 	>
-		{dataMahasiswa?.bolehIsiIrs === false ? (<div role="alert" className="alert alert-warning">{dataMahasiswa.alasanIrs}</div>) : pilihanKelas && dataMahasiswa ? 
+		{dataMahasiswa?.bolehIsiIrs === false ? (<div role="alert" className="alert alert-warning">{dataMahasiswa.peran === "MAHASISWA" ? "Menunggu pembayaran. " : ""}{dataMahasiswa.alasanIrs}</div>) : pilihanKelas && dataMahasiswa ? 
 		(<>
 		 <FormIsiIRS
 			{...{ 
@@ -81,7 +81,7 @@ useEffect(() => {
 	isCorrelatedWithAnotherComponent={false}
 >
 	<DataMahasiswa {...{ data : { ...dataMahasiswa }}} />
-	<p className="text-sm mt-2">Status UKT: {dataMahasiswa?.statusUkt ?? "-"} | Dosen PA: {dataMahasiswa?.dosenPa ?? "-"}</p>
+	{dataMahasiswa?.peran === "MAHASISWA" && <p className="text-sm mt-2">Tahun Ajaran {dataMahasiswa.tahunAjaran} - Semester {dataMahasiswa.semester} | Status UKT: {dataMahasiswa.statusUkt ?? "-"} | Dosen PA: {dataMahasiswa.dosenPa ?? "-"}</p>}
 </Layouts.DetailContainerLayout>
 
 	</Layouts.ViewContainerLayout>

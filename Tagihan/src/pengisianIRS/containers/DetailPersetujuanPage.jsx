@@ -7,6 +7,7 @@ import { useParams } from "@/commons/hooks/useParams"
 import { HeaderContext } from "@/commons/components"
 
 import DetailPersetujuan from '../components/DetailPersetujuan'
+import DaftarKelasIRS from '../components/DaftarKelasIRS'
 import getDetailPersetujuan from '../services/getDetailPersetujuan'
 
 const DetailPersetujuanPage = props => {
@@ -51,7 +52,9 @@ useEffect(() => {
 	isLoading={isLoading.detailPersetujuan}
 	isCorrelatedWithAnotherComponent={false}
 >
+	{detailPersetujuan && detailPersetujuan.bolehDiproses === false && (<div role="alert" className="alert alert-warning mb-2">{detailPersetujuan.keteranganStatus}. Tombol Setujui dan Tolak tidak aktif.</div>)}
 	<DetailPersetujuan {...{ data : { ...detailPersetujuan }}} />
+	<DaftarKelasIRS daftarKelas={detailPersetujuan?.daftarKelas} />
 </Layouts.DetailContainerLayout>
 
 	</Layouts.ViewContainerLayout>

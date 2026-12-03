@@ -9,6 +9,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from '@/commons/auth';
 import MataTable from "../components/MataTable";
 import getListMataKuliah from '../services/getListMataKuliah'
+import useAkun from '@/commons/hooks/useAkun'
 
 const TableMataKuliahPage = props => {
   const { checkPermission } = useAuth();
@@ -24,6 +25,12 @@ const TableMataKuliahPage = props => {
 
 
 const [listMataKuliah, setListMataKuliah] = useState()
+const akun = useAkun()
+const mahasiswa = akun?.peran === "MAHASISWA"
+const dosen = akun?.peran === "DOSEN"
+const menungguPembayaran = mahasiswa && akun.bolehIsiIrs === false
+const daftarTerm = [...new Set((listMataKuliah || []).map((k) => k.term))].sort((a, b) => a - b)
+const kurikulum = [...new Set((listMataKuliah || []).map((k) => k.kurikulum))].join(", ")
 
 
 
@@ -47,29 +54,48 @@ useEffect(() => {
 		buttons={
 			<>
 			<Layouts.ViewContainerButtonLayout>
+			  	{mahasiswa && (menungguPembayaran ? (
+			  	<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary" disabled>
+			  		  Isi IRS
+			  		</Button>
+			  	) : (
 			  	<Link to={`/irs/tambah
 			  	`}>
 			  		<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary">
 			  		  Isi IRS
 			  		</Button>
 			  	</Link>
+			  	))}
+			  	{mahasiswa && (
 			  	<Link to={`/irs/ringkasan
 			  	`}>
 			  		<Button id="_F3ffzLZsEfG-v_SjnFPC1a" className="p-2" variant="primary">
 			  		  Ringkasan IRS
 			  		</Button>
 			  	</Link>
+			  	)}
+			  	{dosen && (
 			  	<Link to={`/irs/persetujuan
 			  	`}>
 			  		<Button id="_kOKpendTEfG-v_SjnFPC1a" className="p-2" variant="primary">
 			  		  Persetujuan IRS
 			  		</Button>
 			  	</Link>
+			  	)}
 			
 			  </Layouts.ViewContainerButtonLayout>
 			</>
 		}
 	>
+{akun && (
+	<div className="mb-4">
+		<div className="font-semibold">Tahun Ajaran {akun.tahunAjaran} - Semester {akun.semester}{mahasiswa && kurikulum ? ` | Kurikulum ${kurikulum}` : ""}</div>
+		{mahasiswa && <div className="text-sm">Status UKT: {akun.statusUkt}</div>}
+	</div>
+)}
+{menungguPembayaran ? (
+	<div role="alert" className="alert alert-warning">Menunggu pembayaran. {akun.alasanIrs}</div>
+) : daftarTerm.length === 0 ? (
 <Layouts.ListContainerTableLayout
 	title={"Table Mata Kuliah"}
 	singularName={"Mata"}
@@ -78,9 +104,21 @@ useEffect(() => {
 >
 	<MataTable
 		listMataKuliah={listMataKuliah}
-		
 	/>
 </Layouts.ListContainerTableLayout>
+) : daftarTerm.map((term) => (
+<Layouts.ListContainerTableLayout
+	key={term}
+	title={`Mata Kuliah Semester ${term}`}
+	singularName={"Mata"}
+	items={[listMataKuliah.filter((k) => k.term === term)]}
+	isLoading={isLoading.tableMataKuliah}
+>
+	<MataTable
+		listMataKuliah={listMataKuliah.filter((k) => k.term === term)}
+	/>
+</Layouts.ListContainerTableLayout>
+))}
 
 	</Layouts.ViewContainerLayout>
   )

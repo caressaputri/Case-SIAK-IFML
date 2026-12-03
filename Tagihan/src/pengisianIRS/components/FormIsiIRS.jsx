@@ -17,7 +17,7 @@ import {
   findAllowedPermission,
 } from "@/commons/constants/allowedPermission";
 import cleanFormData from "@/commons/utils/cleanFormData";
-import saveKelasMahasiswa from '../services/saveKelasMahasiswa'
+import saveKelasMahasiswa from '../services/ubahKelasMahasiswa'
 import { notifyError, notifySuccess} from "@/commons/utils/toaster";
 import * as Layouts from "@/commons/layouts";
 import PilihKelasField from "./PilihKelasField";
@@ -42,7 +42,7 @@ const FormIsiIRS = ({
     })
     .then(({ data: { data } }) => {
       navigate(`/irs/ringkasan`)
-  	notifySuccess(`Save Kelas Mahasiswa berhasil!`);
+  	notifySuccess(`IRS berhasil disimpan`);
     })
     .catch((error) => {
       console.error(error);

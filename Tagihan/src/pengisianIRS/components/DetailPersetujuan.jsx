@@ -47,6 +47,30 @@ const DetailPersetujuan = ({ data }) => {
                   featureName: "status",
                 }
         ,        {
+            id: "semester",
+            condition: "",
+            label: "Semester",
+            featureName: "periode",
+          }
+  ,        {
+            id: "keterangan",
+            condition: "",
+            label: "Keterangan",
+            featureName: "keteranganStatus",
+          }
+  ,        {
+            id: "statusUKT",
+            condition: "",
+            label: "Status UKT",
+            featureName: "statusUkt",
+          }
+  ,        {
+            id: "dosenPA",
+            condition: "",
+            label: "Dosen PA",
+            featureName: "dosenPa",
+          }
+  ,        {
                   id: "totalSKS",
                   condition: "",
                   label: "Total SKS",
@@ -64,6 +88,7 @@ const DetailPersetujuan = ({ data }) => {
           <Button
             id="_zwTkzrI7EfG-v_SjnFPC1a"
             variant="secondary"
+            disabled={!data.bolehDiproses}
             onClick={() => setujui()}
           >
             Setujui
@@ -72,6 +97,7 @@ const DetailPersetujuan = ({ data }) => {
           <Button
           id="_9wxhRmFSEfG-v_SjnFPC1a"
           variant="secondary"
+          disabled={!data.bolehDiproses}
           onClick={() => tolak()}
         >
           Tolak

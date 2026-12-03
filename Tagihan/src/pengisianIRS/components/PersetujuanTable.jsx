@@ -45,6 +45,13 @@ const PersetujuanTable = ({ listPersetujuan,
             editable: false
           }
   ,        {
+            id: "semester",
+            condition: "",
+            label: "Semester",
+            featureName: "periode",
+            editable: false
+          }
+  ,        {
             id: "totalSKS",
             condition: "",
             label: "Total SKS",

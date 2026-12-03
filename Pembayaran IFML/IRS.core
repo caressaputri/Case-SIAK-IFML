@@ -14,7 +14,7 @@
           <outInteractionFlows xsi:type="core:NavigationFlow" id="_hvHtZvRcEfG-v_SjnFPC1a" targetInteractionFlowElement="//@interactionFlowModel/@interactionFlowModelElements.0/@interactionFlowModelElement.6"/>
         </viewElementEvents>
         <viewElements xsi:type="ext:List" id="_iaOSMOGzEfGIXdw6TcAYcQ" name="Table Mata Kuliah">
-          <viewComponentParts xsi:type="core:DataBinding" id="_jsfyYOGzEfGIXdw6TcAYcQ" name="List Mata Kuliah" uniformResourceIdentifier="call/kelas/list">
+          <viewComponentParts xsi:type="core:DataBinding" id="_jsfyYOGzEfGIXdw6TcAYcQ" name="List Mata Kuliah" uniformResourceIdentifier="call/kelasmahasiswa/pilihan">
             <subViewComponentParts xsi:type="core:VisualizationAttribute" id="_Lt_8cOG0EfGIXdw6TcAYcQ" name="Nama Kelas" featureConcept="//@domainModel/@domainElements.84"/>
             <subViewComponentParts xsi:type="core:VisualizationAttribute" id="_V7cn4OG0EfGIXdw6TcAYcQ" name="Kapasitas" featureConcept="//@domainModel/@domainElements.85"/>
           </viewComponentParts>
@@ -54,7 +54,7 @@
           <viewElementEvents xsi:type="ext:OnSubmitEvent" id="_493BwOG0EfGIXdw6TcAYcQ" name="Save">
             <outInteractionFlows xsi:type="core:NavigationFlow" id="_UikXIOG5EfGIXdw6TcAYcQ" targetInteractionFlowElement="//@interactionFlowModel/@interactionFlowModelElements.0/@interactionFlowModelElement.2"/>
           </viewElementEvents>
-          <viewComponentParts xsi:type="core:DataBinding" id="_SYOUaLwUEfG-v_SjnFPC1a" name="Pilihan Kelas" uniformResourceIdentifier="call/kelas/list">
+          <viewComponentParts xsi:type="core:DataBinding" id="_SYOUaLwUEfG-v_SjnFPC1a" name="Pilihan Kelas" uniformResourceIdentifier="call/kelasmahasiswa/pilihan">
             <subViewComponentParts xsi:type="ext:SelectionField" id="_47Mjy8DHEfG-v_SjnFPC1a" name="Kelas" isMultiSelection="true">
               <subViewComponentParts xsi:type="ext:IFMLSlot" id="_kEHxfPzFEfG-v_SjnFPC1a" name="kelasimpl" direction="out">
                 <annotations text="Required"/>
@@ -74,7 +74,7 @@
         <annotations text="/irs/:id"/>
         <viewElements xsi:type="ext:Details" id="_xsUJ4lUfEfG-v_SjnFPC1a" name="Detail IRS">
           <parameters id="_8CDF9lI4EfG-v_SjnFPC1a" name="id" direction="in"/>
-          <viewElementEvents id="_7Oqtm03HEfG-v_SjnFPC1a" name="Tambah Kelas">
+          <viewElementEvents id="_7Oqtm03HEfG-v_SjnFPC1a" name="Edit IRS">
             <outInteractionFlows xsi:type="core:NavigationFlow" id="_bXMApVXXEfG-v_SjnFPC1a" targetInteractionFlowElement="//@interactionFlowModel/@interactionFlowModelElements.0/@interactionFlowModelElement.3"/>
           </viewElementEvents>
           <viewElementEvents id="_Mx_P7gH3EfG-v_SjnFPC1a" name="Hapus">
