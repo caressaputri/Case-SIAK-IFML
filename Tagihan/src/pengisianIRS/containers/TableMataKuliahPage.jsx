@@ -10,6 +10,7 @@ import { useAuth } from '@/commons/auth';
 import MataTable from "../components/MataTable";
 import getListMataKuliah from '../services/getListMataKuliah'
 import useAkun from '@/commons/hooks/useAkun'
+import { rapikanStatus } from '@/commons/utils/tampilan'
 
 const TableMataKuliahPage = props => {
   const { checkPermission } = useAuth();
@@ -89,8 +90,8 @@ useEffect(() => {
 	>
 {akun && (
 	<div className="mb-4">
-		<div className="font-semibold">Tahun Ajaran {akun.tahunAjaran} - Semester {akun.semester}{mahasiswa && kurikulum ? ` | Kurikulum ${kurikulum}` : ""}</div>
-		{mahasiswa && <div className="text-sm">Status UKT: {akun.statusUkt}</div>}
+		<div className="font-semibold">Tahun Ajaran {akun.periode}{mahasiswa && kurikulum ? ` | Kurikulum ${kurikulum}` : ""}</div>
+		{mahasiswa && <div className="text-sm">Status UKT: {rapikanStatus(akun.statusUkt)}</div>}
 	</div>
 )}
 {menungguPembayaran ? (

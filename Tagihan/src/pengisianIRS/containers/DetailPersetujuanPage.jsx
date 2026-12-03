@@ -8,6 +8,8 @@ import { HeaderContext } from "@/commons/components"
 
 import DetailPersetujuan from '../components/DetailPersetujuan'
 import DaftarKelasIRS from '../components/DaftarKelasIRS'
+import { rapikan } from '@/commons/utils/tampilan'
+import useAkun from '@/commons/hooks/useAkun'
 import getDetailPersetujuan from '../services/getDetailPersetujuan'
 
 const DetailPersetujuanPage = props => {
@@ -24,6 +26,8 @@ const DetailPersetujuanPage = props => {
 
 
 const [detailPersetujuan, setDetailPersetujuan] = useState()
+const akun = useAkun()
+const khususDosen = akun?.peran === "DOSEN"
 useEffect(() => {
 		const fetchData = async () => {
 			try {
@@ -45,6 +49,7 @@ useEffect(() => {
 			</>
 		}
 	>
+{khususDosen ? (
 <Layouts.DetailContainerLayout
 	title={"Detail Persetujuan"}
 	singularName={"Persetujuan"}
@@ -53,9 +58,12 @@ useEffect(() => {
 	isCorrelatedWithAnotherComponent={false}
 >
 	{detailPersetujuan && detailPersetujuan.bolehDiproses === false && (<div role="alert" className="alert alert-warning mb-2">{detailPersetujuan.keteranganStatus}. Tombol Setujui dan Tolak tidak aktif.</div>)}
-	<DetailPersetujuan {...{ data : { ...detailPersetujuan }}} />
+	<DetailPersetujuan {...{ data : { ...rapikan(detailPersetujuan) }}} />
 	<DaftarKelasIRS daftarKelas={detailPersetujuan?.daftarKelas} />
 </Layouts.DetailContainerLayout>
+) : akun ? (
+<div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>
+) : null}
 
 	</Layouts.ViewContainerLayout>
   )

@@ -7,6 +7,7 @@ import { useParams } from "@/commons/hooks/useParams"
 import { HeaderContext } from "@/commons/components"
 
 import DetailTagihan from '../components/DetailTagihan'
+import { rapikan, rapikanDaftar } from '@/commons/utils/tampilan'
 import getDetailTagihan from '../services/getDetailTagihan'
 
 const DetailTagihanPage = props => {
@@ -51,7 +52,7 @@ useEffect(() => {
 	isLoading={isLoading.detailTagihan}
 	isCorrelatedWithAnotherComponent={false}
 >
-	<DetailTagihan {...{ data : { ...detailTagihan }}} />
+	<DetailTagihan {...{ data : { ...rapikan(detailTagihan, true) }}} />
 </Layouts.DetailContainerLayout>
 
 	</Layouts.ViewContainerLayout>

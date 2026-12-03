@@ -11,6 +11,7 @@ import getPilihanKelas from '../services/getPilihanKelas'
 import DataMahasiswa from '../components/DataMahasiswa'
 import getDataMahasiswa from '../services/getDataMahasiswa'
 import { notifyError } from '@/commons/utils/toaster'
+import { rapikanStatus } from '@/commons/utils/tampilan'
 
 const IsiIRSPage = props => {
   const [isLoading, setIsLoading] = useState({
@@ -81,7 +82,7 @@ useEffect(() => {
 	isCorrelatedWithAnotherComponent={false}
 >
 	<DataMahasiswa {...{ data : { ...dataMahasiswa }}} />
-	{dataMahasiswa?.peran === "MAHASISWA" && <p className="text-sm mt-2">Tahun Ajaran {dataMahasiswa.tahunAjaran} - Semester {dataMahasiswa.semester} | Status UKT: {dataMahasiswa.statusUkt ?? "-"} | Dosen PA: {dataMahasiswa.dosenPa ?? "-"}</p>}
+	{dataMahasiswa?.peran === "MAHASISWA" && <p className="text-sm mt-2">Tahun Ajaran {dataMahasiswa.periode} | Status UKT: {rapikanStatus(dataMahasiswa.statusUkt) ?? "-"} | Dosen PA: {dataMahasiswa.dosenPa ?? "-"}</p>}
 </Layouts.DetailContainerLayout>
 
 	</Layouts.ViewContainerLayout>

@@ -9,6 +9,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from '@/commons/auth';
 import RingkasanTable from "../components/RingkasanTable";
 import getListRingkasan from '../services/getListRingkasan'
+import { rapikan, rapikanDaftar } from '@/commons/utils/tampilan'
 
 const TableRingkasanPage = props => {
   const { checkPermission } = useAuth();
@@ -54,7 +55,7 @@ useEffect(() => {
 	isLoading={isLoading.tableRingkasan}
 >
 	<RingkasanTable
-		listRingkasan={listRingkasan}
+		listRingkasan={rapikanDaftar(listRingkasan)}
 		
 	/>
 </Layouts.ListContainerTableLayout>

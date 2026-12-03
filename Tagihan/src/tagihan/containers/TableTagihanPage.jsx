@@ -8,6 +8,7 @@ import { HeaderContext } from "@/commons/components"
 import { useNavigate } from "react-router";
 import { useAuth } from '@/commons/auth';
 import TagihanTable from "../components/TagihanTable";
+import { rapikan, rapikanDaftar } from '@/commons/utils/tampilan'
 import getListTagihan from '../services/getListTagihan'
 
 const TableTagihanPage = props => {
@@ -54,7 +55,7 @@ useEffect(() => {
 	isLoading={isLoading.tableTagihan}
 >
 	<TagihanTable
-		listTagihan={listTagihan}
+		listTagihan={rapikanDaftar(listTagihan, true)}
 		
 	/>
 </Layouts.ListContainerTableLayout>

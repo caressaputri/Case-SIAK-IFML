@@ -3,6 +3,7 @@ import axios from "axios";
 import tokenManager from "@/commons/utils/token";
 import environment from "@/commons/utils/environment";
 import useAuth from "@/commons/auth";
+import { useLocation } from "react-router";
 
 const simpanan = { token: null, waktu: 0, janji: null };
 
@@ -24,6 +25,7 @@ const ambilAkun = (token) => {
 
 const useAkun = () => {
   const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
   const [akun, setAkun] = useState(null);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ const useAkun = () => {
     return () => {
       aktif = false;
     };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, pathname]);
 
   return akun;
 };

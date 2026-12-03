@@ -8,6 +8,7 @@ import { HeaderContext } from "@/commons/components"
 
 import DetailIRS from '../components/DetailIRS'
 import DaftarKelasIRS from '../components/DaftarKelasIRS'
+import { rapikan } from '@/commons/utils/tampilan'
 import getDetailIRS from '../services/getDetailIRS'
 
 const DetailIRSPage = props => {
@@ -54,7 +55,7 @@ useEffect(() => {
 >
 	{detailIRS?.status === "MENUNGGU_PEMBAYARAN" && (<div role="alert" className="alert alert-warning mb-2">{detailIRS.keteranganStatus}</div>)}
 	{detailIRS?.bolehDiubah === false && (<div role="alert" className="alert alert-info mb-2">IRS sudah disetujui sehingga tombol Edit IRS dan Hapus tidak aktif.</div>)}
-	<DetailIRS {...{ data : { ...detailIRS }}} />
+	<DetailIRS {...{ data : { ...rapikan(detailIRS) }}} />
 	<DaftarKelasIRS daftarKelas={detailIRS?.daftarKelas} />
 </Layouts.DetailContainerLayout>
 

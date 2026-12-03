@@ -9,6 +9,8 @@ import { useNavigate } from "react-router";
 import { useAuth } from '@/commons/auth';
 import PersetujuanTable from "../components/PersetujuanTable";
 import getListPersetujuan from '../services/getListPersetujuan'
+import { rapikan, rapikanDaftar } from '@/commons/utils/tampilan'
+import useAkun from '@/commons/hooks/useAkun'
 
 const PersetujuanIRSPage = props => {
   const { checkPermission } = useAuth();
@@ -24,6 +26,8 @@ const PersetujuanIRSPage = props => {
 
 
 const [listPersetujuan, setListPersetujuan] = useState()
+const akun = useAkun()
+const khususDosen = akun?.peran === "DOSEN"
 
 useEffect(() => {
 		
@@ -47,6 +51,7 @@ useEffect(() => {
 			</>
 		}
 	>
+{khususDosen ? (
 <Layouts.ListContainerTableLayout
 	title={"Table Persetujuan"}
 	singularName={"Persetujuan"}
@@ -54,10 +59,13 @@ useEffect(() => {
 	isLoading={isLoading.tablePersetujuan}
 >
 	<PersetujuanTable
-		listPersetujuan={listPersetujuan}
+		listPersetujuan={rapikanDaftar(listPersetujuan)}
 		
 	/>
 </Layouts.ListContainerTableLayout>
+) : akun ? (
+<div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>
+) : null}
 
 	</Layouts.ViewContainerLayout>
   )
