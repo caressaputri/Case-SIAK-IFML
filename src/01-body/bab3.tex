@@ -14,7 +14,7 @@ Bab ini merinci cara penelitian dijalankan agar setiap rumusan masalah dapat dij
         \node[st] (t1) at (-3,0) {1. Studi literatur};
         \node[st] (t2) at (-3,-1.4) {2. Analisis domain studi kasus};
         \node[st] (t3) at (-3,-2.8) {3. Pemodelan};
-        \node[st] (t4) at (-3,-4.2) {4. Derivasi dan pembangkitan kode};
+        \node[st] (t4) at (-3,-4.2) {4. Derivasi dan pembuatan kode};
         \node[st] (t5) at (-3,-5.6) {5. Pengujian produk};
         \node[st] (t6) at (-3,-7.0) {6. Evaluasi};
         \node[luaran] (o1) at (2.3,0) {Landasan teori, alur masukan dan keluaran antar-\textit{tool}};
@@ -37,7 +37,7 @@ Bab ini merinci cara penelitian dijalankan agar setiap rumusan masalah dapat dij
 
 \section{Studi Literatur}
 
-Studi literatur dilakukan untuk membangun landasan teori dan memahami \textit{tool} yang digunakan. Kajian mencakup SPLE dan \textit{feature model}, DOP beserta VMJ dan WinVMJ, profil UML-DOP, BPMN dan variabilitas proses, transformasi ATL, pembangkitan kode dari BPMN, serta pengujian berbasis BPMN. Selain literatur, dikaji pula dokumentasi PRICES-IDE \citep{pricesmanual} serta kode sumber \textit{plugin} derivasi BPMN-VP dan BPMN to WinVMJ \citep{bpmnwinvmjrepo}. Luaran tahap ini adalah pemahaman tentang bagaimana keluaran setiap \textit{tool} menjadi masukan bagi \textit{tool} berikutnya.
+Studi literatur dilakukan untuk membangun landasan teori dan memahami \textit{tool} yang digunakan. Kajian mencakup SPLE dan \textit{feature model}, DOP beserta VMJ dan WinVMJ, profil UML-DOP, BPMN dan variabilitas proses, transformasi ATL, pembuatan kode dari BPMN, serta pengujian berbasis BPMN. Selain literatur, dikaji pula dokumentasi PRICES-IDE \citep{pricesmanual} serta kode sumber \textit{plugin} derivasi BPMN-VP dan BPMN to WinVMJ \citep{bpmnwinvmjrepo}. Luaran tahap ini adalah pemahaman tentang bagaimana keluaran setiap \textit{tool} menjadi masukan bagi \textit{tool} berikutnya.
 
 \section{Analisis Domain Studi Kasus}
 
@@ -64,7 +64,7 @@ Berdasarkan hasil analisis domain, disusun tiga model yang saling terhubung:
 
 \begin{enumerate}
     \item \textbf{\textit{Feature diagram}} yang disusun dengan FeatureIDE dan disimpan dalam format UVL. Diagram ini menjadi acuan bersama yang dipetakan ke variabilitas struktural dan variabilitas proses.
-    \item \textbf{Diagram UML-DOP} yang memodelkan entitas domain sebagai \textit{core module} dan perilaku yang berbeda antarfitur sebagai \textit{delta module}. Diagram ini dibangkitkan menjadi modul WinVMJ, lalu setiap modul dipetakan ke fitur yang memerlukannya pada berkas \texttt{feature\_to\_module.json}.
+    \item \textbf{Diagram UML-DOP} yang memodelkan entitas domain sebagai \textit{core module} dan perilaku yang berbeda antarfitur sebagai \textit{delta module}. Diagram ini dihasilkan menjadi modul WinVMJ, lalu setiap modul dipetakan ke fitur yang memerlukannya pada berkas \texttt{feature\_to\_module.json}.
     \item \textbf{Diagram BPMN-VP} yang memodelkan alur proses beserta anotasi variabilitasnya. Nilai anotasi untuk setiap fitur dituliskan pada berkas JSON pemetaan fitur ke BPMN-VP.
 \end{enumerate}
 
@@ -82,9 +82,9 @@ Jumlah konfigurasi valid dihitung dengan FeatureIDE. Dari seluruh konfigurasi va
 
 Aturan pertama menjamin bahwa setiap fitur yang mengubah urutan aktivitas terwakili, sedangkan aturan ketiga menjamin bahwa anotasi \textit{include} dan \textit{skip} sama-sama dievaluasi. \citet{halin2019} menunjukkan bahwa pengujian seluruh konfigurasi layak dilakukan bila ruang konfigurasinya kecil. Penelitian ini tetap memilih sebagian konfigurasi karena setiap produk dihasilkan melalui antarmuka PRICES-IDE dan dapat memerlukan perbaikan manual. Oleh karena itu, setiap konfigurasi yang tidak dipilih dilaporkan beserta alasannya, termasuk konfigurasi yang valid menurut \textit{feature diagram} tetapi diperkirakan tidak dapat dikompilasi atau tidak dapat menyelesaikan prosesnya. Konsistensi model dan perilaku pada konfigurasi tersebut tidak dievaluasi dan dicatat sebagai keterbatasan.
 
-\section{Derivasi dan Pembangkitan Kode Produk}
+\section{Derivasi dan Pembuatan Kode Produk}
 
-Sebelum derivasi per produk, diagram UML-DOP dibangkitkan sekali menjadi modul WinVMJ pada tingkat SPL. Badan operasi domain pada modul tersebut masih berupa kerangka kosong, sehingga logika bisnis yang diperlukan untuk menjalankan alur diisi secara manual dan dicatat sebagai intervensi. Data awal berupa berkas SQL juga disiapkan sekali pada direktori \texttt{sql/} proyek karena tidak dibangkitkan oleh \textit{tool}, sehingga ikut disalin ke setiap produk saat kompilasi. Penyiapan data awal ini juga dicatat sebagai intervensi. Untuk setiap konfigurasi terpilih, prosedur pada Gambar~\ref{fig:prosedur-derivasi} kemudian dijalankan melalui antarmuka PRICES-IDE. Setiap kendala yang memerlukan perubahan manual, termasuk penyesuaian versi pustaka pada berkas \textit{build} produk, dicatat dalam log intervensi beserta gejala, akar masalah, berkas yang diubah, dan cara penanganannya. Perubahan tersebut kemudian diklasifikasikan menurut \textit{tool} penyebabnya.
+Sebelum derivasi per produk, diagram UML-DOP dihasilkan sekali menjadi modul WinVMJ pada tingkat SPL. Badan operasi domain pada modul tersebut masih berupa kerangka kosong, sehingga logika bisnis yang diperlukan untuk menjalankan alur diisi secara manual dan dicatat sebagai intervensi. Data awal berupa berkas SQL juga disiapkan sekali pada direktori \texttt{sql/} proyek karena tidak dihasilkan oleh \textit{tool}, sehingga ikut disalin ke setiap produk saat kompilasi. Penyiapan data awal ini juga dicatat sebagai intervensi. Untuk setiap konfigurasi terpilih, prosedur pada Gambar~\ref{fig:prosedur-derivasi} kemudian dijalankan melalui antarmuka PRICES-IDE. Setiap kendala yang memerlukan perubahan manual, termasuk penyesuaian versi pustaka pada berkas \textit{build} produk, dicatat dalam log intervensi beserta gejala, akar masalah, berkas yang diubah, dan cara penanganannya. Perubahan tersebut kemudian diklasifikasikan menurut \textit{tool} penyebabnya.
 
 \begin{figure}[H]
     \centering
@@ -94,7 +94,7 @@ Sebelum derivasi per produk, diagram UML-DOP dibangkitkan sekali menjadi modul W
         \node[st] (a) at (0,0) {Pilih konfigurasi produk (FeatureIDE)};
         \node[st] (b) at (0,-1.4) {Derivasi BPMN-VP menjadi BPMN turunan (ATL)};
         \node[st] (c) at (0,-2.8) {Susun modul produk (\textit{Set As Current Configuration})};
-        \node[st] (d) at (0,-4.2) {Bangkitkan \textit{resource} proses (BPMN to WinVMJ)};
+        \node[st] (d) at (0,-4.2) {Hasilkan \textit{resource} proses (BPMN to WinVMJ)};
         \node[st] (e) at (0,-5.6) {Kompilasi produk (WinVMJ Composer)};
         \node[st] (f) at (0,-7.0) {Jalankan produk dengan PostgreSQL dan data awal};
         \draw (3.6,-6.3) -- (4.2,-5.95) -- (4.8,-6.3) -- (4.2,-6.65) -- cycle;
@@ -114,16 +114,16 @@ Sebelum derivasi per produk, diagram UML-DOP dibangkitkan sekali menjadi modul W
 
 \section{Pengujian Produk}
 
-Rancangan pengujian ditunjukkan pada Gambar~\ref{fig:rancangan-pengujian}. Kasus uji proses dibangkitkan dari BPMN turunan setiap produk menggunakan \textit{plugin} pembangkit kasus uji yang dikembangkan sebagai bagian dari penelitian ini. \textit{Plugin} ini mengenumerasi jalur dari \textit{start event} ke \textit{end event}, lalu membangkitkan kelas uji JUnit 5 yang memanggil \textit{method endpoint} pada kelas \textit{resource} proses produk yang telah dikompilasi secara langsung, tanpa melalui \textit{server} HTTP. \textit{Endpoint} dipanggil berdasarkan namanya, sehingga kelas uji yang sama dapat dijalankan terhadap produk lain, dan \textit{endpoint} yang tidak tersedia tercatat sebagai hasil uji, bukan sebagai galat kompilasi. Implementasi \textit{plugin} dijelaskan pada Bab~4. Kasus uji dikelompokkan ke dalam empat kategori:
+Rancangan pengujian ditunjukkan pada Gambar~\ref{fig:rancangan-pengujian}. Kasus uji proses disusun dari urutan aktivitas pada BPMN turunan setiap produk dan dijalankan melalui HTTP terhadap \textit{endpoint} proses pada produk yang sedang berjalan, menggunakan akun dari data awal. Kasus uji tersebut dihasilkan dari BPMN turunan oleh \textit{plugin} pembuat kasus uji yang dikembangkan sebagai bagian dari penelitian ini. \textit{Plugin} ini mengenumerasi jalur dari \textit{start event} ke \textit{end event}, lalu menghasilkan koleksi Postman beserta asersinya untuk setiap produk agar pengujian dapat dijalankan ulang. Data uji yang tidak terdapat pada BPMN, seperti akun pemanggil dan isi permintaan, diberikan melalui berkas pemetaan. Kasus uji dikelompokkan ke dalam empat kategori berikut:
 
 \begin{enumerate}
     \item \textbf{\textit{Happy path}}: seluruh \textit{task} dijalankan sesuai urutan pada BPMN turunan, dan setiap langkah harus berhasil.
     \item \textbf{Pelanggaran prasyarat}: suatu \textit{task} dipanggil sebelum prasyaratnya dijalankan, dan setiap panggilan tersebut harus ditolak.
     \item \textbf{Urutan produk lain}: urutan milik produk lain yang memilih fitur urutan berbeda dijalankan, dan setiap panggilan yang melanggar urutan produk yang diuji harus ditolak.
-    \item \textbf{\textit{Edge case}}: \textit{payload} kosong pada \textit{task} pertama harus tetap menghasilkan identitas proses; identitas proses kosong atau tidak dikenal harus ditolak; metode HTTP selain POST tidak boleh menimbulkan \textit{exception}; dan langkah pada satu proses tidak boleh memengaruhi proses lain.
+    \item \textbf{\textit{Edge case}}: panggilan tanpa autentikasi harus ditolak; identitas proses yang tidak dikenal harus ditolak; dan panggilan oleh aktor yang tidak berwenang atau pengulangan langkah yang sudah selesai harus ditolak.
 \end{enumerate}
 
-Keempat kategori dibangkitkan oleh \textit{plugin}. Untuk kategori 3, \textit{plugin} membaca BPMN turunan produk lain yang didaftarkan pada berkas pemetaan, lalu urutan yang identik dengan urutan produk yang diuji tidak dibangkitkan karena tidak dapat membedakan produk. Kasus uji pelanggaran prasyarat disusun dari urutan aktivitas pada jalur, sehingga hanya digunakan apabila aktivitas pada BPMN turunan tersusun berurutan tanpa cabang paralel. Sebelum dijalankan, urutan pada kasus uji \textit{happy path} dibandingkan dengan tabel \textit{oracle} urutan dari tahap analisis domain. Ketidaksesuaian pada tahap ini mengindikasikan kesalahan sebelum tahap pembangkitan kode, yaitu pada diagram BPMN-VP, berkas pemetaannya, atau derivasinya.
+Kasus uji pelanggaran prasyarat dan urutan produk lain dihasilkan dari urutan aktivitas pada jalur BPMN turunan; untuk urutan produk lain, \textit{plugin} membaca BPMN turunan produk lain yang didaftarkan pada berkas pemetaan. Kasus uji yang bergantung pada aturan domain, seperti panggilan oleh aktor yang tidak berwenang, tidak dapat diturunkan dari BPMN sehingga disusun secara manual pada koleksi Postman tersendiri. Sebelum dijalankan, urutan pada kasus uji \textit{happy path} dibandingkan dengan tabel \textit{oracle} urutan dari tahap analisis domain. Ketidaksesuaian pada tahap ini mengindikasikan kesalahan sebelum tahap pembuatan kode, yaitu pada diagram BPMN-VP, berkas pemetaannya, atau derivasinya.
 
 \begin{figure}[H]
     \centering
@@ -132,7 +132,7 @@ Keempat kategori dibangkitkan oleh \textit{plugin}. Untuk kategori 3, \textit{pl
         \node[b] (dom) at (-4.5,0) {Sumber domain (regulasi, praktik)};
         \node[b] (or) at (-4.5,-1.8) {Tabel \textit{oracle} urutan};
         \node[b] (bp) at (0,0) {BPMN turunan};
-        \node[b] (gen) at (0,-1.8) {Pembangkit kasus uji};
+        \node[b] (gen) at (0,-1.8) {Pembuat kasus uji};
         \node[b] (tc) at (0,-3.6) {Kasus uji kategori 1--4};
         \node[b] (prod) at (4.5,-3.6) {Kode produk hasil kompilasi};
         \node[b] (res) at (0,-5.4) {Hasil uji per produk dan matriks lintas produk};
