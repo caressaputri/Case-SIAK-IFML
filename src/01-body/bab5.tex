@@ -1,3 +1,225 @@
-\chapter{Pengujian dan Analisis}
+\chapter{EVALUASI PADA STUDI KASUS}
 \label{chap:bab5}
-% TODO
+
+Pada bab ini, kedua produk yang dihasilkan pada Bab~\ref{chap:bab4} dievaluasi dengan empat kriteria pada Subbab~\ref{sec:evaluasi-hasil}. Subbab pertama sampai ketiga menjawab rumusan masalah pertama, subbab keempat menjawab rumusan masalah kedua, dan subbab kelima menjawab rumusan masalah ketiga.
+
+\section{Kebenaran BPMN Turunan}
+\label{sec:hasil-bpmn}
+
+BPMN turunan Produk A dan Produk B dibuka pada BPMN2 Modeler dengan validasi aktif untuk memeriksa kebenaran sintaksisnya.
+% TODO (bukti dari PRICES-IDE): setelah tangkapan layar tab Problems diambil, aktifkan kalimat dan gambar berikut.
+% Tidak ada \textit{error} validasi pada kedua berkas, seperti ditunjukkan pada Gambar~\ref{fig:validasi-a} dan Gambar~\ref{fig:validasi-b}.
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-a.png}\caption{Hasil validasi BPMN turunan Produk A}\label{fig:validasi-a}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-b.png}\caption{Hasil validasi BPMN turunan Produk B}\label{fig:validasi-b}\end{figure}
+
+Kebenaran struktural diperiksa pada berkas BPMN turunan. Hasilnya ditunjukkan pada Tabel~\ref{tab:struktur-bpmn}. Kedua BPMN turunan memiliki satu \textit{start event} dan satu \textit{end event}, setiap elemen selain \textit{start event} memiliki aliran masuk, setiap elemen selain \textit{end event} memiliki aliran keluar, dan kedua jalur pada setiap berkas, yaitu jalur Disetujui dan jalur Ditolak, mencapai \textit{end event}. Tidak ada anotasi variabilitas yang tersisa pada kedua berkas.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil pemeriksaan struktural BPMN turunan}
+    \label{tab:struktur-bpmn}
+    \begin{tabularx}{\textwidth}{Xcc}
+        \toprule
+        \textbf{Pemeriksaan} & \textbf{Produk A} & \textbf{Produk B} \\
+        \midrule
+        Jumlah elemen alur & 17 & 16 \\
+        Jumlah \textit{sequence flow} & 17 & 16 \\
+        \textit{Start event} & 1 & 1 \\
+        \textit{End event} & 1 & 1 \\
+        Elemen tanpa aliran masuk atau keluar & 0 & 0 \\
+        Jalur dari \textit{start event} yang mencapai \textit{end event} & 2 dari 2 & 2 dari 2 \\
+        Anotasi variabilitas yang tersisa & 0 & 0 \\
+        Urutan aktivitas sesuai \textit{oracle} urutan & Ya & Ya \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Urutan aktivitas pada kedua BPMN turunan (Tabel~\ref{tab:bpmn-turunan}) sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Pada Produk A, Bayar UKT dan Konfirmasi Pembayaran mendahului Isi Rencana Studi, sedangkan pada Produk B urutannya terbalik. Cek Kelayakan Beasiswa hanya muncul pada Produk A, sesuai dengan fitur Beasiswa yang hanya dipilih pada konfigurasi Produk A.
+
+Setiap \textit{task} pada BPMN turunan didukung oleh operasi pada modul produk. Tabel~\ref{tab:dukungan-task} memetakan setiap \textit{task} ke modul yang menyediakan operasinya. Modul MBeasiswa hanya disusun pada Produk A, sehingga \textit{task} Cek Kelayakan Beasiswa, yang hanya ada pada BPMN turunan Produk A, tetap didukung. Dengan demikian, pemilihan fitur menghasilkan susunan modul dan alur proses yang saling konsisten pada kedua produk.
+
+\begin{table}[H]
+    \centering
+    \caption{Dukungan modul terhadap \textit{task} pada BPMN turunan}
+    \label{tab:dukungan-task}
+    \begin{tabularx}{\textwidth}{lXcc}
+        \toprule
+        \textbf{\textit{Task}} & \textbf{Modul penyedia operasi} & \textbf{A} & \textbf{B} \\
+        \midrule
+        Login Mahasiswa & MMahasiswa & Ya & Ya \\
+        Lihat Tagihan UKT & MTagihan, DPotonganBeasiswa pada Produk A & Ya & Ya \\
+        Cek Kelayakan Beasiswa & MBeasiswa & Ya & -- \\
+        Bayar UKT & MPembayaran & Ya & Ya \\
+        Konfirmasi Pembayaran & MPembayaran, MTagihan & Ya & Ya \\
+        Isi Rencana Studi & MPengisianRencanaStudi, MKelasMahasiswa, DBayarDuluIRS pada Produk A & Ya & Ya \\
+        Cek Bentrok Jadwal & MPengisianRencanaStudi, MJadwal & Ya & Ya \\
+        Cek Kapasitas Kelas & MPengisianRencanaStudi, MKelas & Ya & Ya \\
+        Hitung Batas SKS & MIndeksPrestasi & Ya & Ya \\
+        Cek Batas SKS & MPengisianRencanaStudi & Ya & Ya \\
+        Persetujuan Dosen PA & MPengisianRencanaStudi, MDosen & Ya & Ya \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Kompilasi dan Eksekusi Produk}
+\label{sec:hasil-eksekusi}
+
+Kedua produk berhasil dikompilasi dan dijalankan setelah intervensi manual pada Subbab~\ref{sec:hasil-im} diterapkan. Produk A tersusun atas 19 modul dan Produk B atas 16 modul, masing-masing ditambah satu modul produk yang memuat kelas utama dan \textit{resource} proses.
+% TODO (bukti): tangkapan layar log server saat start, bagian "endpoints binding", untuk tiap produk.
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/server-a.png}\caption{Log \textit{server} Produk A saat dijalankan}\label{fig:server-a}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/server-b.png}\caption{Log \textit{server} Produk B saat dijalankan}\label{fig:server-b}\end{figure}
+
+Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji melalui HTTP dengan koleksi Postman pada basis data yang baru dibuat dari data awal. Koleksi yang sama dijalankan pada kedua produk dengan \textit{environment} yang berbeda, sehingga \textit{request} untuk modul yang tidak disusun pada suatu produk tidak dijalankan. Hasilnya ditunjukkan pada Tabel~\ref{tab:hasil-postman}.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil pengujian koleksi Postman pada kedua produk}
+    \label{tab:hasil-postman}
+    \begin{tabularx}{\textwidth}{Xcc}
+        \toprule
+        \textbf{Ukuran} & \textbf{Produk A} & \textbf{Produk B} \\
+        \midrule
+        \textit{Request} yang dijalankan & 151 & 137 \\
+        Asersi yang dijalankan & 762 & 687 \\
+        Asersi yang gagal & 5 & 0 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
+% TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
+% \begin{figure}[H]\centering\includegraphics[width=0.8\textwidth]{gambar/bab5/postman-a.png}\caption{Ringkasan hasil koleksi Postman pada Produk A}\label{fig:postman-a}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=0.8\textwidth]{gambar/bab5/postman-b.png}\caption{Ringkasan hasil koleksi Postman pada Produk B}\label{fig:postman-b}\end{figure}
+
+\section{Jawaban Rumusan Masalah Pertama}
+
+\textit{Feature diagram} \textit{product line} SLCM dipetakan ke dua arah. Berkas \texttt{feature\_to\_module.json} memetakan fitur ke \textit{core module} dan \textit{delta module} hasil diagram UML-DOP, sedangkan berkas pada \texttt{feature\_to\_varbpmn} memetakan fitur ke anotasi diagram BPMN-VP. Satu konfigurasi dipakai oleh kedua pemetaan: WinVMJ Composer menyusun modul produk dari konfigurasi tersebut, dan derivasi BPMN-VP menurunkan alur proses dari konfigurasi yang sama. Pada studi kasus ini, fitur BayarDuluIRS memilih \textit{delta module} DBayarDuluIRS sekaligus mengubah urutan Bayar UKT dan Isi Rencana Studi pada BPMN turunan, dan fitur Beasiswa memilih MBeasiswa dan DPotonganBeasiswa sekaligus menyertakan \textit{task} Cek Kelayakan Beasiswa.
+
+Penerapan tersebut memenuhi kriteria kedua dan ketiga pada kedua produk: BPMN turunan benar secara struktural dan sesuai \textit{oracle} urutan (Subbab~\ref{sec:hasil-bpmn}), setiap \textit{task} didukung modul produk, dan kedua produk dapat dikompilasi serta dijalankan (Subbab~\ref{sec:hasil-eksekusi}). Penerapan ini tidak sepenuhnya otomatis. Pemetaan fitur ke modul dan ke anotasi BPMN-VP ditulis pada dua berkas terpisah yang tidak saling diperiksa, sehingga konsistensi keduanya dijaga secara manual, dan kode hasil pembuatan memerlukan intervensi yang dirangkum pada subbab berikutnya.
+
+\section{Intervensi Manual dan Kendala}
+\label{sec:hasil-im}
+
+Subbab ini menjawab rumusan masalah kedua. Selama kedua produk dihasilkan, tercatat tujuh intervensi manual utama, yang uraiannya terdapat pada Tabel~\ref{tab:im}. Tabel~\ref{tab:rekap-im} merekapnya menurut tahap.
+
+\begin{table}[H]
+    \centering
+    \caption{Rekapitulasi intervensi manual menurut tahap}
+    \label{tab:rekap-im}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.3\textwidth}c>{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Tahap} & \textbf{Intervensi} & \textbf{Kapan diulang} \\
+        \midrule
+        \textit{Generate WinVMJ} dari diagram UML-DOP & IM-1, IM-2 & Setiap kali modul dihasilkan ulang \\
+        Derivasi BPMN-VP & IM-3 & Pada setiap produk \\
+        BPMN to WinVMJ & IM-4, IM-5, IM-6 & IM-4 sekali pada diagram BPMN-VP; IM-5 dan IM-6 pada setiap produk \\
+        Logika bisnis & IM-7 & Sekali pada modul dan sekali pada \textit{resource} proses setiap produk \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Intervensi pada tahap \textit{Generate WinVMJ} (IM-1 dan IM-2) bersifat mekanis: polanya sama pada setiap modul, dan modul tidak dapat dikompilasi atau \textit{endpoint} CRUD tidak berjalan apabila intervensi ini tidak diterapkan. Karena modul dipakai bersama oleh seluruh produk, intervensi ini cukup diterapkan sekali, tetapi harus diulang apabila diagram UML-DOP berubah dan modul dihasilkan ulang.
+
+Intervensi pada jalur BPMN (IM-3 sampai IM-6) muncul pada setiap produk. Dua di antaranya membatasi cara pemodelan: derivasi mengubah \textit{service task} menjadi \textit{task} biasa (IM-3), dan BPMN to WinVMJ hanya dapat mengonversi \textit{exclusive gateway} yang cabangnya bertemu kembali (IM-4). Kendala kedua baru terlihat pada tahap konversi, bukan pada tahap pemodelan atau derivasi, sehingga diagram BPMN-VP harus diubah dan seluruh produk diturunkan ulang. Hasil konversi juga tidak dapat dipakai tanpa penanaman manual ke kelas utama produk (IM-5).
+
+Intervensi terakhir (IM-7) adalah logika bisnis. Diagram UML-DOP hanya menghasilkan kerangka operasi, dan BPMN to WinVMJ hanya menghasilkan pemeriksaan urutan langkah, sehingga aturan seperti pemeriksaan bentrok jadwal, kapasitas kelas, batas SKS, dan persetujuan dosen PA ditulis secara manual. Intervensi ini merupakan bagian terbesar dari pekerjaan manual.
+
+Selain intervensi tersebut, ditemukan kendala berikut:
+\begin{enumerate}
+    \item Hasil derivasi selalu ditulis ke berkas yang sama pada folder \texttt{out}, sehingga BPMN turunan satu produk tertimpa oleh produk berikutnya apabila tidak segera disalin.
+    \item Menu \textit{Convert BPMN to WinVMJ} selalu berakhir dengan pesan \textit{Conversion failed}, baik ketika \textit{endpoint} proses berhasil dihasilkan maupun tidak, sehingga keberhasilan konversi hanya dapat diketahui dengan memeriksa berkas hasilnya.
+    \item WinVMJ Composer menganggap setiap kelas publik pada paket \textit{service} dan \textit{resource} sebagai komponen yang memiliki \textit{factory}, sehingga kelas bantu harus ditempatkan pada paket lain.
+    \item Data awal tidak dihasilkan, sehingga berkas SQL disiapkan secara manual.
+    \item Status proses pada \textit{resource} proses disimpan di memori, sehingga hilang ketika \textit{server} dijalankan ulang.
+    \item \textit{Endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa belum berjalan (Subbab~\ref{sec:hasil-eksekusi}).
+\end{enumerate}
+
+\section{Kesesuaian Produk dengan Kasus Uji Urutan Proses}
+\label{sec:hasil-uji-proses}
+
+Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa dan dosen dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari BPMN turunan setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
+
+Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:hasil-plugin}. Jumlah \textit{request} berbeda karena BPMN turunan Produk A memuat satu \textit{user task} lebih banyak.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil koleksi Postman yang dihasilkan dari BPMN turunan}
+    \label{tab:hasil-plugin}
+    \begin{tabularx}{\textwidth}{Xcc}
+        \toprule
+        \textbf{Kelompok} & \textbf{Produk A} & \textbf{Produk B} \\
+        \midrule
+        Persiapan (\textit{login} akun) & 2 & 2 \\
+        \textit{Edge case} & 2 & 2 \\
+        Pelanggaran prasyarat & 5 & 4 \\
+        Urutan produk lain & 3 & 3 \\
+        \textit{Happy path} jalur Ditolak & 7 & 6 \\
+        \textit{Happy path} jalur Disetujui & 7 & 6 \\
+        \midrule
+        Jumlah \textit{request} & 26 & 23 \\
+        Jumlah asersi & 28 & 25 \\
+        Asersi yang gagal & 0 & 0 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Koleksi yang disusun manual menguji setiap produk dengan 17 kasus uji. Koleksi tersebut menjalankan 21 \textit{request} pada setiap produk, termasuk \textit{request} persiapan, dengan 32 asersi pada Produk A dan 31 asersi pada Produk B, dan tidak ada asersi yang gagal. Tabel~\ref{tab:hasil-uji-proses} memuat kasus uji beserta hasilnya. Tanda -- berarti kasus uji tidak berlaku pada produk tersebut.
+
+\begin{table}[H]
+    \centering
+    \caption{Hasil kasus uji proses pada kedua produk}
+    \label{tab:hasil-uji-proses}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}cc}
+        \toprule
+        \textbf{No.} & \textbf{Kasus uji dan hasil yang diharapkan} & \textbf{Kategori} & \textbf{A} & \textbf{B} \\
+        \midrule
+        1 & \textit{Endpoint} proses dipanggil tanpa token, ditolak dengan status 401 & \textit{Edge case} & Lolos & Lolos \\
+        2 & Lihat Tagihan UKT dengan identitas proses yang tidak dikenal, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        3 & Login Mahasiswa menghasilkan identitas proses & \textit{Happy path} & Lolos & Lolos \\
+        4 & Persetujuan Dosen PA sebelum langkah lain, ditolak & Pelanggaran prasyarat & Lolos & Lolos \\
+        5 & Lihat Tagihan UKT & \textit{Happy path} & Lolos & Lolos \\
+        6 & Isi Rencana Studi sebelum Bayar UKT, ditolak & Urutan produk lain & Lolos & -- \\
+        7 & Bayar UKT sebelum Cek Kelayakan Beasiswa, ditolak & Pelanggaran prasyarat & Lolos & -- \\
+        8 & Cek Kelayakan Beasiswa & \textit{Happy path} & Lolos & -- \\
+        9 & Cek Kelayakan Beasiswa tidak tersedia, status 404 & Urutan produk lain & -- & Lolos \\
+        10 & Bayar UKT sebelum Isi Rencana Studi, ditolak & Urutan produk lain & -- & Lolos \\
+        11 & Persetujuan Dosen PA sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & -- & Lolos \\
+        12 & Bayar UKT dan Konfirmasi Pembayaran, tagihan menjadi lunas & \textit{Happy path} & Lolos & Lolos \\
+        13 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & Lolos & Lolos \\
+        14 & Persetujuan Dosen PA oleh akun mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        15 & Persetujuan Dosen PA oleh dosen yang bukan dosen PA mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        16 & Persetujuan Dosen PA dengan keputusan tolak, cabang Ditolak dijalankan & \textit{Happy path} & Lolos & Lolos \\
+        17 & Isi Rencana Studi ulang setelah ditolak & \textit{Happy path} & Lolos & Lolos \\
+        18 & Persetujuan Dosen PA dengan keputusan setuju, cabang Disetujui dijalankan & \textit{Happy path} & Lolos & Lolos \\
+        19 & Persetujuan ulang setelah disetujui, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        20 & Data domain setelah proses selesai: UKT lunas dan IRS disetujui & \textit{Happy path} & Lolos & Lolos \\
+        \midrule
+        & Jumlah kasus uji yang dijalankan & & 17 & 17 \\
+        & Jumlah kasus uji yang lolos & & 17 & 17 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+% TODO (bukti): tangkapan layar ringkasan run koleksi hasil plugin dan koleksi "SIAK Pembayaran Alur Proses" tiap produk.
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-a.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk A}\label{fig:uji-proses-a}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-b.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk B}\label{fig:uji-proses-b}\end{figure}
+
+Seluruh kasus uji \textit{happy path} berhasil pada kedua produk, termasuk kedua cabang \textit{exclusive gateway} Disetujui PA?, dan seluruh panggilan yang melanggar urutan ditolak. Penolakan berasal dari dua lapis. Pelanggaran urutan langkah ditolak oleh pemeriksaan urutan pada \textit{resource} proses hasil konversi, sedangkan pelanggaran aturan domain, seperti persetujuan oleh akun yang bukan dosen PA atau persetujuan ulang, ditolak oleh operasi pada modul.
+
+Daya beda pengujian ditunjukkan dengan matriks lintas produk pada Tabel~\ref{tab:matriks-lintas}. Baris adalah produk asal urutan, dan kolom adalah produk yang diuji.
+
+\begin{table}[H]
+    \centering
+    \caption{Matriks lintas produk untuk urutan proses}
+    \label{tab:matriks-lintas}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Urutan milik} & \textbf{Dijalankan pada Produk A} & \textbf{Dijalankan pada Produk B} \\
+        \midrule
+        Produk A & Diharapkan diterima, teramati diterima & Diharapkan ditolak, teramati ditolak: Cek Kelayakan Beasiswa tidak tersedia, dan Bayar UKT sebelum Isi Rencana Studi ditolak oleh pemeriksaan urutan \\
+        Produk B & Diharapkan ditolak, teramati ditolak: Isi Rencana Studi sebelum Bayar UKT ditolak oleh pemeriksaan urutan & Diharapkan diterima, teramati diterima \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Setiap produk menerima urutannya sendiri dan menolak urutan produk lain pada langkah pertama yang berbeda, dan seluruh hasil yang teramati sama dengan yang diharapkan menurut \textit{oracle} urutan. Dengan demikian, kedua produk sesuai dengan kasus uji berdasarkan variasi urutan proses antarproduk, dan pengujian ini dapat membedakan kedua produk. Kesimpulan ini terbatas pada dua produk dan satu titik variasi urutan. Pemeriksaan urutan hanya berlaku pada \textit{endpoint} proses; \textit{endpoint} CRUD modul tetap dapat dipanggil langsung, sehingga urutan pada jalur tersebut dijaga oleh aturan yang ditulis manual pada modul.
