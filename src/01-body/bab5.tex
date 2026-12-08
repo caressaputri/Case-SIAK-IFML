@@ -79,14 +79,14 @@ Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji me
         \toprule
         \textbf{Ukuran} & \textbf{Produk A} & \textbf{Produk B} \\
         \midrule
-        \textit{Request} yang dijalankan & 178 & 164 \\
-        Asersi yang dijalankan & 860 & 785 \\
+        \textit{Request} yang dijalankan & 183 & 169 \\
+        Asersi yang dijalankan & 879 & 804 \\
         Asersi yang gagal & 5 & 0 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin. Aturan tagihan turut diuji. Tagihan kedua untuk mahasiswa dan semester yang sama ditolak. Tagihan dengan golongan UKT yang berbeda dari golongan mahasiswa tersebut juga ditolak. Tagihan yang belum memiliki pembayaran dapat dihapus oleh admin.
+Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin. Aturan tagihan turut diuji. Tagihan kedua untuk mahasiswa dan semester yang sama ditolak. Tagihan dengan golongan UKT yang berbeda dari golongan mahasiswa tersebut juga ditolak. Tagihan yang belum memiliki pembayaran dapat dihapus oleh admin. Pengisian IRS juga diuji dengan jadwal yang bentrok. IRS dengan kelas yang jadwalnya bentrok tetap tersimpan, dan bentrok tersebut tercatat sebagai peringatan pada detail IRS untuk diputuskan oleh dosen PA. Detail IRS juga memuat IPS, IPK, dan batas SKS mahasiswa.
 
 Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
 % TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
