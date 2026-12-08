@@ -86,7 +86,7 @@ Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji me
     \end{tabularx}
 \end{table}
 
-Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin.
+Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin. Aturan tagihan turut diuji. Tagihan kedua untuk mahasiswa dan semester yang sama ditolak. Tagihan dengan golongan UKT yang berbeda dari golongan mahasiswa tersebut juga ditolak. Tagihan yang belum memiliki pembayaran dapat dihapus oleh admin.
 
 Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
 % TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
