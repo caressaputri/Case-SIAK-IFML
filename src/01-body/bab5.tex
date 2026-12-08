@@ -79,14 +79,14 @@ Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji me
         \toprule
         \textbf{Ukuran} & \textbf{Produk A} & \textbf{Produk B} \\
         \midrule
-        \textit{Request} yang dijalankan & 162 & 148 \\
-        Asersi yang dijalankan & 809 & 734 \\
+        \textit{Request} yang dijalankan & 170 & 156 \\
+        Asersi yang dijalankan & 834 & 759 \\
         Asersi yang gagal & 5 & 0 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403.
+Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin.
 
 Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
 % TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
@@ -134,6 +134,7 @@ Selain intervensi tersebut, ditemukan kendala berikut:
     \item Data awal tidak dihasilkan, sehingga berkas SQL disiapkan secara manual.
     \item Status proses pada \textit{resource} proses disimpan di memori, sehingga hilang ketika \textit{server} dijalankan ulang.
     \item \textit{Endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa belum berjalan (Subbab~\ref{sec:hasil-eksekusi}).
+    \item Pada pustaka autentikasi WinVMJ yang dipakai, pengaturan \textit{role} lewat \textit{endpoint} menghentikan \textit{server} dan penghapusan akun tidak berjalan. Pengaturan \textit{role} lewat \textit{endpoint} karena itu ditolak pada kedua produk, dan \textit{role} ditetapkan melalui data awal.
 \end{enumerate}
 
 \section{Kesesuaian Produk dengan Kasus Uji Urutan Proses}
