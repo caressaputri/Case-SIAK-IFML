@@ -79,12 +79,14 @@ Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji me
         \toprule
         \textbf{Ukuran} & \textbf{Produk A} & \textbf{Produk B} \\
         \midrule
-        \textit{Request} yang dijalankan & 151 & 137 \\
-        Asersi yang dijalankan & 762 & 687 \\
+        \textit{Request} yang dijalankan & 162 & 148 \\
+        Asersi yang dijalankan & 809 & 734 \\
         Asersi yang gagal & 5 & 0 \\
         \bottomrule
     \end{tabularx}
 \end{table}
+
+Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403.
 
 Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
 % TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
@@ -137,7 +139,7 @@ Selain intervensi tersebut, ditemukan kendala berikut:
 \section{Kesesuaian Produk dengan Kasus Uji Urutan Proses}
 \label{sec:hasil-uji-proses}
 
-Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa dan dosen dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari BPMN turunan setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
+Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa, dosen, dan admin dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari BPMN turunan setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
 
 Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:hasil-plugin}. Jumlah \textit{request} berbeda karena BPMN turunan Produk A memuat satu \textit{user task} lebih banyak.
 
@@ -149,27 +151,27 @@ Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:ha
         \toprule
         \textbf{Kelompok} & \textbf{Produk A} & \textbf{Produk B} \\
         \midrule
-        Persiapan (\textit{login} akun) & 2 & 2 \\
+        Persiapan (\textit{login} akun) & 3 & 3 \\
         \textit{Edge case} & 2 & 2 \\
-        Pelanggaran prasyarat & 5 & 4 \\
+        Pelanggaran prasyarat & 6 & 5 \\
         Urutan produk lain & 3 & 3 \\
-        \textit{Happy path} jalur Ditolak & 7 & 6 \\
-        \textit{Happy path} jalur Disetujui & 7 & 6 \\
+        \textit{Happy path} jalur Ditolak & 8 & 7 \\
+        \textit{Happy path} jalur Disetujui & 8 & 7 \\
         \midrule
-        Jumlah \textit{request} & 26 & 23 \\
-        Jumlah asersi & 28 & 25 \\
+        Jumlah \textit{request} & 30 & 27 \\
+        Jumlah asersi & 32 & 29 \\
         Asersi yang gagal & 0 & 0 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Koleksi yang disusun manual menguji setiap produk dengan 17 kasus uji. Koleksi tersebut menjalankan 21 \textit{request} pada setiap produk, termasuk \textit{request} persiapan, dengan 32 asersi pada Produk A dan 31 asersi pada Produk B, dan tidak ada asersi yang gagal. Tabel~\ref{tab:hasil-uji-proses} memuat kasus uji beserta hasilnya. Tanda -- berarti kasus uji tidak berlaku pada produk tersebut.
+Koleksi yang disusun manual menguji setiap produk dengan 22 kasus uji. Koleksi tersebut menjalankan 27 \textit{request} pada setiap produk, termasuk \textit{request} persiapan, dengan 42 asersi pada Produk A dan 41 asersi pada Produk B, dan tidak ada asersi yang gagal. Tabel~\ref{tab:hasil-uji-proses} memuat kasus uji beserta hasilnya. Tanda -- berarti kasus uji tidak berlaku pada produk tersebut.
 
 \begin{table}[H]
     \centering
     \caption{Hasil kasus uji proses pada kedua produk}
     \label{tab:hasil-uji-proses}
-    \footnotesize
+    \footnotesize\setstretch{1.1}
     \begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}cc}
         \toprule
         \textbf{No.} & \textbf{Kasus uji dan hasil yang diharapkan} & \textbf{Kategori} & \textbf{A} & \textbf{B} \\
@@ -184,19 +186,26 @@ Koleksi yang disusun manual menguji setiap produk dengan 17 kasus uji. Koleksi t
         8 & Cek Kelayakan Beasiswa & \textit{Happy path} & Lolos & -- \\
         9 & Cek Kelayakan Beasiswa tidak tersedia, status 404 & Urutan produk lain & -- & Lolos \\
         10 & Bayar UKT sebelum Isi Rencana Studi, ditolak & Urutan produk lain & -- & Lolos \\
-        11 & Persetujuan Dosen PA sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & -- & Lolos \\
-        12 & Bayar UKT dan Konfirmasi Pembayaran, tagihan menjadi lunas & \textit{Happy path} & Lolos & Lolos \\
-        13 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & Lolos & Lolos \\
-        14 & Persetujuan Dosen PA oleh akun mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        15 & Persetujuan Dosen PA oleh dosen yang bukan dosen PA mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        16 & Persetujuan Dosen PA dengan keputusan tolak, cabang Ditolak dijalankan & \textit{Happy path} & Lolos & Lolos \\
-        17 & Isi Rencana Studi ulang setelah ditolak & \textit{Happy path} & Lolos & Lolos \\
-        18 & Persetujuan Dosen PA dengan keputusan setuju, cabang Disetujui dijalankan & \textit{Happy path} & Lolos & Lolos \\
-        19 & Persetujuan ulang setelah disetujui, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        20 & Data domain setelah proses selesai: UKT lunas dan IRS disetujui & \textit{Happy path} & Lolos & Lolos \\
+        11 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & -- & Lolos \\
+        12 & Persetujuan Dosen PA sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & -- & Lolos \\
+        13 & Konfirmasi Pembayaran sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & Lolos & Lolos \\
+        14 & Bayar UKT oleh mahasiswa, pembayaran menunggu konfirmasi & \textit{Happy path} & Lolos & Lolos \\
+        15 & Isi Rencana Studi sebelum Konfirmasi Pembayaran, ditolak & Pelanggaran prasyarat & Lolos & -- \\
+        16 & Persetujuan Dosen PA sebelum Konfirmasi Pembayaran, ditolak & Pelanggaran prasyarat & -- & Lolos \\
+        17 & Konfirmasi Pembayaran oleh akun mahasiswa, ditolak dengan status 403 & \textit{Edge case} & Lolos & Lolos \\
+        18 & Konfirmasi Pembayaran oleh akun dosen, ditolak dengan status 403 & \textit{Edge case} & Lolos & Lolos \\
+        19 & Konfirmasi Pembayaran oleh admin, tagihan menjadi lunas & \textit{Happy path} & Lolos & Lolos \\
+        20 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & Lolos & -- \\
+        21 & Persetujuan Dosen PA oleh akun mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        22 & Persetujuan Dosen PA oleh dosen yang bukan dosen PA mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        23 & Persetujuan Dosen PA dengan keputusan tolak, cabang Ditolak dijalankan & \textit{Happy path} & Lolos & Lolos \\
+        24 & Isi Rencana Studi ulang setelah ditolak & \textit{Happy path} & Lolos & Lolos \\
+        25 & Persetujuan Dosen PA dengan keputusan setuju, cabang Disetujui dijalankan & \textit{Happy path} & Lolos & Lolos \\
+        26 & Persetujuan ulang setelah disetujui, ditolak & \textit{Edge case} & Lolos & Lolos \\
+        27 & Data domain setelah proses selesai: UKT lunas dan IRS disetujui & \textit{Happy path} & Lolos & Lolos \\
         \midrule
-        & Jumlah kasus uji yang dijalankan & & 17 & 17 \\
-        & Jumlah kasus uji yang lolos & & 17 & 17 \\
+        & Jumlah kasus uji yang dijalankan & & 22 & 22 \\
+        & Jumlah kasus uji yang lolos & & 22 & 22 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -204,7 +213,7 @@ Koleksi yang disusun manual menguji setiap produk dengan 17 kasus uji. Koleksi t
 % \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-a.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk A}\label{fig:uji-proses-a}\end{figure}
 % \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-b.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk B}\label{fig:uji-proses-b}\end{figure}
 
-Seluruh kasus uji \textit{happy path} berhasil pada kedua produk, termasuk kedua cabang \textit{exclusive gateway} Disetujui PA?, dan seluruh panggilan yang melanggar urutan ditolak. Penolakan berasal dari dua lapis. Pelanggaran urutan langkah ditolak oleh pemeriksaan urutan pada \textit{resource} proses hasil konversi, sedangkan pelanggaran aturan domain, seperti persetujuan oleh akun yang bukan dosen PA atau persetujuan ulang, ditolak oleh operasi pada modul.
+Seluruh kasus uji \textit{happy path} berhasil pada kedua produk, termasuk kedua cabang \textit{exclusive gateway} Disetujui PA?, dan seluruh panggilan yang melanggar urutan ditolak. Penolakan berasal dari tiga lapis. Pelanggaran urutan langkah ditolak oleh pemeriksaan urutan pada \textit{resource} proses hasil konversi. Pemanggilan Konfirmasi Pembayaran oleh akun yang bukan admin ditolak oleh pemeriksaan hak akses pada pustaka autentikasi. Pelanggaran aturan domain, seperti persetujuan oleh akun yang bukan dosen PA atau persetujuan ulang, ditolak oleh operasi pada modul.
 
 Daya beda pengujian ditunjukkan dengan matriks lintas produk pada Tabel~\ref{tab:matriks-lintas}. Baris adalah produk asal urutan, dan kolom adalah produk yang diuji.
 
