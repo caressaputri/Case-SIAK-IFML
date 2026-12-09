@@ -3,20 +3,20 @@
 
 Pada bab ini, kedua produk yang dihasilkan pada Bab~\ref{chap:bab4} dievaluasi dengan empat kriteria pada Subbab~\ref{sec:evaluasi-hasil}. Subbab pertama sampai ketiga menjawab rumusan masalah pertama, subbab keempat menjawab rumusan masalah kedua, dan subbab kelima menjawab rumusan masalah ketiga.
 
-\section{Kebenaran BPMN Turunan}
+\section{Kebenaran \textit{Derived BPMN}}
 \label{sec:hasil-bpmn}
 
-BPMN turunan Produk A dan Produk B dibuka pada BPMN2 Modeler dengan validasi aktif untuk memeriksa kebenaran sintaksisnya.
+\textit{derived BPMN} Produk A dan Produk B dibuka pada BPMN2 Modeler dengan validasi aktif untuk memeriksa kebenaran sintaksisnya.
 % TODO (bukti dari PRICES-IDE): setelah tangkapan layar tab Problems diambil, aktifkan kalimat dan gambar berikut.
 % Tidak ada \textit{error} validasi pada kedua berkas, seperti ditunjukkan pada Gambar~\ref{fig:validasi-a} dan Gambar~\ref{fig:validasi-b}.
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-a.png}\caption{Hasil validasi BPMN turunan Produk A}\label{fig:validasi-a}\end{figure}
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-b.png}\caption{Hasil validasi BPMN turunan Produk B}\label{fig:validasi-b}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-a.png}\caption{Hasil validasi \textit{derived BPMN} Produk A}\label{fig:validasi-a}\end{figure}
+% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-b.png}\caption{Hasil validasi \textit{derived BPMN} Produk B}\label{fig:validasi-b}\end{figure}
 
-Kebenaran struktural diperiksa pada berkas BPMN turunan. Hasilnya ditunjukkan pada Tabel~\ref{tab:struktur-bpmn}. Kedua BPMN turunan memiliki satu \textit{start event} dan satu \textit{end event}, setiap elemen selain \textit{start event} memiliki aliran masuk, setiap elemen selain \textit{end event} memiliki aliran keluar, dan kedua jalur pada setiap berkas, yaitu jalur Disetujui dan jalur Ditolak, mencapai \textit{end event}. Tidak ada anotasi variabilitas yang tersisa pada kedua berkas.
+Kebenaran struktural diperiksa pada berkas \textit{derived BPMN}. Hasilnya ditunjukkan pada Tabel~\ref{tab:struktur-bpmn}. Kedua \textit{derived BPMN} memiliki satu \textit{start event} dan satu \textit{end event}, setiap elemen selain \textit{start event} memiliki aliran masuk, setiap elemen selain \textit{end event} memiliki aliran keluar, dan kedua jalur pada setiap berkas, yaitu jalur Disetujui dan jalur Ditolak, mencapai \textit{end event}. Tidak ada anotasi variabilitas yang tersisa pada kedua berkas.
 
 \begin{table}[H]
     \centering
-    \caption{Hasil pemeriksaan struktural BPMN turunan}
+    \caption{Hasil pemeriksaan struktural \textit{derived BPMN}}
     \label{tab:struktur-bpmn}
     \begin{tabularx}{\textwidth}{Xcc}
         \toprule
@@ -34,13 +34,13 @@ Kebenaran struktural diperiksa pada berkas BPMN turunan. Hasilnya ditunjukkan pa
     \end{tabularx}
 \end{table}
 
-Urutan aktivitas pada kedua BPMN turunan (Tabel~\ref{tab:bpmn-turunan}) sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Pada Produk A, Bayar UKT dan Konfirmasi Pembayaran mendahului Isi Rencana Studi, sedangkan pada Produk B urutannya terbalik. Cek Kelayakan Beasiswa hanya muncul pada Produk A, sesuai dengan fitur Beasiswa yang hanya dipilih pada konfigurasi Produk A.
+Urutan aktivitas pada kedua \textit{derived BPMN} (Tabel~\ref{tab:bpmn-turunan}) sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Pada Produk A, Bayar UKT dan Konfirmasi Pembayaran mendahului Isi Rencana Studi, sedangkan pada Produk B urutannya terbalik. Cek Kelayakan Beasiswa hanya muncul pada Produk A, sesuai dengan fitur Beasiswa yang hanya dipilih pada konfigurasi Produk A.
 
-Setiap \textit{task} pada BPMN turunan didukung oleh operasi pada modul produk. Tabel~\ref{tab:dukungan-task} memetakan setiap \textit{task} ke modul yang menyediakan operasinya. Modul MBeasiswa hanya disusun pada Produk A, sehingga \textit{task} Cek Kelayakan Beasiswa, yang hanya ada pada BPMN turunan Produk A, tetap didukung. Dengan demikian, pemilihan fitur menghasilkan susunan modul dan alur proses yang saling konsisten pada kedua produk.
+Setiap \textit{task} pada \textit{derived BPMN} didukung oleh operasi pada modul produk. Tabel~\ref{tab:dukungan-task} memetakan setiap \textit{task} ke modul yang menyediakan operasinya. Modul MBeasiswa hanya disusun pada Produk A, sehingga \textit{task} Cek Kelayakan Beasiswa, yang hanya ada pada \textit{derived BPMN} Produk A, tetap didukung. Dengan demikian, pemilihan fitur menghasilkan susunan modul dan alur proses yang saling konsisten pada kedua produk.
 
 \begin{table}[H]
     \centering
-    \caption{Dukungan modul terhadap \textit{task} pada BPMN turunan}
+    \caption{Dukungan modul terhadap \textit{task} pada \textit{derived BPMN}}
     \label{tab:dukungan-task}
     \begin{tabularx}{\textwidth}{lXcc}
         \toprule
@@ -95,9 +95,9 @@ Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu
 
 \section{Jawaban Rumusan Masalah Pertama}
 
-\textit{Feature diagram} \textit{product line} SLCM dipetakan ke dua arah. Berkas \texttt{feature\_to\_module.json} memetakan fitur ke \textit{core module} dan \textit{delta module} hasil diagram UML-DOP, sedangkan berkas pada \texttt{feature\_to\_varbpmn} memetakan fitur ke anotasi diagram BPMN-VP. Satu konfigurasi dipakai oleh kedua pemetaan: WinVMJ Composer menyusun modul produk dari konfigurasi tersebut, dan derivasi BPMN-VP menurunkan alur proses dari konfigurasi yang sama. Pada studi kasus ini, fitur BayarDuluIRS memilih \textit{delta module} DBayarDuluIRS sekaligus mengubah urutan Bayar UKT dan Isi Rencana Studi pada BPMN turunan, dan fitur Beasiswa memilih MBeasiswa dan DPotonganBeasiswa sekaligus menyertakan \textit{task} Cek Kelayakan Beasiswa.
+\textit{Feature diagram} \textit{product line} SLCM dipetakan ke dua arah. Berkas \texttt{feature\_to\_module.json} memetakan fitur ke \textit{core module} dan \textit{delta module} hasil diagram UML-DOP, sedangkan berkas pada \texttt{feature\_to\_varbpmn} memetakan fitur ke anotasi diagram BPMN-VP. Satu konfigurasi dipakai oleh kedua pemetaan: WinVMJ Composer menyusun modul produk dari konfigurasi tersebut, dan derivasi BPMN-VP menurunkan alur proses dari konfigurasi yang sama. Pada studi kasus ini, fitur BayarDuluIRS memilih \textit{delta module} DBayarDuluIRS sekaligus mengubah urutan Bayar UKT dan Isi Rencana Studi pada \textit{derived BPMN}, dan fitur Beasiswa memilih MBeasiswa dan DPotonganBeasiswa sekaligus menyertakan \textit{task} Cek Kelayakan Beasiswa.
 
-Penerapan tersebut memenuhi kriteria kedua dan ketiga pada kedua produk: BPMN turunan benar secara struktural dan sesuai \textit{oracle} urutan (Subbab~\ref{sec:hasil-bpmn}), setiap \textit{task} didukung modul produk, dan kedua produk dapat dikompilasi serta dijalankan (Subbab~\ref{sec:hasil-eksekusi}). Penerapan ini tidak sepenuhnya otomatis. Pemetaan fitur ke modul dan ke anotasi BPMN-VP ditulis pada dua berkas terpisah yang tidak saling diperiksa, sehingga konsistensi keduanya dijaga secara manual, dan kode hasil pembuatan memerlukan intervensi yang dirangkum pada subbab berikutnya.
+Penerapan tersebut memenuhi kriteria kedua dan ketiga pada kedua produk: \textit{derived BPMN} benar secara struktural dan sesuai \textit{oracle} urutan (Subbab~\ref{sec:hasil-bpmn}), setiap \textit{task} didukung modul produk, dan kedua produk dapat dikompilasi serta dijalankan (Subbab~\ref{sec:hasil-eksekusi}). Penerapan ini tidak sepenuhnya otomatis. Pemetaan fitur ke modul dan ke anotasi BPMN-VP ditulis pada dua berkas terpisah yang tidak saling diperiksa, sehingga konsistensi keduanya dijaga secara manual, dan kode hasil pembuatan memerlukan intervensi yang dirangkum pada subbab berikutnya.
 
 \section{Intervensi Manual dan Kendala}
 \label{sec:hasil-im}
@@ -128,7 +128,7 @@ Intervensi terakhir (IM-7) adalah logika bisnis. Diagram UML-DOP hanya menghasil
 
 Selain intervensi tersebut, ditemukan kendala berikut:
 \begin{enumerate}
-    \item Hasil derivasi selalu ditulis ke berkas yang sama pada folder \texttt{out}, sehingga BPMN turunan satu produk tertimpa oleh produk berikutnya apabila tidak segera disalin.
+    \item Hasil derivasi selalu ditulis ke berkas yang sama pada folder \texttt{out}, sehingga \textit{derived BPMN} satu produk tertimpa oleh produk berikutnya apabila tidak segera disalin.
     \item Menu \textit{Convert BPMN to WinVMJ} selalu berakhir dengan pesan \textit{Conversion failed}, baik ketika \textit{endpoint} proses berhasil dihasilkan maupun tidak, sehingga keberhasilan konversi hanya dapat diketahui dengan memeriksa berkas hasilnya.
     \item WinVMJ Composer menganggap setiap kelas publik pada paket \textit{service} dan \textit{resource} sebagai komponen yang memiliki \textit{factory}, sehingga kelas bantu harus ditempatkan pada paket lain.
     \item Data awal tidak dihasilkan, sehingga berkas SQL disiapkan secara manual.
@@ -140,13 +140,13 @@ Selain intervensi tersebut, ditemukan kendala berikut:
 \section{Kesesuaian Produk dengan Kasus Uji Urutan Proses}
 \label{sec:hasil-uji-proses}
 
-Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa, dosen, dan admin dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari BPMN turunan setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
+Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa, dosen, dan admin dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari \textit{derived BPMN} setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
 
-Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:hasil-plugin}. Jumlah \textit{request} berbeda karena BPMN turunan Produk A memuat satu \textit{user task} lebih banyak.
+Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:hasil-plugin}. Jumlah \textit{request} berbeda karena \textit{derived BPMN} Produk A memuat satu \textit{user task} lebih banyak.
 
 \begin{table}[H]
     \centering
-    \caption{Hasil koleksi Postman yang dihasilkan dari BPMN turunan}
+    \caption{Hasil koleksi Postman yang dihasilkan dari \textit{derived BPMN}}
     \label{tab:hasil-plugin}
     \begin{tabularx}{\textwidth}{Xcc}
         \toprule
