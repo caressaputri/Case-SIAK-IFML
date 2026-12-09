@@ -232,7 +232,7 @@ Berkas pemetaan milik fitur yang dipilih diterapkan menurut prioritas, dari yang
 
 \subsection{Diagram IFML}
 
-Alur transisi status proses pada \textit{Derived BPMN} memengaruhi urutan \textit{navigation flow} yang dapat dilalui pengguna pada sisi \textit{front-end} (FE). Oleh karena itu, interaksi antarmuka pada kedua produk dimodelkan menggunakan \textit{Interaction Flow Modeling Language} (IFML), yaitu bahasa pemodelan untuk merepresentasikan struktur \textit{view}, konten data, dan alur navigasi antarmuka pengguna. Pada IFML, setiap halaman dimodelkan sebagai \textit{view container}, elemen konten atau kontrol antarmuka di dalamnya dimodelkan sebagai \textit{view component} (seperti \textit{list}, \textit{details}, atau \textit{form}), dan transisi antar-\textit{view container} maupun antar-\textit{view component} dimodelkan sebagai \textit{navigation flow} yang dipicu oleh \textit{user event} maupun \textit{system event}. Pemodelan ini mencakup alur navigasi FE untuk peran mahasiswa dan dosen PA hingga tahap persetujuan IRS, serta peran admin akademik dalam mengelola tagihan dan pengguna. Setiap \textit{event} pada \textit{view component} memicu pemanggilan \textit{process endpoint} atau \textit{CRUD endpoint} pada \textit{back-end} (BE) yang dihasilkan pada tahap pembuatan \textit{process resource} (Tabel~\ref{tab:endpoint-proses}), sehingga urutan transisi \textit{state} pada \textit{navigation flow} FE selaras dengan urutan eksekusi yang ditegakkan oleh BE.
+Alur transisi status proses pada \textit{derived BPMN} memengaruhi urutan \textit{navigation flow} yang dapat dilalui pengguna pada sisi \textit{front-end} (FE). Oleh karena itu, interaksi antarmuka pada kedua produk dimodelkan menggunakan \textit{Interaction Flow Modeling Language} (IFML), yaitu bahasa pemodelan untuk merepresentasikan struktur \textit{view}, konten data, dan alur navigasi antarmuka pengguna. Pada IFML, setiap halaman dimodelkan sebagai \textit{view container}, elemen konten atau kontrol antarmuka di dalamnya dimodelkan sebagai \textit{view component} (seperti \textit{list}, \textit{details}, atau \textit{form}), dan transisi antar-\textit{view container} maupun antar-\textit{view component} dimodelkan sebagai \textit{navigation flow} yang dipicu oleh \textit{user event} maupun \textit{system event}. Pemodelan ini mencakup alur navigasi FE untuk peran mahasiswa dan dosen PA hingga tahap persetujuan IRS, serta peran admin akademik dalam mengelola tagihan dan pengguna. Setiap \textit{event} pada \textit{view component} memicu pemanggilan \textit{process endpoint} atau \textit{CRUD endpoint} pada \textit{back-end} (BE) yang dihasilkan pada tahap pembuatan \textit{process resource} (Tabel~\ref{tab:endpoint-proses}), sehingga urutan transisi \textit{state} pada \textit{navigation flow} FE selaras dengan urutan eksekusi yang ditegakkan oleh BE.
 
 \textit{View container} yang dimodelkan dikelompokkan menjadi tiga modul fungsional sesuai penyedia data dan cakupan fiturnya. Modul Tagihan (\texttt{Tagihan.core}) memuat \textit{view container} Detail Tagihan dan Detail Tagihan untuk Konfirmasi Pembayaran. Modul IRS (\texttt{IRS.core}) memuat \textit{view container} Daftar Mata Kuliah, Isi IRS, Ringkasan IRS, dan Persetujuan IRS. Modul Admin memuat \textit{view container} Menu Admin, Tambah Tagihan, Tambah User, Konfirmasi Pembayaran, dan Detail Tagihan Admin. Rincian \textit{view container}, \textit{view component}, serta \textit{event} pemicu \textit{navigation flow} pada modul Tagihan dan modul IRS ditunjukkan pada Tabel~\ref{tab:ifml-halaman}, sedangkan rincian pada modul Admin ditunjukkan pada Tabel~\ref{tab:ifml-halaman-admin}.
 
@@ -310,13 +310,13 @@ Perbedaan kedua diagram menunjukkan bahwa variasi urutan eksekusi proses pada BE
 
 Diagram UML-DOP dihasilkan dengan menu \textit{Generate WinVMJ} menjadi dua puluh modul WinVMJ, yaitu satu modul untuk setiap \textit{core module} dan \textit{delta module}. Setiap modul memuat kelas model, \textit{resource}, \textit{service}, dan \textit{factory}, dan setiap \textit{core module} menyediakan lima \textit{endpoint} CRUD, yaitu \texttt{save}, \texttt{update}, \texttt{detail}, \texttt{list}, dan \texttt{delete}. Operasi domain pada diagram UML-DOP dihasilkan sebagai \textit{method} tanpa isi, sehingga logika bisnisnya diisi secara manual.
 
-\subsection{BPMN Turunan}
+\subsection{\textit{Derived BPMN}}
 
-Diagram BPMN-VP diturunkan untuk setiap konfigurasi dengan menu \textit{Derive varBPMN to BPMN} pada PRICES-IDE. Derivasi menghapus kedua \textit{parallel gateway} pada blok variabilitas dan menyambung aktivitas menurut \textit{connector} yang berlaku, sehingga BPMN turunan kedua produk berupa satu alur berurutan yang hanya bercabang pada \textit{exclusive gateway} Disetujui PA? dan bergabung kembali pada \textit{exclusive gateway} Gabung. Urutan aktivitasnya ditunjukkan pada Tabel~\ref{tab:bpmn-turunan}.
+Diagram BPMN-VP diturunkan untuk setiap konfigurasi dengan menu \textit{Derive varBPMN to BPMN} pada PRICES-IDE. Derivasi menghapus kedua \textit{parallel gateway} pada blok variabilitas dan menyambung aktivitas menurut \textit{connector} yang berlaku, sehingga \textit{derived BPMN} kedua produk berupa satu alur berurutan yang hanya bercabang pada \textit{exclusive gateway} Disetujui PA? dan bergabung kembali pada \textit{exclusive gateway} Gabung. Urutan aktivitasnya ditunjukkan pada Tabel~\ref{tab:bpmn-turunan}.
 
 \begin{table}[H]
     \centering
-    \caption{Urutan aktivitas pada BPMN turunan Produk A dan Produk B}
+    \caption{Urutan aktivitas pada \textit{derived BPMN} Produk A dan Produk B}
     \label{tab:bpmn-turunan}
     \begin{tabularx}{\textwidth}{cXX}
         \toprule
@@ -338,33 +338,33 @@ Diagram BPMN-VP diturunkan untuk setiap konfigurasi dengan menu \textit{Derive v
     \end{tabularx}
 \end{table}
 
-BPMN turunan Produk A memuat tujuh \textit{user task}, sedangkan BPMN turunan Produk B memuat enam \textit{user task} karena Cek Kelayakan Beasiswa dilewati. Keduanya memuat dua \textit{manual task}, empat aktivitas pengecekan, dua \textit{exclusive gateway}, satu \textit{start event}, dan satu \textit{end event}. Urutan aktivitas pada kedua BPMN turunan sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Keempat aktivitas pengecekan, yang pada diagram BPMN-VP dimodelkan sebagai \textit{service task}, berubah menjadi \textit{task} biasa pada BPMN turunan, sehingga jenisnya dikembalikan secara manual sebelum pembuatan kode (IM-3).
+\textit{derived BPMN} Produk A memuat tujuh \textit{user task}, sedangkan \textit{derived BPMN} Produk B memuat enam \textit{user task} karena Cek Kelayakan Beasiswa dilewati. Keduanya memuat dua \textit{manual task}, empat aktivitas pengecekan, dua \textit{exclusive gateway}, satu \textit{start event}, dan satu \textit{end event}. Urutan aktivitas pada kedua \textit{derived BPMN} sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Keempat aktivitas pengecekan, yang pada diagram BPMN-VP dimodelkan sebagai \textit{service task}, berubah menjadi \textit{task} biasa pada \textit{derived BPMN}, sehingga jenisnya dikembalikan secara manual sebelum pembuatan kode (IM-3).
 
-Gambar~\ref{fig:bpmn-a} dan Gambar~\ref{fig:bpmn-b} menunjukkan BPMN turunan Produk A dan Produk B, masing-masing dalam dua baris yang bersambung dari kiri ke kanan.
+Gambar~\ref{fig:bpmn-a} dan Gambar~\ref{fig:bpmn-b} menunjukkan \textit{derived BPMN} Produk A dan Produk B, masing-masing dalam dua baris yang bersambung dari kiri ke kanan.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{gambar/bab4/bpmn-produk-a.png}
-    \caption{BPMN turunan Produk A}
+    \caption{\textit{derived BPMN} Produk A}
     \label{fig:bpmn-a}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{gambar/bab4/bpmn-produk-b.png}
-    \caption{BPMN turunan Produk B}
+    \caption{\textit{derived BPMN} Produk B}
     \label{fig:bpmn-b}
 \end{figure}
 
 \subsection{Pembuatan \textit{Resource} Proses}
 
-BPMN turunan diubah menjadi \textit{resource} proses WinVMJ dengan menu \textit{Convert BPMN to WinVMJ}. Sebelum konversi, keempat aktivitas pengecekan dikembalikan menjadi \textit{service task} (IM-3).
+\textit{derived BPMN} diubah menjadi \textit{resource} proses WinVMJ dengan menu \textit{Convert BPMN to WinVMJ}. Sebelum konversi, keempat aktivitas pengecekan dikembalikan menjadi \textit{service task} (IM-3).
 
-Pada rancangan awal diagram BPMN-VP, \textit{exclusive gateway} Disetujui PA? bercabang ke dua \textit{end event}. Konversi BPMN turunan dari rancangan tersebut menghasilkan lima berkas \texttt{PembayaranFlowResource}, tetapi kelas \texttt{PembayaranFlowResourceImpl} tidak memuat satu pun \textit{endpoint} proses, dan log PRICES-IDE mencatat \texttt{IndexOutOfBoundsException} pada \texttt{BPMNParser.findSESE}. Penyebabnya diperiksa dengan mengonversi dua versi percobaan BPMN turunan Produk B. Hasilnya ditunjukkan pada Tabel~\ref{tab:uji-konversi}.
+Pada rancangan awal diagram BPMN-VP, \textit{exclusive gateway} Disetujui PA? bercabang ke dua \textit{end event}. Konversi \textit{derived BPMN} dari rancangan tersebut menghasilkan lima berkas \texttt{PembayaranFlowResource}, tetapi kelas \texttt{PembayaranFlowResourceImpl} tidak memuat satu pun \textit{endpoint} proses, dan log PRICES-IDE mencatat \texttt{IndexOutOfBoundsException} pada \texttt{BPMNParser.findSESE}. Penyebabnya diperiksa dengan mengonversi dua versi percobaan \textit{derived BPMN} Produk B. Hasilnya ditunjukkan pada Tabel~\ref{tab:uji-konversi}.
 
 \begin{table}[H]
     \centering
-    \caption{Hasil konversi BPMN turunan Produk B rancangan awal dan dua versi percobaan}
+    \caption{Hasil konversi \textit{derived BPMN} Produk B rancangan awal dan dua versi percobaan}
     \label{tab:uji-konversi}
     \begin{tabularx}{\textwidth}{Xc}
         \toprule
@@ -377,7 +377,7 @@ Pada rancangan awal diagram BPMN-VP, \textit{exclusive gateway} Disetujui PA? be
     \end{tabularx}
 \end{table}
 
-Hasil tersebut menunjukkan bahwa BPMN to WinVMJ hanya dapat mengonversi \textit{exclusive gateway} yang cabangnya bertemu kembali pada \textit{gateway} penutup. Oleh karena itu, diagram BPMN-VP diubah: cabang Ditolak melewati \textit{manual task} IRS Ditolak, Revisi, lalu kedua cabang bertemu pada \textit{exclusive gateway} Gabung sebelum satu \textit{end event} (IM-4). Setelah perubahan ini, BPMN kedua produk diturunkan ulang dan dikonversi. Konversi Produk A menghasilkan tujuh \textit{endpoint} proses dan konversi Produk B menghasilkan enam \textit{endpoint} proses. Setiap \textit{endpoint} hanya dapat dipanggil apabila langkah sebelumnya pada BPMN turunan sudah tercatat, seperti ditunjukkan pada Tabel~\ref{tab:endpoint-proses}.
+Hasil tersebut menunjukkan bahwa BPMN to WinVMJ hanya dapat mengonversi \textit{exclusive gateway} yang cabangnya bertemu kembali pada \textit{gateway} penutup. Oleh karena itu, diagram BPMN-VP diubah: cabang Ditolak melewati \textit{manual task} IRS Ditolak, Revisi, lalu kedua cabang bertemu pada \textit{exclusive gateway} Gabung sebelum satu \textit{end event} (IM-4). Setelah perubahan ini, BPMN kedua produk diturunkan ulang dan dikonversi. Konversi Produk A menghasilkan tujuh \textit{endpoint} proses dan konversi Produk B menghasilkan enam \textit{endpoint} proses. Setiap \textit{endpoint} hanya dapat dipanggil apabila langkah sebelumnya pada \textit{derived BPMN} sudah tercatat, seperti ditunjukkan pada Tabel~\ref{tab:endpoint-proses}.
 
 \begin{table}[H]
     \centering
@@ -422,7 +422,7 @@ Perubahan manual yang diperlukan agar produk dapat dikompilasi dan dijalankan di
         \midrule
         IM-1 & \textit{Generate WinVMJ} & Modul hasil pembuatan tidak dapat dikompilasi: impor tipe dari modul lain, tipe tanggal, serta \textit{getter} dan \textit{setter} asosiasi tidak dihasilkan dengan benar. Kode tersebut dilengkapi pada setiap modul. \\
         IM-2 & \textit{Generate WinVMJ} & \textit{Service} dan \textit{resource} pada \textit{delta module} tidak terhubung dengan \textit{core module} yang dimodifikasinya, dan \textit{endpoint} \texttt{detail} tidak membaca parameter \texttt{id}. Keduanya diperbaiki. \\
-        IM-3 & Derivasi BPMN-VP & \textit{Service task} berubah menjadi \textit{task} biasa pada BPMN turunan. Jenisnya dikembalikan sebelum konversi. \\
+        IM-3 & Derivasi BPMN-VP & \textit{Service task} berubah menjadi \textit{task} biasa pada \textit{derived BPMN}. Jenisnya dikembalikan sebelum konversi. \\
         IM-4 & BPMN to WinVMJ & \textit{Exclusive gateway} yang bercabang ke dua \textit{end event} tidak dapat dikonversi. Diagram BPMN-VP diberi \textit{gateway} penutup. \\
         IM-5 & BPMN to WinVMJ & \textit{Resource} proses hasil konversi tidak terdaftar ke \textit{router} dan hilang ketika \texttt{src} disusun ulang. Kelasnya ditanam pada kelas utama produk dan didaftarkan secara manual. \\
         IM-6 & BPMN to WinVMJ & Kondisi cabang \textit{exclusive gateway} dihasilkan bernilai \texttt{false}, dan \textit{endpoint} proses dihasilkan tanpa pemeriksaan autentikasi. Keduanya dilengkapi. \\
@@ -435,7 +435,7 @@ Selain intervensi tersebut, ditemukan dua kendala pada penyusunan produk. Pertam
 
 \section{Implementasi \textit{Plugin} Pembuat Kasus Uji}
 
-\textit{Plugin} \texttt{id.ac.ui.cs.prices.bpmn.testgen} membaca berkas BPMN turunan dengan \textit{parser} XML yang menolak deklarasi DOCTYPE sehingga aman dari serangan \textit{XML External Entity} (XXE). Titik gabung setiap \textit{parallel gateway} dicari dengan penelusuran \textit{breadth-first}, lalu jalur dari \textit{start event} ke \textit{end event} dienumerasi dengan penelusuran \textit{depth-first} dengan \textit{backtracking}. Elemen \texttt{task}, \texttt{userTask}, \texttt{serviceTask}, dan \texttt{manualTask} dikumpulkan sebagai langkah jalur. \textit{Service task} dan \textit{manual task} tidak dipanggil oleh kasus uji karena dijalankan otomatis oleh produk setelah \textit{task} pendahulunya. Nama \textit{endpoint} setiap \textit{task} diturunkan dari nama \textit{task} dengan aturan yang sama seperti BPMN to WinVMJ, misalnya Lihat Tagihan UKT menjadi \texttt{lihatTagihanUkt}. Berkas pemetaan \texttt{.properties} yang bersifat opsional dapat mengganti nama tersebut, menandai \textit{task} sebagai \texttt{AUTO} atau \texttt{SKIP}, menentukan kelas \textit{resource}, dan mendaftarkan BPMN turunan produk lain melalui properti \texttt{crossproduct.bpmn}.
+\textit{Plugin} \texttt{id.ac.ui.cs.prices.bpmn.testgen} membaca berkas \textit{derived BPMN} dengan \textit{parser} XML yang menolak deklarasi DOCTYPE sehingga aman dari serangan \textit{XML External Entity} (XXE). Titik gabung setiap \textit{parallel gateway} dicari dengan penelusuran \textit{breadth-first}, lalu jalur dari \textit{start event} ke \textit{end event} dienumerasi dengan penelusuran \textit{depth-first} dengan \textit{backtracking}. Elemen \texttt{task}, \texttt{userTask}, \texttt{serviceTask}, dan \texttt{manualTask} dikumpulkan sebagai langkah jalur. \textit{Service task} dan \textit{manual task} tidak dipanggil oleh kasus uji karena dijalankan otomatis oleh produk setelah \textit{task} pendahulunya. Nama \textit{endpoint} setiap \textit{task} diturunkan dari nama \textit{task} dengan aturan yang sama seperti BPMN to WinVMJ, misalnya Lihat Tagihan UKT menjadi \texttt{lihatTagihanUkt}. Berkas pemetaan \texttt{.properties} yang bersifat opsional dapat mengganti nama tersebut, menandai \textit{task} sebagai \texttt{AUTO} atau \texttt{SKIP}, menentukan kelas \textit{resource}, dan mendaftarkan \textit{derived BPMN} produk lain melalui properti \texttt{crossproduct.bpmn}.
 
 Dari jalur tersebut, \textit{plugin} menghasilkan empat kelas uji JUnit 5 untuk kategori \textit{happy path}, pelanggaran prasyarat, urutan produk lain, dan \textit{edge case}, dengan akhiran \texttt{\_HappyPath}, \texttt{\_SkipStep}, \texttt{\_CrossProduct}, dan \texttt{\_EdgeCase}. Seluruh kelas uji memanggil \textit{endpoint} melalui kelas pendukung \texttt{BpmnTestSupport} yang juga dihasilkan. Kelas ini mencari \textit{method endpoint} berdasarkan nama dengan \textit{reflection} dan mengembalikan status \texttt{UNAVAILABLE} apabila \textit{endpoint} tidak ada pada produk yang diuji. Karena \texttt{VMJExchange} pada WinVMJ hanya dapat dibuat dari objek \texttt{HttpExchange}, kelas pendukung membungkus \textit{payload} uji sebagai badan JSON pada \texttt{HttpExchange} tiruan di memori. Kelas \textit{resource} yang diuji dapat diganti melalui \textit{system property} \texttt{testgen.resource} tanpa menghasilkan ulang kasus uji. Pada kategori urutan produk lain, setiap urutan produk lain dijalankan pada satu instans proses, dan hasilnya dicatat sebagai \texttt{REJECTED\_ORDER} apabila suatu langkah ditolak oleh pemeriksaan urutan, \texttt{REJECTED\_UNAVAILABLE} apabila hanya \textit{endpoint} yang tidak tersedia yang menghentikan urutan, atau \texttt{ACCEPTED} apabila seluruh langkah diterima.
 
@@ -450,8 +450,8 @@ Susunan kelas uji JUnit yang dihasilkan ditunjukkan pada Gambar~\ref{fig:keluara
     \begin{tikzpicture}[
         b/.style={draw, rounded corners, align=center, text width=3.1cm, minimum height=0.9cm, font=\scriptsize},
         k/.style={draw, align=center, text width=2.6cm, minimum height=0.8cm, font=\scriptsize}]
-        \node[b] (bp) at (0,0) {BPMN turunan produk yang diuji};
-        \node[b] (lain) at (5,0) {BPMN turunan produk lain};
+        \node[b] (bp) at (0,0) {\textit{derived BPMN} produk yang diuji};
+        \node[b] (lain) at (5,0) {\textit{derived BPMN} produk lain};
         \node[b] (jalur) at (0,-1.7) {Enumerasi jalur dari \textit{start event} ke \textit{end event}};
         \node[k] (hp) at (-4.8,-3.6) {\texttt{\_HappyPath}};
         \node[k] (ss) at (-1.6,-3.6) {\texttt{\_SkipStep}};
