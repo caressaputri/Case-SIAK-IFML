@@ -230,6 +230,80 @@ Aktivitas yang dapat dilewati, yaitu Cek Kelayakan Beasiswa, dihubungkan dengan 
 
 Berkas pemetaan milik fitur yang dipilih diterapkan menurut prioritas, dari yang terkecil. Anotasi dari berkas berprioritas lebih besar menggantikan anotasi pada elemen yang sama. Dengan demikian, urutan bawaan pada \texttt{IsiRencanaStudi.json} berlaku pada Produk B, sedangkan pada Produk A urutan tersebut digantikan oleh \texttt{BayarDuluIRS.json}.
 
+\subsection{Diagram IFML}
+
+Alur transisi status proses pada \textit{Derived BPMN} memengaruhi urutan \textit{navigation flow} yang dapat dilalui pengguna pada sisi \textit{front-end} (FE). Oleh karena itu, interaksi antarmuka pada kedua produk dimodelkan menggunakan \textit{Interaction Flow Modeling Language} (IFML), yaitu bahasa pemodelan untuk merepresentasikan struktur \textit{view}, konten data, dan alur navigasi antarmuka pengguna. Pada IFML, setiap halaman dimodelkan sebagai \textit{view container}, elemen konten atau kontrol antarmuka di dalamnya dimodelkan sebagai \textit{view component} (seperti \textit{list}, \textit{details}, atau \textit{form}), dan transisi antar-\textit{view container} maupun antar-\textit{view component} dimodelkan sebagai \textit{navigation flow} yang dipicu oleh \textit{user event} maupun \textit{system event}. Pemodelan ini mencakup alur navigasi FE untuk peran mahasiswa dan dosen PA hingga tahap persetujuan IRS, serta peran admin akademik dalam mengelola tagihan dan pengguna. Setiap \textit{event} pada \textit{view component} memicu pemanggilan \textit{process endpoint} atau \textit{CRUD endpoint} pada \textit{back-end} (BE) yang dihasilkan pada tahap pembuatan \textit{process resource} (Tabel~\ref{tab:endpoint-proses}), sehingga urutan transisi \textit{state} pada \textit{navigation flow} FE selaras dengan urutan eksekusi yang ditegakkan oleh BE.
+
+\textit{View container} yang dimodelkan dikelompokkan menjadi tiga modul fungsional sesuai penyedia data dan cakupan fiturnya. Modul Tagihan (\texttt{Tagihan.core}) memuat \textit{view container} Detail Tagihan dan Detail Tagihan untuk Konfirmasi Pembayaran. Modul IRS (\texttt{IRS.core}) memuat \textit{view container} Daftar Mata Kuliah, Isi IRS, Ringkasan IRS, dan Persetujuan IRS. Modul Admin memuat \textit{view container} Menu Admin, Tambah Tagihan, Tambah User, Konfirmasi Pembayaran, dan Detail Tagihan Admin. Rincian \textit{view container}, \textit{view component}, serta \textit{event} pemicu \textit{navigation flow} pada modul Tagihan dan modul IRS ditunjukkan pada Tabel~\ref{tab:ifml-halaman}, sedangkan rincian pada modul Admin ditunjukkan pada Tabel~\ref{tab:ifml-halaman-admin}.
+
+\begin{table}[H]
+    \centering
+    \caption{\textit{View container} IFML pada modul Tagihan dan modul IRS}
+    \label{tab:ifml-halaman}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}X}
+        \toprule
+        \textbf{Modul} & \textbf{\textit{View Container}} & \textbf{Konten \textit{view component} dan \textit{event} pemicu \textit{navigation flow}} \\
+        \midrule
+        Tagihan (\texttt{Tagihan.core}) & Detail Tagihan & Menampilkan atribut tagihan UKT mahasiswa melalui \textit{details component}. \textit{Event} bayar UKT memicu \textit{navigation flow} menuju \textit{view container} Detail Tagihan untuk Konfirmasi Pembayaran. \\
+        & Detail Tagihan untuk Konfirmasi Pembayaran & Menampilkan status pembayaran tagihan sebagai \textit{guard condition} yang menentukan ketersediaan \textit{navigation flow} ke tahap berikutnya. \\
+        \midrule
+        IRS (\texttt{IRS.core}) & Daftar Mata Kuliah & Menampilkan daftar mata kuliah yang ditawarkan pada semester berjalan melalui \textit{list component}. \textit{Event} pilih mata kuliah memicu \textit{navigation flow} menuju \textit{view container} Isi IRS. \\
+        & Isi IRS & Menampilkan atribut identitas mahasiswa (nama dan NPM) serta daftar kelas mata kuliah beserta detail tiap kelas. Pemilihan kelas melalui \textit{checkbox} dan \textit{event} simpan memicu \textit{navigation flow} menuju \textit{view container} Ringkasan IRS. \\
+        & Ringkasan IRS & Menampilkan agregasi total SKS yang diambil beserta kelas terpilih. Tersedia \textit{event} ubah IRS yang memicu \textit{navigation flow} kembali ke \textit{view container} Isi IRS. \\
+        & Persetujuan IRS & \textit{View container} khusus peran dosen PA untuk meninjau IRS mahasiswa bimbingan dan memicu \textit{event} menyetujui atau menolak IRS. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{\textit{View container} IFML pada modul Admin}
+    \label{tab:ifml-halaman-admin}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}X}
+        \toprule
+        \textbf{\textit{View Container}} & \textbf{Konten \textit{view component} dan \textit{event} pemicu \textit{navigation flow}} \\
+        \midrule
+        Menu Admin & \textit{View container} awal admin akademik setelah autentikasi, menyediakan \textit{navigation flow} menuju Tambah Tagihan, Tambah User, dan Konfirmasi Pembayaran. \\
+        Tambah Tagihan & Memuat \textit{form component} dengan \textit{field} Mahasiswa, Semester, dan tanggal jatuh tempo (\textit{date picker}). Pemilihan entitas mahasiswa memicu \textit{data flow} pengisian atribut otomatis. \\
+        Tambah User & Memuat \textit{form component} dengan \textit{field} Nama, \textit{email}, dan \textit{password} untuk membuat entitas pengguna baru. \\
+        Konfirmasi Pembayaran & Menampilkan daftar tagihan seluruh mahasiswa melalui \textit{list component}. \textit{Event} Detail pada setiap baris memicu \textit{navigation flow} berparameter ke \textit{view container} Detail Tagihan Admin. \\
+        Detail Tagihan Admin & Menampilkan rincian satu entitas tagihan melalui \textit{details component} dan menyediakan \textit{event} Konfirmasi Pembayaran atau Hapus Tagihan. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Pada \textit{view container} Tambah Tagihan, pemilihan entitas mahasiswa secara otomatis mengisi atribut Fakultas, Program Studi, Golongan UKT, dan Jumlah tagihan berdasarkan data mahasiswa dengan acuan tarif Keputusan Rektor UI Nomor 1117/SK/R/UI/2024. Pada \textit{view container} Konfirmasi Pembayaran, setiap item pada \textit{list component} menampilkan atribut NPM, Nama Mahasiswa, Semester, Jumlah Tagihan, Status Pembayaran, dan \texttt{id\_tagihan}.
+
+Kedua produk menggunakan himpunan \textit{view container} yang sama, tetapi berbeda pada struktur \textit{navigation flow} antar-\textit{view container} sesuai variasi urutan proses pada Tabel~\ref{tab:bpmn-turunan}. \textit{View container} pada modul Admin tidak berubah antarproduk, tetapi eksekusi \textit{event} Konfirmasi Pembayaran oleh admin mengubah \textit{state} tagihan yang menjadi \textit{guard condition} bagi kelanjutan \textit{navigation flow} mahasiswa maupun dosen PA, sehingga pengaruhnya berbeda pada tiap produk.
+
+\subsubsection{Diagram IFML Produk A}
+
+Pada Produk A, fitur \texttt{BayarDuluIRS} aktif sehingga konfirmasi pembayaran UKT menjadi prasyarat akses ke modul IRS. Sebelum transaksi pembayaran dilakukan, admin akademik masuk ke \textit{view container} Menu Admin dan membuat entitas tagihan melalui Tambah Tagihan. Setelah autentikasi, mahasiswa diarahkan ke \textit{view container} Detail Tagihan pada modul Tagihan. Mahasiswa kemudian memicu \textit{event} bayar UKT yang mengarahkan \textit{navigation flow} ke Detail Tagihan untuk Konfirmasi Pembayaran. Validasi pembayaran dilakukan oleh admin melalui Konfirmasi Pembayaran menuju Detail Tagihan Admin. \textit{Navigation flow} dari Detail Tagihan untuk Konfirmasi Pembayaran menuju modul IRS hanya aktif apabila status pembayaran bernilai terkonfirmasi, selaras dengan \textit{process endpoint} \texttt{isiRencanaStudi} yang pada Produk A mensyaratkan \textit{state} \texttt{konfirmasiPembayaran} (Tabel~\ref{tab:endpoint-proses}). Selama \textit{guard condition} status konfirmasi belum terpenuhi, alur navigasi mahasiswa tertahan pada modul Tagihan.
+
+Setelah status pembayaran terkonfirmasi, mahasiswa membuka \textit{view container} Daftar Mata Kuliah dan memicu \textit{event} pilih mata kuliah menuju Isi IRS. Pada Isi IRS, mahasiswa memilih kelas dan memicu \textit{event} simpan yang memanggil validasi BE (bentrok jadwal, kapasitas kelas, dan batas SKS), lalu meneruskan \textit{navigation flow} ke Ringkasan IRS. Pada Ringkasan IRS, mahasiswa dapat memicu \textit{event} ubah IRS untuk kembali ke Isi IRS atau memicu \textit{event} pengajuan IRS menuju \textit{view container} Persetujuan IRS milik dosen PA untuk disetujui atau ditolak. Alur lengkap Produk A ditunjukkan pada Gambar~\ref{fig:ifml-produk-a}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{gambar/bab4/ifml-produk-a.png}
+    \caption{Diagram IFML Produk A (bayar dahulu, kemudian isi IRS)}
+    \label{fig:ifml-produk-a}
+\end{figure}
+
+\subsubsection{Diagram IFML Produk B}
+
+Pada Produk B, fitur \texttt{BayarDuluIRS} tidak aktif sehingga berlaku urutan bawaan, yaitu pengisian IRS dilakukan terlebih dahulu sebelum pembayaran UKT. Seperti pada Produk A, entitas tagihan dibuat oleh admin akademik melalui \textit{view container} Tambah Tagihan. Setelah autentikasi dan mengakses Detail Tagihan, mahasiswa dapat langsung menempuh \textit{navigation flow} menuju modul IRS tanpa menunggu konfirmasi pembayaran, selaras dengan \textit{process endpoint} \texttt{isiRencanaStudi} yang pada Produk B hanya mensyaratkan \texttt{lihatTagihanUkt} (Tabel~\ref{tab:endpoint-proses}). Mahasiswa melalui \textit{view container} Daftar Mata Kuliah, Isi IRS, dan Ringkasan IRS dengan mekanisme \textit{event} dan \textit{navigation flow} yang sama seperti pada Produk A, termasuk \textit{event} ubah IRS.
+
+Setelah Ringkasan IRS, \textit{navigation flow} mahasiswa kembali ke modul Tagihan untuk membayar UKT dan diarahkan ke Detail Tagihan untuk Konfirmasi Pembayaran. Admin kemudian memproses validasi melalui Konfirmasi Pembayaran dan Detail Tagihan Admin. Pada Produk B, \textit{navigation flow} menuju \textit{view container} Persetujuan IRS milik dosen PA baru terbuka setelah pembayaran terkonfirmasi, selaras dengan \textit{process endpoint} \texttt{persetujuanDosenPa} yang pada Produk B mensyaratkan \textit{state} \texttt{konfirmasiPembayaran}. Dengan demikian, \textit{navigation flow} kedua produk bertemu pada \textit{view container} Persetujuan IRS, tetapi pada Produk A \textit{view container} tersebut didahului oleh Ringkasan IRS, sedangkan pada Produk B didahului oleh proses konfirmasi pembayaran. Alur lengkap Produk B ditunjukkan pada Gambar~\ref{fig:ifml-produk-b}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{gambar/bab4/ifml-produk-b.png}
+    \caption{Diagram IFML Produk B (isi IRS dahulu, kemudian bayar)}
+    \label{fig:ifml-produk-b}
+\end{figure}
+
+Perbedaan kedua diagram menunjukkan bahwa variasi urutan eksekusi proses pada BE tercermin langsung sebagai \textit{guard condition} pada \textit{navigation flow} FE. Pada Produk A, pembatas navigasi berada pada transisi dari modul Tagihan ke modul IRS. Pada Produk B, pembatas navigasi berada pada transisi dari modul IRS ke \textit{view container} Persetujuan IRS. Pada kedua produk, pembatas tersebut terbuka setelah \textit{event} Konfirmasi Pembayaran dieksekusi oleh admin pada modul Admin.
+
 \section{Derivasi dan Pembuatan Kode Produk}
 
 \subsection{Pembuatan Modul}
