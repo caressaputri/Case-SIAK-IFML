@@ -240,77 +240,112 @@ Berkas pemetaan milik fitur yang dipilih diterapkan menurut prioritas, dari yang
 
 \subsection{Diagram IFML}
 
-Alur transisi status proses pada BPMN hasil transformasi memengaruhi urutan \textit{navigation flow} yang dapat dilalui pengguna pada sisi \textit{front-end} (FE). Oleh karena itu, interaksi antarmuka pada kedua produk dimodelkan menggunakan \textit{Interaction Flow Modeling Language} (IFML), yaitu bahasa pemodelan untuk merepresentasikan struktur \textit{view}, konten data, dan alur navigasi antarmuka pengguna. Pada IFML, setiap halaman dimodelkan sebagai \textit{view container}, elemen konten atau kontrol antarmuka di dalamnya dimodelkan sebagai \textit{view component} (seperti \textit{list}, \textit{details}, atau \textit{form}), dan transisi antar-\textit{view container} maupun antar-\textit{view component} dimodelkan sebagai \textit{navigation flow} yang dipicu oleh \textit{user event} maupun \textit{system event}. Pemodelan ini mencakup alur navigasi FE untuk peran mahasiswa dan dosen PA hingga tahap persetujuan IRS, serta peran admin akademik dalam mengelola tagihan dan pengguna. Setiap \textit{event} pada \textit{view component} memicu pemanggilan \textit{process endpoint} atau \textit{CRUD endpoint} pada \textit{back-end} (BE) yang dihasilkan pada tahap pembuatan \textit{process resource} (Tabel~\ref{tab:endpoint-proses}), sehingga urutan transisi \textit{state} pada \textit{navigation flow} FE selaras dengan urutan eksekusi yang ditegakkan oleh BE.
+Alur transisi status proses pada \textit{Derived BPMN} memengaruhi urutan \textit{navigation flow} yang dapat dilalui pengguna pada sisi \textit{front-end} (FE). Interaksi antarmuka dimodelkan menggunakan \textit{Interaction Flow Modeling Language} (IFML) pada lingkungan PRICES-IDE untuk merepresentasikan struktur \textit{view}, pengikatan data, pemrosesan aksi, dan alur navigasi pengguna. Pada pemodelan ini, batasan cakupan fitur direpresentasikan melalui \texttt{ModuleDefinition}, halaman antarmuka dimodelkan sebagai \texttt{ViewContainer}, dan elemen konten atau kontrol di dalamnya dimodelkan sebagai \texttt{ViewComponent} (seperti \textit{List}, \textit{Details}, dan \textit{Form}) yang terhubung dengan \textit{DataBinding} serta \textit{VisualizationAttribute}. Perpindahan antarhalaman maupun eksekusi operasi \textit{back-end} (BE) dimodelkan melalui \texttt{NavigationFlow}, \texttt{DataFlow}, dan \texttt{Action} yang dipicu oleh \textit{event} pengguna maupun sistem, disertai \textit{ParameterBindingGroup} untuk meneruskan parameter antar-elemen (seperti pemetaan parameter \texttt{id}) serta anotasi rute URL (\textit{path endpoint}), metode HTTP (POST, DELETE), dan aturan validasi (\texttt{Required}, \texttt{isCurrency}).
 
-\textit{View container} yang dimodelkan dikelompokkan menjadi tiga modul fungsional sesuai penyedia data dan cakupan fiturnya. Modul Tagihan (\texttt{Tagihan.core}) memuat \textit{view container} Detail Tagihan dan Detail Tagihan untuk Konfirmasi Pembayaran. Modul IRS (\texttt{IRS.core}) memuat \textit{view container} Daftar Mata Kuliah, Isi IRS, Ringkasan IRS, dan Persetujuan IRS. Modul Admin memuat \textit{view container} Menu Admin, Tambah Tagihan, Tambah User, Konfirmasi Pembayaran, dan Detail Tagihan Admin. Rincian \textit{view container}, \textit{view component}, serta \textit{event} pemicu \textit{navigation flow} pada modul Tagihan dan modul IRS ditunjukkan pada Tabel~\ref{tab:ifml-halaman}, sedangkan rincian pada modul Admin ditunjukkan pada Tabel~\ref{tab:ifml-halaman-admin}.
+Berbeda dengan pemodelan yang memisahkan diagram antarmuka per varian produk secara penuh, rancangan IFML pada lini produk perangkat lunak ini diorganisasikan secara modular ke dalam modul inti (\textit{core module}) yang dapat digunakan kembali, yaitu modul Tagihan (\texttt{Tagihan.core}) dan modul Pengisian IRS (\texttt{IRS.core}). Variasi alur navigasi antara Produk A (fitur \texttt{BayarDuluIRS} aktif) dan Produk B (fitur \texttt{BayarDuluIRS} tidak aktif) tidak dicapai dengan menggandakan struktur \texttt{ViewContainer}, melainkan dikendalikan melalui \textit{guard condition} status pembayaran serta prasyarat \textit{state} pada pemanggilan \textit{endpoint} BE.
 
-\begin{table}[H]
-    \centering
-    \caption{\textit{View container} IFML pada modul Tagihan dan modul IRS}
-    \label{tab:ifml-halaman}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}X}
-        \toprule
-        \textbf{Modul} & \textbf{\textit{View Container}} & \textbf{Konten \textit{view component} dan \textit{event} pemicu \textit{navigation flow}} \\
-        \midrule
-        Tagihan (\texttt{Tagihan.core}) & Detail Tagihan & Menampilkan atribut tagihan UKT mahasiswa melalui \textit{details component}. \textit{Event} bayar UKT memicu \textit{navigation flow} menuju \textit{view container} Detail Tagihan untuk Konfirmasi Pembayaran. \\
-        & Detail Tagihan untuk Konfirmasi Pembayaran & Menampilkan status pembayaran tagihan sebagai \textit{guard condition} yang menentukan ketersediaan \textit{navigation flow} ke tahap berikutnya. \\
-        \midrule
-        IRS (\texttt{IRS.core}) & Daftar Mata Kuliah & Menampilkan daftar mata kuliah yang ditawarkan pada semester berjalan melalui \textit{list component}. \textit{Event} pilih mata kuliah memicu \textit{navigation flow} menuju \textit{view container} Isi IRS. \\
-        & Isi IRS & Menampilkan atribut identitas mahasiswa (nama dan NPM) serta daftar kelas mata kuliah beserta detail tiap kelas. Pemilihan kelas melalui \textit{checkbox} dan \textit{event} simpan memicu \textit{navigation flow} menuju \textit{view container} Ringkasan IRS. \\
-        & Ringkasan IRS & Menampilkan agregasi total SKS yang diambil beserta kelas terpilih. Tersedia \textit{event} ubah IRS yang memicu \textit{navigation flow} kembali ke \textit{view container} Isi IRS. \\
-        & Persetujuan IRS & \textit{View container} khusus peran dosen PA untuk meninjau IRS mahasiswa bimbingan dan memicu \textit{event} menyetujui atau menolak IRS. \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+\subsubsection{Modul Tagihan (\texttt{Tagihan.core})}
 
-\begin{table}[H]
-    \centering
-    \caption{\textit{View container} IFML pada modul Admin}
-    \label{tab:ifml-halaman-admin}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}X}
-        \toprule
-        \textbf{\textit{View Container}} & \textbf{Konten \textit{view component} dan \textit{event} pemicu \textit{navigation flow}} \\
-        \midrule
-        Menu Admin & \textit{View container} awal admin akademik setelah autentikasi, menyediakan \textit{navigation flow} menuju Tambah Tagihan, Tambah User, dan Konfirmasi Pembayaran. \\
-        Tambah Tagihan & Memuat \textit{form component} dengan \textit{field} Mahasiswa, Semester, dan tanggal jatuh tempo (\textit{date picker}). Pemilihan entitas mahasiswa memicu \textit{data flow} pengisian atribut otomatis. \\
-        Tambah User & Memuat \textit{form component} dengan \textit{field} Nama, \textit{email}, dan \textit{password} untuk membuat entitas pengguna baru. \\
-        Konfirmasi Pembayaran & Menampilkan daftar tagihan seluruh mahasiswa melalui \textit{list component}. \textit{Event} Detail pada setiap baris memicu \textit{navigation flow} berparameter ke \textit{view container} Detail Tagihan Admin. \\
-        Detail Tagihan Admin & Menampilkan rincian satu entitas tagihan melalui \textit{details component} dan menyediakan \textit{event} Konfirmasi Pembayaran atau Hapus Tagihan. \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+Modul Tagihan (\texttt{Tagihan.core}) dimodelkan dalam \texttt{ModuleDefinition} Tagihan dengan rute utama \texttt{/tagihan} dan \texttt{/tagihan/:id}. Modul ini menangani penampilan daftar maupun rincian tagihan UKT mahasiswa serta proses validasi pembayaran. Rincian komponen pada modul \texttt{Tagihan.core} adalah sebagai berikut:
 
-Pada \textit{view container} Tambah Tagihan, pemilihan entitas mahasiswa secara otomatis mengisi atribut Fakultas, Program Studi, Golongan UKT, dan Jumlah tagihan berdasarkan data mahasiswa dengan acuan tarif Keputusan Rektor UI Nomor 1117/SK/R/UI/2024.\footnote{\label{fn:sk-ukt-b4}Keputusan Rektor Universitas Indonesia Nomor 1117/SK/R/UI/2024 tentang Tarif Uang Kuliah Tunggal bagi Mahasiswa Program Sarjana dan Program Pendidikan Vokasi Jalur Seleksi Nasional Berbasis Prestasi, Jalur Seleksi Nasional Berbasis Tes, dan Jalur Mandiri Tahun Akademik 2024/2025, Diktum Kesatu dan Lampiran.} Pada \textit{view container} Konfirmasi Pembayaran, setiap item pada \textit{list component} menampilkan atribut NPM, Nama Mahasiswa, Semester, Jumlah Tagihan, Status Pembayaran, dan \texttt{id\_tagihan}.
+\begin{itemize}
+    \item \textbf{Table Tagihan Page}: \texttt{ViewContainer} yang memuat komponen \textit{List} bernama \texttt{Table Tagihan} dengan \textit{DataBinding} \texttt{List Tagihan}. Komponen ini menampilkan atribut \texttt{id\_tagihan} (UUID), \texttt{Semester} (String), \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Jumlah Tagihan} (Integer), dan \texttt{Status Pembayaran}, serta menyimpan \texttt{IFMLParameter id}. Pada baris daftar tersedia \textit{event} Detail yang memicu \texttt{NavigationFlow} berparameter melalui \textit{ParameterBindingGroup} (\texttt{id -> id}) menuju Detail Tagihan Page.
+    \item \textbf{Detail Tagihan Page}: \texttt{ViewContainer} yang memuat komponen \textit{Details} bernama \texttt{Detail Tagihan} dengan \textit{DataBinding} \texttt{Detail Tagihan}. Komponen ini menerima \texttt{IFMLParameter id} dan menampilkan atribut \texttt{id} (UUID), \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Semester} (String), \texttt{Jumlah Tagihan} (Integer, beranotasi validasi \texttt{isCurrency}), \texttt{Jumlah Terbayar} (Integer, beranotasi validasi \texttt{isCurrency}), \texttt{Jatuh Tempo} (DateTime), dan \texttt{Status Pembayaran}. Pada halaman ini tersedia \textit{event} Konfirmasi Pembayaran yang berfungsi memvalidasi pelunasan tagihan sekaligus memperbarui status pembayaran menjadi terkonfirmasi sebagai \textit{guard condition} bagi proses akademik berikutnya.
+\end{itemize}
 
-Kedua produk menggunakan himpunan \textit{view container} yang sama, tetapi berbeda pada struktur \textit{navigation flow} antar-\textit{view container} sesuai variasi urutan proses pada Tabel~\ref{tab:bpmn-turunan}. \textit{View container} pada modul Admin tidak berubah antarproduk, tetapi eksekusi \textit{event} Konfirmasi Pembayaran oleh admin mengubah \textit{state} tagihan yang menjadi \textit{guard condition} bagi kelanjutan \textit{navigation flow} mahasiswa maupun dosen PA, sehingga pengaruhnya berbeda pada tiap produk.
-
-\subsubsection{Diagram IFML Produk A}
-
-Pada Produk A, fitur \texttt{BayarDuluIRS} dipilih sehingga konfirmasi pembayaran UKT menjadi prasyarat akses ke modul IRS. Sebelum transaksi pembayaran dilakukan, admin akademik masuk ke \textit{view container} Menu Admin dan membuat entitas tagihan melalui Tambah Tagihan. Setelah autentikasi, mahasiswa diarahkan ke \textit{view container} Detail Tagihan pada modul Tagihan. Mahasiswa kemudian memicu \textit{event} bayar UKT yang mengarahkan \textit{navigation flow} ke Detail Tagihan untuk Konfirmasi Pembayaran. Validasi pembayaran dilakukan oleh admin melalui Konfirmasi Pembayaran menuju Detail Tagihan Admin. \textit{Navigation flow} dari Detail Tagihan untuk Konfirmasi Pembayaran menuju modul IRS hanya aktif apabila status pembayaran bernilai terkonfirmasi, selaras dengan \textit{process endpoint} \texttt{isiRencanaStudi} yang pada Produk A mensyaratkan \textit{state} \texttt{konfirmasiPembayaran} (Tabel~\ref{tab:endpoint-proses}). Selama \textit{guard condition} status konfirmasi belum terpenuhi, alur navigasi mahasiswa tertahan pada modul Tagihan.
-
-Setelah status pembayaran terkonfirmasi, mahasiswa membuka \textit{view container} Daftar Mata Kuliah dan memicu \textit{event} pilih mata kuliah menuju Isi IRS. Pada Isi IRS, mahasiswa memilih kelas dan memicu \textit{event} simpan yang memanggil validasi BE (bentrok jadwal, kapasitas kelas, dan batas SKS), lalu meneruskan \textit{navigation flow} ke Ringkasan IRS. Pada Ringkasan IRS, mahasiswa dapat memicu \textit{event} ubah IRS untuk kembali ke Isi IRS atau memicu \textit{event} pengajuan IRS menuju \textit{view container} Persetujuan IRS milik dosen PA untuk disetujui atau ditolak. Alur lengkap Produk A ditunjukkan pada Gambar~\ref{fig:ifml-produk-a}.
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
+    \toprule
+    \textbf{\textit{View Container}} & \textbf{\textit{View Component} dan \textit{DataBinding}} & \textbf{Atribut dan Parameter} & \textbf{\textit{Event} dan Alur Navigasi} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{\textit{View Container}} & \textbf{\textit{View Component} dan \textit{DataBinding}} & \textbf{Atribut dan Parameter} & \textbf{\textit{Event} dan Alur Navigasi} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endlastfoot
+    \textbf{Table Tagihan Page} (rute: \texttt{/tagihan}) & Komponen \textit{List}: \texttt{Table Tagihan} (\textit{DataBinding}: \texttt{List Tagihan}) & Atribut: \texttt{id\_tagihan} (UUID), \texttt{Semester} (String), \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Jumlah Tagihan} (Integer), \texttt{Status Pembayaran}. Parameter: \texttt{id} (UUID). & \textit{Event Detail} memicu \texttt{NavigationFlow} berparameter (\texttt{id -> id}) menuju Detail Tagihan Page. \\
+    \midrule
+    \textbf{Detail Tagihan Page} (rute: \texttt{/tagihan/\allowbreak:id}) & Komponen \textit{Details}: \texttt{Detail Tagihan} (\textit{DataBinding}: \texttt{Detail Tagihan}) & Atribut: \texttt{id} (UUID), \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Semester} (String), \texttt{Jumlah Tagihan} (Integer, \texttt{isCurrency}), \texttt{Jumlah Terbayar} (Integer, \texttt{isCurrency}), \texttt{Jatuh Tempo} (DateTime), \texttt{Status Pembayaran}. Parameter masukan: \texttt{id}. & \textit{Event Konfirmasi Pembayaran} memperbarui status pembayaran menjadi terkonfirmasi (\textit{guard condition} proses akademik). \\
+\end{longtable}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{gambar/bab4/ifml-produk-a.png}
-    \caption{Diagram IFML Produk A (bayar dahulu, kemudian isi IRS)}
-    \label{fig:ifml-produk-a}
+    \includegraphics[width=\textwidth]{gambar/bab4/ifml-tagihan.png}
+    \caption{Diagram IFML Modul Tagihan (\texttt{Tagihan.core})}
+    \label{fig:ifml-tagihan}
 \end{figure}
 
-\subsubsection{Diagram IFML Produk B}
+\subsubsection{Modul Pengisian IRS (\texttt{IRS.core})}
 
-Pada Produk B, fitur \texttt{BayarDuluIRS} tidak dipilih sehingga berlaku urutan bawaan, yaitu pengisian IRS dilakukan terlebih dahulu sebelum pembayaran UKT. Seperti pada Produk A, entitas tagihan dibuat oleh admin akademik melalui \textit{view container} Tambah Tagihan. Setelah autentikasi dan mengakses Detail Tagihan, mahasiswa dapat langsung menempuh \textit{navigation flow} menuju modul IRS tanpa menunggu konfirmasi pembayaran, selaras dengan \textit{process endpoint} \texttt{isiRencanaStudi} yang pada Produk B hanya mensyaratkan \texttt{lihatTagihanUkt} (Tabel~\ref{tab:endpoint-proses}). Mahasiswa melalui \textit{view container} Daftar Mata Kuliah, Isi IRS, dan Ringkasan IRS dengan mekanisme \textit{event} dan \textit{navigation flow} yang sama seperti pada Produk A, termasuk \textit{event} ubah IRS.
+Modul Pengisian IRS (\texttt{IRS.core}) dimodelkan dalam \texttt{ModuleDefinition} \texttt{Pengisian IRS} yang mencakup alur pemilihan mata kuliah, pengisian rencana studi, peninjauan ringkasan, penghapusan rencana studi, hingga persetujuan oleh dosen pembimbing akademik (PA) melalui rute \texttt{/irs}, \texttt{/irs/:id}, \texttt{/irs/tambah}, \texttt{/irs/ringkasan}, \texttt{/irs/persetujuan}, dan \texttt{/irs/persetujuan/:id}. Rincian komponen pada modul \texttt{IRS.core} adalah sebagai berikut:
 
-Setelah Ringkasan IRS, \textit{navigation flow} mahasiswa kembali ke modul Tagihan untuk membayar UKT dan diarahkan ke Detail Tagihan untuk Konfirmasi Pembayaran. Admin kemudian memproses validasi melalui Konfirmasi Pembayaran dan Detail Tagihan Admin. Pada Produk B, \textit{navigation flow} menuju \textit{view container} Persetujuan IRS milik dosen PA baru terbuka setelah pembayaran terkonfirmasi, selaras dengan \textit{process endpoint} \texttt{persetujuanDosenPa} yang pada Produk B mensyaratkan \textit{state} \texttt{konfirmasiPembayaran}. Dengan demikian, \textit{navigation flow} kedua produk bertemu pada \textit{view container} Persetujuan IRS, tetapi pada Produk A \textit{view container} tersebut didahului oleh Ringkasan IRS, sedangkan pada Produk B didahului oleh proses konfirmasi pembayaran. Alur lengkap Produk B ditunjukkan pada Gambar~\ref{fig:ifml-produk-b}.
+\begin{itemize}
+    \item \textbf{Table Mata Kuliah Page}: \texttt{ViewContainer} yang memuat komponen \textit{List} bernama \texttt{Table Mata Kuliah} dengan \textit{DataBinding} \texttt{List Mata Kuliah} untuk menampilkan daftar mata kuliah yang ditawarkan beserta atribut \texttt{Nama Kelas} (String) dan \texttt{Kapasitas} (Integer). \texttt{ViewContainer} ini menyediakan \textit{event} navigasi menuju Isi IRS Page untuk pengisian kelas maupun menuju alur ringkasan dan persetujuan IRS.
+    \item \textbf{Isi IRS Page}: \texttt{ViewContainer} yang memuat komponen \textit{Form} bernama \texttt{Isi IRS} untuk memilih kelas mata kuliah yang akan diambil mahasiswa. \textit{Event} Save pada \textit{form} tersebut memicu \texttt{Action} Save Kelas Mahasiswa (metode HTTP POST ke \textit{endpoint} BE) yang mengeksekusi validasi bentrok jadwal, kapasitas kelas, dan batas maksimal SKS sebelum meneruskan \texttt{NavigationFlow} ke Table Ringkasan Page.
+    \item \textbf{Table Ringkasan Page}: \texttt{ViewContainer} yang memuat komponen \textit{List} bernama \texttt{Table Ringkasan} dengan \textit{DataBinding} \texttt{List Ringkasan}. Komponen ini menampilkan atribut \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Status} (String), \texttt{Total SKS} (Integer), \texttt{Alasan Pembatalan} (String), \texttt{Mulai} (DateTime), \texttt{Akhir} (DateTime), serta \texttt{IFMLParameter id}. Tersedia \textit{event} Detail yang mengarahkan \texttt{NavigationFlow} menuju Detail IRS Page.
+    \item \textbf{Detail IRS Page}: \texttt{ViewContainer} yang memuat komponen \textit{Details} bernama \texttt{Detail IRS} dengan \texttt{IFMLParameter id} untuk menampilkan rincian rencana studi terpilih. Halaman ini menyediakan \textit{event} Edit serta \textit{event} Hapus yang memicu \texttt{Action} Delete Pengisian Rencana Studi (metode HTTP DELETE ke rute \texttt{/irs/:id}).
+    \item \textbf{Persetujuan IRS Page}: \texttt{ViewContainer} khusus peran dosen PA yang memuat komponen \textit{List} bernama \texttt{Table Persetujuan} dengan \textit{DataBinding} \texttt{List Persetujuan}. Daftar pengajuan IRS mahasiswa bimbingan ditampilkan dengan atribut \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Status} (String), \texttt{Total SKS} (Integer), dan \texttt{IFMLParameter id}. \textit{Event} Detail pada baris daftar memicu \texttt{NavigationFlow} menuju Detail Persetujuan Page.
+    \item \textbf{Detail Persetujuan Page}: \texttt{ViewContainer} yang memuat komponen \textit{Details} bernama \texttt{Detail Persetujuan} dengan \textit{DataBinding} \texttt{Detail Persetujuan}, menampilkan atribut \texttt{NPM} (String), \texttt{Nama Mahasiswa} (String), \texttt{Status} (String), \texttt{Total SKS} (Integer), \texttt{Alasan Pembatalan} (String), dan \texttt{IFMLParameter id}. Halaman ini menyediakan \textit{event} Setujui yang memicu \texttt{Action} Setujui Pengisian Rencana Studi (metode HTTP POST ke rute \texttt{/irs/persetujuan/:id}) dan \textit{event} Tolak yang memicu \texttt{Action} Tolak Pengisian Rencana Studi (metode HTTP POST ke rute \texttt{/irs/persetujuan/:id}).
+\end{itemize}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
+    \toprule
+    \textbf{\textit{View Container}} & \textbf{\textit{View Component} dan \textit{DataBinding}} & \textbf{Atribut dan Parameter} & \textbf{\textit{Event} dan \textit{Action}} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{\textit{View Container}} & \textbf{\textit{View Component} dan \textit{DataBinding}} & \textbf{Atribut dan Parameter} & \textbf{\textit{Event} dan \textit{Action}} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endlastfoot
+    \textbf{Table Mata Kuliah Page} (rute: \texttt{/irs}) & Komponen \textit{List}: \texttt{Table Mata Kuliah} (\textit{DataBinding}: \texttt{List Mata Kuliah}) & Atribut: \texttt{Nama Kelas} (String), \texttt{Kapasitas} (Integer). & \textit{Event} navigasi ke Isi IRS Page, alur ringkasan, dan persetujuan IRS. \\
+    \midrule
+    \textbf{Isi IRS Page} (rute: \texttt{/irs/\allowbreak tambah}) & Komponen \textit{Form}: \texttt{Isi IRS} & Masukan pilihan kelas mata kuliah. & \textit{Event Save} memicu \texttt{Action} \texttt{Save Kelas Mahasiswa} (HTTP POST) dan meneruskan alur ke Table Ringkasan Page. \\
+    \midrule
+    \textbf{Table Ringkasan Page} (rute: \texttt{/irs/\allowbreak ringkasan}) & Komponen \textit{List}: \texttt{Table Ringkasan} (\textit{DataBinding}: \texttt{List Ringkasan}) & Atribut: \texttt{NPM}, \texttt{Nama Mahasiswa}, \texttt{Status}, \texttt{Total SKS}, \texttt{Alasan Pembatalan}, \texttt{Mulai}, \texttt{Akhir}. Parameter: \texttt{id}. & \textit{Event Detail} mengarahkan \texttt{NavigationFlow} ke Detail IRS Page. \\
+    \midrule
+    \textbf{Detail IRS Page} (rute: \texttt{/irs/:id}) & Komponen \textit{Details}: \texttt{Detail IRS} & Atribut rincian rencana studi. Parameter: \texttt{id}. & \textit{Event Edit} dan \textit{event Hapus} yang memicu \texttt{Action} \texttt{Delete Pengisian Rencana Studi} (HTTP DELETE). \\
+    \midrule
+    \textbf{Persetujuan IRS Page} (rute: \texttt{/irs/\allowbreak persetujuan}) & Komponen \textit{List}: \texttt{Table Persetujuan} (\textit{DataBinding}: \texttt{List Persetujuan}) & Atribut: \texttt{NPM}, \texttt{Nama Mahasiswa}, \texttt{Status}, \texttt{Total SKS}. Parameter: \texttt{id}. & \textit{Event Detail} memicu \texttt{NavigationFlow} ke Detail Persetujuan Page. \\
+    \midrule
+    \textbf{Detail Persetujuan Page} (rute: \texttt{/irs/\allowbreak persetujuan/\allowbreak:id}) & Komponen \textit{Details}: \texttt{Detail Persetujuan} (\textit{DataBinding}: \texttt{Detail Persetujuan}) & Atribut: \texttt{NPM}, \texttt{Nama Mahasiswa}, \texttt{Status}, \texttt{Total SKS}, \texttt{Alasan Pembatalan}. Parameter: \texttt{id}. & \textit{Event Setujui} (\texttt{Action} Setujui, HTTP POST) dan \textit{event Tolak} (\texttt{Action} Tolak, HTTP POST). \\
+\end{longtable}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{gambar/bab4/ifml-produk-b.png}
-    \caption{Diagram IFML Produk B (isi IRS dahulu, kemudian bayar)}
-    \label{fig:ifml-produk-b}
+    \includegraphics[width=\textwidth]{gambar/bab4/ifml-irs.png}
+
+    \medskip
+    \includegraphics[width=\textwidth]{gambar/bab4/ifml-irs-persetujuan.png}
+    \caption{Diagram IFML Modul Pengisian IRS (\texttt{IRS.core})}
+    \label{fig:ifml-irs}
 \end{figure}
 
-Perbedaan kedua diagram menunjukkan bahwa variasi urutan eksekusi proses pada BE tercermin langsung sebagai \textit{guard condition} pada \textit{navigation flow} FE. Pada Produk A, pembatas navigasi berada pada transisi dari modul Tagihan ke modul IRS. Pada Produk B, pembatas navigasi berada pada transisi dari modul IRS ke \textit{view container} Persetujuan IRS. Pada kedua produk, pembatas tersebut terbuka setelah \textit{event} Konfirmasi Pembayaran dieksekusi oleh admin pada modul Admin.
+\subsubsection{Keterkaitan Modul Inti terhadap Variasi Produk A dan Produk B}
+
+Meskipun Produk A dan Produk B menggunakan himpunan \texttt{ViewContainer}, \texttt{ViewComponent}, dan \texttt{Action} yang sama pada \texttt{Tagihan.core} dan \texttt{IRS.core}, titik pemberlakuan \textit{guard condition} status pembayaran membedakan urutan navigasi antarmuka yang dapat ditempuh pengguna:
+
+\begin{itemize}
+    \item \textbf{Konfigurasi Produk A (\texttt{BayarDuluIRS} Aktif)}: Konfirmasi pembayaran UKT menjadi prasyarat mutlak sebelum mahasiswa dapat mengakses modul \texttt{IRS.core}. Setelah melihat tagihan pada \texttt{Tagihan.core} dan \textit{event} Konfirmasi Pembayaran dijalankan pada Detail Tagihan Page, \textit{state} pembayaran berubah menjadi terkonfirmasi. \textit{Guard condition} ini membuka akses menuju Table Mata Kuliah Page, Isi IRS Page, dan Table Ringkasan Page pada \texttt{IRS.core}, yang kemudian diteruskan ke Persetujuan IRS Page dan Detail Persetujuan Page bagi dosen PA.
+    \item \textbf{Konfigurasi Produk B (\texttt{BayarDuluIRS} Tidak Aktif)}: Mahasiswa dapat langsung mengakses alur pengisian rencana studi pada \texttt{IRS.core} (Table Mata Kuliah Page, Isi IRS Page, dan Table Ringkasan Page) setelah melihat informasi tagihan pada \texttt{Tagihan.core} tanpa menunggu pelunasan UKT. Pada konfigurasi ini, \textit{guard condition} status pembayaran terkonfirmasi dari Detail Tagihan Page diberlakukan sebelum dosen PA dapat menyelesaikan proses pada Persetujuan IRS Page dan Detail Persetujuan Page.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Aspek Perbandingan} & \textbf{Produk A (\texttt{BayarDuluIRS} Aktif)} & \textbf{Produk B (\texttt{BayarDuluIRS} Nonaktif)} \\
+        \midrule
+        \textbf{Prasyarat Akses Pengisian IRS} & Status tagihan harus berstatus lunas/terkonfirmasi (\textit{guard condition} pada Detail Tagihan Page). & Dapat langsung diakses oleh mahasiswa tanpa menunggu konfirmasi pelunasan UKT. \\
+        \midrule
+        \textbf{Urutan Navigasi Antarmuka} & Table Tagihan Page $\rightarrow$ Detail Tagihan Page (Konfirmasi) $\rightarrow$ Table Mata Kuliah Page $\rightarrow$ Isi IRS Page $\rightarrow$ Table Ringkasan Page $\rightarrow$ Persetujuan IRS Page. & Table Tagihan Page $\rightarrow$ Table Mata Kuliah Page $\rightarrow$ Isi IRS Page $\rightarrow$ Table Ringkasan Page $\rightarrow$ Detail Tagihan Page (Konfirmasi) $\rightarrow$ Persetujuan IRS Page. \\
+        \midrule
+        \textbf{Titik Evaluasi \textit{Guard Condition}} & Pada transisi navigasi awal sebelum masuk ke modul \texttt{IRS.core}. & Sebelum aksi persetujuan oleh Dosen Pembimbing Akademik pada Persetujuan IRS Page / Detail Persetujuan Page. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 \section{Transformasi Model dan Pembuatan Kode Produk}
 
