@@ -11,6 +11,7 @@ import MataTable from "../components/MataTable";
 import getListMataKuliah from '../services/getListMataKuliah'
 import useAkun from '@/commons/hooks/useAkun'
 import { rapikanStatus } from '@/commons/utils/tampilan'
+import toast from 'react-hot-toast'
 
 const TableMataKuliahPage = props => {
   const { checkPermission } = useAuth();
@@ -31,6 +32,11 @@ const mahasiswa = akun?.peran === "MAHASISWA"
 const dosen = akun?.peran === "DOSEN"
 const daftarTerm = [...new Set((listMataKuliah || []).map((k) => k.term))].sort((a, b) => a - b)
 const kurikulum = [...new Set((listMataKuliah || []).map((k) => k.kurikulum))].join(", ")
+useEffect(() => {
+	if (mahasiswa && akun.bolehIsiIrs === false) {
+		toast.error(`Status UKT ${akun.periode}: ${rapikanStatus(akun.statusUkt)}. ${akun.alasanIrs}`, { id: "irs-terkunci" })
+	}
+}, [akun])
 
 
 

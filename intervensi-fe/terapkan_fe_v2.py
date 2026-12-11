@@ -14,6 +14,8 @@ Sudah dipindah ke model IFML (blok lama dihapus dari skrip ini):
   FE-10/FE-14 kotak oranye 'khusus dosen/admin' -> toast lalu kembali ke beranda
   FE-1  tabel pilih kelas manual dibuang          -> SelectionField multi hasil generator
   FE-9  RingkasanIRS/DaftarKelasIRS dibuang       -> Details hasil generator saja
+
+Tambahan 11 Des malam: FE-5b toast alasan IRS terkunci di halaman /irs (Produk A, UKT semester aktif belum lunas).
 """
 import os
 import re
@@ -128,6 +130,22 @@ if 'daftarTerm.map((term)' not in s:
 </Layouts.ListContainerTableLayout>
 ))}''')
     tulis(p, s)
+
+# FE-5b (bug 11 Des, Mahasiswa 6): di Produk A call/kelasmahasiswa/pilihan sengaja mengembalikan daftar kosong (200)
+# selama UKT semester AKTIF belum lunas, jadi tidak ada penolakan backend yang bisa jadi toast. Mahasiswa hanya
+# melihat tabel kosong, sementara menu Tagihan menampilkan tagihan semester lalu yang Lunas. Alasan dari
+# call/pengisianrencanastudi/saya (bolehIsiIrs/alasanIrs) ditampilkan sebagai toast, bukan kotak oranye.
+# Produk B tidak terpengaruh: bolehIsiIrs selalu true.
+ubah(HAL, "import { rapikanStatus } from '@/commons/utils/tampilan'",
+     "import { rapikanStatus } from '@/commons/utils/tampilan'\nimport toast from 'react-hot-toast'")
+ubah(HAL, 'const kurikulum = [...new Set((listMataKuliah || []).map((k) => k.kurikulum))].join(", ")',
+     'const kurikulum = [...new Set((listMataKuliah || []).map((k) => k.kurikulum))].join(", ")\n'
+     'useEffect(() => {\n'
+     '\tif (mahasiswa && akun.bolehIsiIrs === false) {\n'
+     '\t\ttoast.error(`Status UKT ${akun.periode}: ${rapikanStatus(akun.statusUkt)}. ${akun.alasanIrs}`, { id: "irs-terkunci" })\n'
+     '\t}\n'
+     '}, [akun])',
+     'id: "irs-terkunci"')
 
 # Isi IRS memakai MultiSelectionField hasil generator apa adanya (tabel pilih kelas manual FE-1 dibuang).
 # Detail IRS / Detail Persetujuan memakai Details hasil generator apa adanya; hanya FE-11 rapikan (teks status).
