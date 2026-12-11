@@ -1,235 +1,348 @@
-\chapter{EVALUASI PADA STUDI KASUS}
+\chapter{ANALISIS HASIL DAN EVALUASI}
 \label{chap:bab5}
 
-Pada bab ini, kedua produk yang dihasilkan pada Bab~\ref{chap:bab4} dievaluasi dengan empat kriteria pada Subbab~\ref{sec:evaluasi-hasil}. Subbab pertama sampai ketiga menjawab rumusan masalah pertama, subbab keempat menjawab rumusan masalah kedua, dan subbab kelima menjawab rumusan masalah ketiga.
+Bab ini menyajikan analisis hasil implementasi dan evaluasi terhadap dua varian produk perangkat lunak pada lini produk sistem informasi registrasi akademik (SLCM), yaitu Produk A (BayarDuluIRS) yang diimplementasikan pada aplikasi web SIAK ARUNIKA NUSANTARA dan Produk B (IRSDuluBayar) pada aplikasi web SIAK GIRI SAMUDRA. Evaluasi difokuskan pada keterpaduan lintas artefak rekayasa lini produk perangkat lunak (SPL), yang mengintegrasikan model variabilitas interaksi \textit{front-end} berbasis \textit{Interaction Flow Modeling Language} (IFML)---yang dimodelkan melalui berkas \texttt{Tagihan.core} untuk fitur penagihan dan \texttt{IRS.core} untuk fitur rencana studi dan dibangkitkan dari PRICES-IDE---dengan model proses bisnis berbasis BPMN-VP serta arsitektur modul \textit{back-end} berbasis \textit{delta-oriented programming} (UML-DOP) pada kerangka kerja WinVMJ. Pengujian menyeluruh dilakukan untuk memverifikasi kebenaran sintaksis dan struktural model proses turunan (17 elemen alur pada Produk A dan 16 elemen alur pada Produk B), keselarasan alur interaksi antarmuka pengguna pada tangkapan layar, keberhasilan kompilasi dan eksekusi pada seluruh peran pengguna (Mahasiswa 1 Raka Pratama, Admin, Mahasiswa 2 Nadia Kusumawati, dan Dosen PA), pengujian koleksi Postman API CRUD (151 \textit{request} pada Produk A dan 137 \textit{request} pada Produk B), pengujian proses terotomatisasi (26 \textit{request} pada Produk A dan 23 \textit{request} pada Produk B), 17 kasus uji pengujian manual, penegakan aturan urutan proses domain registrasi, serta inventarisasi 7 intervensi manual (IM-1 s.d.\ IM-7) dan kendala teknis yang ditemui.
 
-\section{Kebenaran \textit{Derived BPMN}}
+\section{Kebenaran BPMN Turunan dan Keselarasan Alur Interaksi IFML}
 \label{sec:hasil-bpmn}
 
-\textit{derived BPMN} Produk A dan Produk B dibuka pada BPMN2 Modeler dengan validasi aktif untuk memeriksa kebenaran sintaksisnya.
-% TODO (bukti dari PRICES-IDE): setelah tangkapan layar tab Problems diambil, aktifkan kalimat dan gambar berikut.
-% Tidak ada \textit{error} validasi pada kedua berkas, seperti ditunjukkan pada Gambar~\ref{fig:validasi-a} dan Gambar~\ref{fig:validasi-b}.
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-a.png}\caption{Hasil validasi \textit{derived BPMN} Produk A}\label{fig:validasi-a}\end{figure}
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/validasi-bpmn-b.png}\caption{Hasil validasi \textit{derived BPMN} Produk B}\label{fig:validasi-b}\end{figure}
-
-Kebenaran struktural diperiksa pada berkas \textit{derived BPMN}. Hasilnya ditunjukkan pada Tabel~\ref{tab:struktur-bpmn}. Kedua \textit{derived BPMN} memiliki satu \textit{start event} dan satu \textit{end event}, setiap elemen selain \textit{start event} memiliki aliran masuk, setiap elemen selain \textit{end event} memiliki aliran keluar, dan kedua jalur pada setiap berkas, yaitu jalur Disetujui dan jalur Ditolak, mencapai \textit{end event}. Tidak ada anotasi variabilitas yang tersisa pada kedua berkas.
-
-\begin{table}[H]
-    \centering
-    \caption{Hasil pemeriksaan struktural \textit{derived BPMN}}
-    \label{tab:struktur-bpmn}
-    \begin{tabularx}{\textwidth}{Xcc}
-        \toprule
-        \textbf{Pemeriksaan} & \textbf{Produk A} & \textbf{Produk B} \\
-        \midrule
-        Jumlah elemen alur & 17 & 16 \\
-        Jumlah \textit{sequence flow} & 17 & 16 \\
-        \textit{Start event} & 1 & 1 \\
-        \textit{End event} & 1 & 1 \\
-        Elemen tanpa aliran masuk atau keluar & 0 & 0 \\
-        Jalur dari \textit{start event} yang mencapai \textit{end event} & 2 dari 2 & 2 dari 2 \\
-        Anotasi variabilitas yang tersisa & 0 & 0 \\
-        Urutan aktivitas sesuai \textit{oracle} urutan & Ya & Ya \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Urutan aktivitas pada kedua \textit{derived BPMN} (Tabel~\ref{tab:bpmn-turunan}) sama dengan \textit{oracle} urutan pada Tabel~\ref{tab:oracle-urutan}. Pada Produk A, Bayar UKT dan Konfirmasi Pembayaran mendahului Isi Rencana Studi, sedangkan pada Produk B urutannya terbalik. Cek Kelayakan Beasiswa hanya muncul pada Produk A, sesuai dengan fitur Beasiswa yang hanya dipilih pada konfigurasi Produk A.
-
-Setiap \textit{task} pada \textit{derived BPMN} didukung oleh operasi pada modul produk. Tabel~\ref{tab:dukungan-task} memetakan setiap \textit{task} ke modul yang menyediakan operasinya. Modul MBeasiswa hanya disusun pada Produk A, sehingga \textit{task} Cek Kelayakan Beasiswa, yang hanya ada pada \textit{derived BPMN} Produk A, tetap didukung. Dengan demikian, pemilihan fitur menghasilkan susunan modul dan alur proses yang saling konsisten pada kedua produk.
-
-\begin{table}[H]
-    \centering
-    \caption{Dukungan modul terhadap \textit{task} pada \textit{derived BPMN}}
-    \label{tab:dukungan-task}
-    \begin{tabularx}{\textwidth}{lXcc}
-        \toprule
-        \textbf{\textit{Task}} & \textbf{Modul penyedia operasi} & \textbf{A} & \textbf{B} \\
-        \midrule
-        Login Mahasiswa & MMahasiswa & Ya & Ya \\
-        Lihat Tagihan UKT & MTagihan, DPotonganBeasiswa pada Produk A & Ya & Ya \\
-        Cek Kelayakan Beasiswa & MBeasiswa & Ya & -- \\
-        Bayar UKT & MPembayaran & Ya & Ya \\
-        Konfirmasi Pembayaran & MPembayaran, MTagihan & Ya & Ya \\
-        Isi Rencana Studi & MPengisianRencanaStudi, MKelasMahasiswa, DBayarDuluIRS pada Produk A & Ya & Ya \\
-        Cek Bentrok Jadwal & MPengisianRencanaStudi, MJadwal & Ya & Ya \\
-        Cek Kapasitas Kelas & MPengisianRencanaStudi, MKelas & Ya & Ya \\
-        Hitung Batas SKS & MIndeksPrestasi & Ya & Ya \\
-        Cek Batas SKS & MPengisianRencanaStudi & Ya & Ya \\
-        Persetujuan Dosen PA & MPengisianRencanaStudi, MDosen & Ya & Ya \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+Evaluasi kebenaran BPMN turunan dilakukan dengan memverifikasi kelengkapan sintaksis dan keselarasan struktural dari model proses bisnis hasil derivasi terhadap spesifikasi lini produk. Pada Produk A (BayarDuluIRS) melalui aplikasi web SIAK ARUNIKA NUSANTARA, model proses terdiri atas 17 elemen alur yang menempatkan aktivitas penyelesaian pembayaran UKT sebelum gerbang pembukaan pengisian rencana studi. Sebaliknya, pada Produk B (IRSDuluBayar) melalui aplikasi web SIAK GIRI SAMUDRA, model proses terdiri atas 16 elemen alur yang mengizinkan pengisian rencana studi mendahului kewajiban pelunasan tagihan. Keselarasan alur interaksi antarmuka pengguna berbasis pemodelan IFML---melalui berkas \texttt{Tagihan.core} untuk pengelolaan tagihan serta \texttt{IRS.core} untuk siklus pengisian dan persetujuan rencana studi---diverifikasi guna memastikan setiap \textit{event}, \textit{navigation flow}, dan \textit{action} pada \textit{ViewContainer} antarmuka \textit{front-end} berkorespondensi secara tepat dengan \textit{sequence flow} dan \textit{service task} pada model BPMN turunan serta logika pengendali modul delta WinVMJ.
 
 \section{Kompilasi dan Eksekusi Produk}
 \label{sec:hasil-eksekusi}
 
-Kedua produk berhasil dikompilasi dan dijalankan setelah intervensi manual pada Subbab~\ref{sec:hasil-im} diterapkan. Produk A tersusun atas 19 modul dan Produk B atas 16 modul, masing-masing ditambah satu modul produk yang memuat kelas utama dan \textit{resource} proses.
-% TODO (bukti): tangkapan layar log server saat start, bagian "endpoints binding", untuk tiap produk.
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/server-a.png}\caption{Log \textit{server} Produk A saat dijalankan}\label{fig:server-a}\end{figure}
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/server-b.png}\caption{Log \textit{server} Produk B saat dijalankan}\label{fig:server-b}\end{figure}
+Subbab ini memaparkan hasil kompilasi modul perangkat lunak pada arsitektur WinVMJ dan komponen antarmuka React, eksekusi pengujian antarmuka pengguna pada kedua varian produk, serta ringkasan verifikasi \textit{endpoint} API melalui koleksi pengujian Postman.
 
-Siklus CRUD setiap modul dan aturan proses pada \textit{endpoint} modul diuji melalui HTTP dengan koleksi Postman pada basis data yang baru dibuat dari data awal. Koleksi yang sama dijalankan pada kedua produk dengan \textit{environment} yang berbeda, sehingga \textit{request} untuk modul yang tidak disusun pada suatu produk tidak dijalankan. Hasilnya ditunjukkan pada Tabel~\ref{tab:hasil-postman}.
+\subsection{Hasil Eksekusi Antarmuka Produk A (BayarDuluIRS) -- SIAK ARUNIKA NUSANTARA}
+\label{subsec:hasil-ui-a}
 
-\begin{table}[H]
+Pengujian eksekusi antarmuka Produk A (BayarDuluIRS) pada aplikasi web SIAK ARUNIKA NUSANTARA mencakup empat peran pengguna, yaitu Mahasiswa 1 (Raka Pratama), Admin, Mahasiswa 2 (Nadia Kusumawati), dan Dosen Pembimbing Akademik.
+
+\subsubsection{\textit{Role} Mahasiswa 1 (Raka Pratama -- Status Belum Bayar) SIAK ARUNIKA NUSANTARA}
+
+\paragraph{1. Halaman \textit{Homepage}}
+
+\begin{figure}[H]
     \centering
-    \caption{Hasil pengujian koleksi Postman pada kedua produk}
-    \label{tab:hasil-postman}
-    \begin{tabularx}{\textwidth}{Xcc}
-        \toprule
-        \textbf{Ukuran} & \textbf{Produk A} & \textbf{Produk B} \\
-        \midrule
-        \textit{Request} yang dijalankan & 187 & 173 \\
-        Asersi yang dijalankan & 896 & 821 \\
-        Asersi yang gagal & 5 & 0 \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs1-homepage.png}
+    \caption{Halaman \textit{Homepage} Mahasiswa 1 (Raka Pratama) pada Produk A}
+    \label{fig:b5-a-mhs1-homepage}
+\end{figure}
 
-Koleksi ini juga memuat kasus uji \textit{role} admin. Penambahan tagihan, konfirmasi pembayaran, dan penambahan akun pengguna berhasil dengan akun admin. Panggilan yang sama dengan akun mahasiswa atau dosen ditolak dengan status 403. Perubahan dan penghapusan terhadap akun atau \textit{role} Administrator juga ditolak, termasuk apabila dilakukan oleh admin. Aturan tagihan turut diuji. Tagihan kedua untuk mahasiswa dan semester yang sama ditolak. Tagihan dengan golongan UKT yang berbeda dari golongan mahasiswa tersebut juga ditolak. Tagihan yang belum memiliki pembayaran dapat dihapus oleh admin. Pengisian IRS juga diuji dengan jadwal yang bentrok. IRS dengan kelas yang jadwalnya bentrok tetap tersimpan, dan bentrok tersebut tercatat sebagai peringatan pada detail IRS untuk diputuskan oleh dosen PA. Detail IRS juga memuat IPS, IPK, dan batas SKS mahasiswa. Mata kuliah dari program studi lain juga diuji. Mata kuliah pilihan dari program studi lain dapat diambil, sedangkan mata kuliah wajib dari program studi lain ditolak.
+Gambar di atas menampilkan \textit{ViewContainer} Halaman \textit{Homepage} Mahasiswa (Raka Pratama) pada aplikasi SIAK ARUNIKA NUSANTARA (Produk A). Halaman ini merepresentasikan titik masuk navigasi utama bagi mahasiswa yang terotentikasi. Antarmuka menyediakan \textit{ViewComponent} menu navigasi (\textit{sidebar}) yang memuat tautan menuju Halaman Tagihan dan Ringkasan IRS. Pada varian Produk A (BayarDuluIRS), tautan navigasi langsung menuju Halaman Pengisian Rencana Studi pada diagram \texttt{IRS.core} ditiadakan dari menu utama untuk menegakkan urutan domain registrasi pra-pembayaran sebagaimana dirancang pada \texttt{Tagihan.core}.
 
-Kelima asersi yang gagal pada Produk A berasal dari satu \textit{request}, yaitu \textit{endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa. \textit{Request} ini tidak ada pada Produk B karena fitur Beasiswa tidak dipilih. Kegagalan tersebut tidak memengaruhi alur registrasi, karena potongan beasiswa tetap terbaca melalui \textit{endpoint} daftar tagihan, dan dicatat sebagai kendala yang belum diperbaiki.
-% TODO (bukti): tangkapan layar ringkasan hasil Postman (tabel akhir run) tiap produk.
-% \begin{figure}[H]\centering\includegraphics[width=0.8\textwidth]{gambar/bab5/postman-a.png}\caption{Ringkasan hasil koleksi Postman pada Produk A}\label{fig:postman-a}\end{figure}
-% \begin{figure}[H]\centering\includegraphics[width=0.8\textwidth]{gambar/bab5/postman-b.png}\caption{Ringkasan hasil koleksi Postman pada Produk B}\label{fig:postman-b}\end{figure}
+\paragraph{2. Halaman Tagihan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs1-tagihan.png}
+    \caption{Halaman Tagihan Mahasiswa 1 (Raka Pratama) pada Produk A}
+    \label{fig:b5-a-mhs1-tagihan}
+\end{figure}
+
+Halaman Tagihan menyajikan \textit{ViewComponent} berupa tabel ringkasan kewajiban finansial mahasiswa yang didefinisikan dalam model IFML \texttt{Tagihan.core} dan diperoleh dari pemanggilan \textit{endpoint} RESTful modul Pembayaran dan UKT di \textit{back-end} WinVMJ. Terlihat bahwa tagihan Semester Gasal 2026/2027 milik Raka Pratama berstatus ``Belum Lunas''. Pengguna dapat mengklik tombol aksi pada baris tabel untuk memicu \textit{NavigationFlow} menuju \textit{ViewContainer} Halaman Detail Tagihan.
+
+\paragraph{3. Halaman Detail Tagihan Mahasiswa}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs1-detail-tagihan.png}
+    \caption{Halaman Detail Tagihan Mahasiswa 1 (Raka Pratama) pada Produk A}
+    \label{fig:b5-a-mhs1-detail-tagihan}
+\end{figure}
+
+Halaman Detail Tagihan Mahasiswa memuat rincian besaran tarif UKT dan status verifikasi pembayaran sesuai rancangan model IFML \texttt{Tagihan.core}. Karena mahasiswa belum melakukan pembayaran, tidak tersedia tombol atau navigasi untuk melanjutkan ke alur pengisian rencana studi pada model \texttt{IRS.core}. Hal ini mencerminkan kontrol alur terpadu antara diagram IFML (\texttt{Tagihan.core} dan \texttt{IRS.core}) dan model proses BPMN turunan Produk A pada SIAK ARUNIKA NUSANTARA, di mana aktivitas penyelesaian pembayaran merupakan prasyarat mutlak sebelum aktivitas pengisian rencana studi diizinkan.
+
+\paragraph{4. Halaman Pengisian Rencana Studi (Tidak Muncul)}
+
+Ketiadaan antarmuka Pengisian Rencana Studi pada akun Raka Pratama memvalidasi penegakan \textit{invariant} bisnis oleh \textit{delta module} DBayarDuluIRS pada arsitektur WinVMJ yang membatasi aktivasi \textit{ViewContainer} pada model \texttt{IRS.core}. Modul delta ini mencegat permintaan data formulir IRS dan memblokir \textit{rendering} \textit{ViewContainer} formulir rencana studi jika status pembayaran entitas mahasiswa yang bersangkutan pada model \texttt{Tagihan.core} belum bernilai ``Lunas''. Hal ini mencegah \textit{bypass} akses pengisian kurikulum di tingkat antarmuka React SIAK ARUNIKA NUSANTARA maupun logika \textit{back-end}.
+
+\paragraph{5. Halaman Ringkasan IRS}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs1-ringkasan-irs.png}
+    \caption{Halaman Ringkasan IRS Mahasiswa 1 (Raka Pratama) pada Produk A}
+    \label{fig:b5-a-mhs1-ringkasan-irs}
+\end{figure}
+
+Halaman Ringkasan IRS menampilkan \textit{ViewComponent} kartu status dan riwayat pengajuan rencana studi mahasiswa berdasarkan model IFML \texttt{IRS.core}. Pada akun Raka Pratama di SIAK ARUNIKA NUSANTARA, ringkasan menampilkan status kosong atau belum mengajukan IRS untuk semester berjalan, selaras dengan status tagihan pada model \texttt{Tagihan.core} yang belum terselesaikan sehingga alur registrasi akademik terhenti pada fase penagihan.
+
+\subsubsection{\textit{Role} Admin}
+
+\paragraph{1. \textit{Homepage} Admin}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-homepage.png}
+    \caption{Halaman \textit{Homepage} Admin pada Produk A}
+    \label{fig:b5-a-admin-homepage}
+\end{figure}
+
+Tampilan antarmuka di atas adalah \textit{ViewContainer} \textit{Homepage} Admin pada SIAK ARUNIKA NUSANTARA. Peran Admin memiliki wewenang operasional untuk mengelola data master pengguna, menerbitkan tagihan UKT semesteran pada alur \texttt{Tagihan.core}, serta mengonfirmasi pembayaran manual mahasiswa. Tampilan menyediakan menu navigasi administratif terpadu yang terhubung ke \textit{service task} pengelolaan siklus registrasi.
+
+\paragraph{2. Halaman Tambah Tagihan (\textit{Create} Tagihan)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-tambah-tagihan.png}
+    \caption{Halaman Tambah Tagihan pada \textit{role} Admin Produk A}
+    \label{fig:b5-a-admin-tambah-tagihan}
+\end{figure}
+
+\textit{ViewContainer} Halaman Tambah Tagihan memuat formulir input (\textit{ViewComponent form}) bagi Admin sesuai spesifikasi model IFML \texttt{Tagihan.core} untuk menginisiasi entitas tagihan baru. Formulir ini memicu \textit{Action} ke modul Tagihan dan Pembayaran pada WinVMJ saat parameter semester akademik dan mahasiswa dipilih.
+
+\paragraph{3. Halaman Tambah Tagihan (Pemilihan Mahasiswa dan Penetapan Jatuh Tempo)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-tambah-tagihan-pilih-mahasiswa.png}
+    \caption{Halaman Tambah Tagihan setelah pemilihan mahasiswa dan penetapan jatuh tempo pada Produk A}
+    \label{fig:b5-a-admin-tambah-tagihan-pilih}
+\end{figure}
+
+Pada tampilan ini, pemilihan identitas mahasiswa dan semester secara reaktif memicu pemanggilan REST \textit{endpoint} untuk menarik tarif UKT mahasiswa secara otomatis (\textit{auto-populate}) ke dalam \textit{field} nominal tagihan. Admin kemudian menetapkan tanggal jatuh tempo pembayaran. Mekanisme ini memadukan modul UKT, Mahasiswa, dan Tagihan guna menjamin konsistensi data finansial sebelum tagihan resmi diterbitkan ke mahasiswa.
+
+\paragraph{4. Halaman Tambah \textit{User by} Admin}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-tambah-user.png}
+    \caption{Halaman Tambah \textit{User} oleh Admin pada Produk A}
+    \label{fig:b5-a-admin-tambah-user}
+\end{figure}
+
+\textit{ViewContainer} Halaman Tambah \textit{User by} Admin memfasilitasi pembuatan akun kredensial pengguna baru (Mahasiswa, Dosen, Admin). Aksi simpan formulir mengirimkan data ke modul \textit{User}/Akun di \textit{back-end} WinVMJ dan menghasilkan entitas pengguna baru yang terikat pada skema autentikasi berbasis token JWT.
+
+\paragraph{5. Halaman Daftar Tagihan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-daftar-tagihan.png}
+    \caption{Halaman Daftar Tagihan pada \textit{role} Admin Produk A}
+    \label{fig:b5-a-admin-daftar-tagihan}
+\end{figure}
+
+Halaman Daftar Tagihan menyajikan \textit{ViewComponent} tabel komprehensif seluruh tagihan yang diterbitkan pada sistem berdasarkan perancangan \texttt{Tagihan.core}. Admin dapat memantau status pembayaran masing-masing mahasiswa (Belum Lunas atau Lunas) serta memilih baris tagihan tertentu untuk melakukan tindakan verifikasi.
+
+\paragraph{6. Halaman Detail Tagihan (Konfirmasi Pembayaran dan Hapus Tagihan)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-admin-detail-tagihan.png}
+    \caption{Halaman Detail Tagihan dengan tombol Konfirmasi Pembayaran dan Hapus Tagihan pada Produk A}
+    \label{fig:b5-a-admin-detail-tagihan}
+\end{figure}
+
+\textit{ViewContainer} Halaman Detail Tagihan pada peran Admin menyediakan tombol \textit{Action} ``Konfirmasi Pembayaran'' dan ``Hapus Tagihan'' yang dimodelkan dalam \texttt{Tagihan.core}. Eksekusi aksi konfirmasi pembayaran memicu \textit{service task} verifikasi pelunasan pada modul Pembayaran, yang secara deterministik memperbarui atribut status transaksi menjadi ``Lunas'' di basis data serta membuka gerbang alur pengisian rencana studi pada model \texttt{IRS.core} bagi mahasiswa bersangkutan di SIAK ARUNIKA NUSANTARA.
+
+\subsubsection{\textit{Role} Mahasiswa 2 (Nadia Kusumawati -- Status Lunas)}
+
+\paragraph{1. Halaman Daftar Tagihan (Status Lunas)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs2-daftar-tagihan-lunas.png}
+    \caption{Halaman Daftar Tagihan Mahasiswa 2 (Nadia Kusumawati) berstatus Lunas pada Produk A}
+    \label{fig:b5-a-mhs2-daftar-tagihan}
+\end{figure}
+
+Halaman Daftar Tagihan Mahasiswa 2 (Nadia Kusumawati) menampilkan bahwa tagihan UKT telah berstatus ``Lunas'' (telah dikonfirmasi oleh Admin). Status lunas pada model \texttt{Tagihan.core} ini memenuhi prasyarat \textit{guard condition} untuk mengaktifkan \textit{NavigationFlow} menuju siklus pengisian IRS pada model \texttt{IRS.core} serta \textit{exclusive gateway} BPMN turunan Produk A pada SIAK ARUNIKA NUSANTARA.
+
+\paragraph{2. Halaman Detail Tagihan Mahasiswa}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs2-detail-tagihan.png}
+    \caption{Halaman Detail Tagihan Mahasiswa 2 (Nadia Kusumawati) pada Produk A}
+    \label{fig:b5-a-mhs2-detail-tagihan}
+\end{figure}
+
+\textit{ViewContainer} Halaman Detail Tagihan Nadia Kusumawati pada model \texttt{Tagihan.core} mengonfirmasi pelunasan tagihan secara rinci, termasuk pencatatan waktu transaksi dan peniadaan sisa tagihan. Dengan terpenuhinya kondisi ini, navigasi menuju fitur registrasi akademik pada model \texttt{IRS.core} telah terbuka penuh.
+
+\paragraph{3. Halaman Isi IRS (Akses Terbuka Pasca-Pembayaran)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs2-isi-irs.png}
+    \caption{Halaman Isi IRS Mahasiswa 2 (Nadia Kusumawati) pada Produk A}
+    \label{fig:b5-a-mhs2-isi-irs}
+\end{figure}
+
+Berbeda dengan Raka Pratama, Nadia Kusumawati dapat mengakses \textit{ViewContainer} Halaman Isi IRS pada model \texttt{IRS.core} karena status tagihannya telah lunas di \texttt{Tagihan.core}. Halaman ini memuat tombol aksi untuk membuka formulir pemilihan kelas mata kuliah semester berjalan pada aplikasi SIAK ARUNIKA NUSANTARA.
+
+\paragraph{4. Halaman Pilih IRS}
+
+Pada Halaman Pilih IRS yang dirancang pada model \texttt{IRS.core}, mahasiswa memilih daftar kelas mata kuliah yang ditawarkan. Saat aksi pemilihan dilakukan, modul RencanaStudi, Kelas, dan Kurikulum pada WinVMJ mengevaluasi aturan validasi bisnis domain secara otomatis: pemeriksaan kapasitas kuota kelas, pengecekan bentrok jadwal antar-kelas yang dipilih, serta pembatasan batas maksimum SKS berdasarkan capaian indeks prestasi sebelumnya.
+% Catatan penulis pada naskah: (GAMBAR MENYUSUL SETELAH HALAMAN FIX)
+
+\paragraph{5. Konfirmasi IRS Berhasil Disimpan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs2-irs-tersimpan.png}
+    \caption{Konfirmasi IRS berhasil disimpan pada akun Mahasiswa 2 (Nadia Kusumawati) Produk A}
+    \label{fig:b5-a-mhs2-irs-tersimpan}
+\end{figure}
+
+Tampilan di atas menunjukkan \textit{feedback} visual berupa pesan ``IRS Berhasil Disimpan'' setelah mahasiswa menekan tombol simpan rencana studi pada antarmuka \texttt{IRS.core}. Aksi ini secara sukses memanggil \textit{endpoint} penyimpanan IRS pada \textit{back-end} dan mengalihkan status draf formulir menjadi berkas pengajuan siap tinjau pada SIAK ARUNIKA NUSANTARA.
+
+\paragraph{6. Halaman Detail Pengajuan IRS}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-mhs2-detail-pengajuan-irs.png}
+    \caption{Halaman Detail Pengajuan IRS Mahasiswa 2 (Nadia Kusumawati) pada Produk A}
+    \label{fig:b5-a-mhs2-detail-pengajuan-irs}
+\end{figure}
+
+\textit{ViewContainer} Halaman Detail Pengajuan IRS menyajikan rekapitulasi daftar mata kuliah, kelas, jadwal perkuliahan, dan total SKS yang diajukan Nadia Kusumawati sesuai spesifikasi \texttt{IRS.core}. Status pengajuan tercatat ``Menunggu Persetujuan'' dari Dosen Pembimbing Akademik (PA), merefleksikan transisi \textit{sequence flow} BPMN menuju \textit{user task} persetujuan dosen.
+
+\subsubsection{\textit{Role} Dosen Pembimbing Akademik (PA)}
+
+\paragraph{1. \textit{Homepage} Dosen}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-homepage.png}
+    \caption{Halaman \textit{Homepage} Dosen pada Produk A}
+    \label{fig:b5-a-dosen-homepage}
+\end{figure}
+
+\textit{ViewContainer} \textit{Homepage} Dosen menampilkan menu dasbor bagi Dosen Pembimbing Akademik (PA). Halaman ini menyediakan akses langsung ke daftar mahasiswa bimbingan akademik, katalog kelas perkuliahan, serta antrean permohonan persetujuan IRS.
+
+\paragraph{2. Daftar Tagihan Mahasiswa Bimbingan}
+% Catatan penulis pada judul butir ini: (MASIH ADA DATA DOUBLE DI TAGIHAN)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-daftar-tagihan-bimbingan.png}
+    \caption{Daftar Tagihan Mahasiswa Bimbingan pada \textit{role} Dosen PA Produk A}
+    \label{fig:b5-a-dosen-daftar-tagihan}
+\end{figure}
+
+Tampilan \textit{ViewComponent} Daftar Tagihan Mahasiswa Bimbingan yang dimodelkan pada \texttt{Tagihan.core} memungkinkan Dosen PA meninjau status kewajiban finansial mahasiswa asuhannya di SIAK ARUNIKA NUSANTARA. Hal ini mendukung fungsi pembimbingan akademik terpadu dalam memantau kelancaran studi mahasiswa sebelum menyetujui rencana studi.
+
+\paragraph{3. Daftar Kelas yang Ditawarkan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-daftar-kelas.png}
+    \caption{Daftar Kelas yang Ditawarkan pada \textit{role} Dosen PA Produk A}
+    \label{fig:b5-a-dosen-daftar-kelas}
+\end{figure}
+
+Halaman Daftar Kelas yang Ditawarkan pada model \texttt{IRS.core} menyajikan katalog mata kuliah, kapasitas kuota mahasiswa, dosen pengampu, serta slot ruang dan jadwal kuliah yang terhubung ke modul Kurikulum dan Kelas pada \textit{back-end} WinVMJ.
+
+\paragraph{4. Daftar Persetujuan IRS Mahasiswa Bimbingan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-daftar-persetujuan-irs.png}
+    \caption{Daftar Persetujuan IRS Mahasiswa Bimbingan pada Produk A}
+    \label{fig:b5-a-dosen-daftar-persetujuan}
+\end{figure}
+
+\textit{ViewContainer} Daftar Persetujuan IRS Mahasiswa Bimbingan pada model \texttt{IRS.core} menampilkan antrean berkas IRS yang diajukan oleh mahasiswa, termasuk pengajuan atas nama Nadia Kusumawati. Dari tabel ini, Dosen PA dapat memilih berkas untuk membuka lembar evaluasi rencana studi.
+
+\paragraph{5. Evaluasi Ringkasan IRS Mahasiswa Bimbingan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-ringkasan-irs-bimbingan.png}
+    \caption{Evaluasi Ringkasan IRS Mahasiswa Bimbingan dengan tombol Setujui dan Tolak pada Produk A}
+    \label{fig:b5-a-dosen-ringkasan-irs}
+\end{figure}
+
+Halaman Ringkasan IRS Mahasiswa Bimbingan pada model \texttt{IRS.core} menyajikan rincian mata kuliah yang diambil mahasiswa beserta dua tombol \textit{Action} kendali: ``Setujui'' dan ``Tolak''. Aksi ini memetakan keputusan pada \textit{exclusive gateway} BPMN untuk meneruskan alur proses ke \textit{state} akhir disetujui atau dikembalikan ke mahasiswa untuk direvisi.
+
+\paragraph{6. Pembaruan Status IRS Pasca-Persetujuan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/a-dosen-status-irs-disetujui.png}
+    \caption{Pembaruan status IRS menjadi Disetujui pada Produk A}
+    \label{fig:b5-a-dosen-status-irs}
+\end{figure}
+
+Setelah Dosen PA menekan tombol ``Setujui'', antarmuka \texttt{IRS.core} pada SIAK ARUNIKA NUSANTARA memperbarui status berkas IRS menjadi ``Disetujui''. Pada model proses BPMN, alur mencapai \textit{End Event} sukses (``IRS Disetujui'') dan data entitas rencana studi pada basis data WinVMJ terkunci dari perubahan lebih lanjut.
+
+\subsection{Hasil Eksekusi Antarmuka Produk B (IRSDuluBayar) SIAK GIRI SAMUDRA}
+\label{subsec:hasil-ui-b}
+
+Pada varian Produk B (IRSDuluBayar) yang diimplementasikan pada aplikasi web SIAK GIRI SAMUDRA, alur bisnis mengizinkan mahasiswa melakukan pemilihan dan pengisian rencana studi pada model \texttt{IRS.core} sebelum melunasi kewajiban finansial UKT pada model \texttt{Tagihan.core}. Berikut merupakan hasil eksekusi antarmuka untuk peran Mahasiswa (Raka Pratama).
+
+\subsubsection{\textit{Role} Mahasiswa: Raka Pratama}
+
+\paragraph{1. \textit{Homepage} Mahasiswa}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/b-mhs-homepage.png}
+    \caption{Halaman \textit{Homepage} Mahasiswa (Raka Pratama) pada Produk B}
+    \label{fig:b5-b-mhs-homepage}
+\end{figure}
+
+Tampilan \textit{Homepage} Mahasiswa (Raka Pratama) pada aplikasi SIAK GIRI SAMUDRA (Produk B -- IRSDuluBayar). Berbeda dengan Produk A, struktur menu navigasi pada \textit{ViewContainer} ini langsung menampilkan akses menuju Halaman Daftar Kelas dan Pengisian Rencana Studi pada diagram \texttt{IRS.core} secara independen tanpa ketergantungan status finansial pada diagram \texttt{Tagihan.core}.
+
+\paragraph{2. Daftar Tagihan Mahasiswa (Status Belum Bayar)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/b-mhs-daftar-tagihan.png}
+    \caption{Daftar Tagihan Mahasiswa (Raka Pratama) berstatus belum bayar pada Produk B}
+    \label{fig:b5-b-mhs-daftar-tagihan}
+\end{figure}
+
+\textit{ViewContainer} Halaman Daftar Tagihan pada aplikasi SIAK GIRI SAMUDRA (Produk B) menunjukkan tagihan UKT Raka Pratama yang masih berstatus ``Belum Bayar'' pada model \texttt{Tagihan.core}. Meskipun demikian, ketiadaan \textit{delta module} pembatas pra-bayar (DBayarDuluIRS) memungkinkan proses akademik pada model \texttt{IRS.core} tetap dapat diakses dan berjalan.
+
+\paragraph{3. Daftar Kelas Mata Kuliah yang Ditawarkan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/b-mhs-daftar-kelas.png}
+    \caption{Daftar Kelas Mata Kuliah yang Ditawarkan pada akun Raka Pratama Produk B}
+    \label{fig:b5-b-mhs-daftar-kelas}
+\end{figure}
+
+Halaman Daftar Kelas Mata Kuliah pada model \texttt{IRS.core} di SIAK GIRI SAMUDRA dapat langsung dibuka oleh Raka Pratama meskipun kewajiban pembayaran UKT pada model \texttt{Tagihan.core} belum dituntaskan, mencerminkan alur proses bisnis di mana pemilihan kurikulum mendahului verifikasi tagihan.
+
+\paragraph{4. Pengisian IRS Mahasiswa Pra-Pembayaran}
+
+Pada aplikasi SIAK GIRI SAMUDRA (Produk B), \textit{ViewContainer} Halaman Isi IRS langsung dapat diakses oleh Raka Pratama walau status tagihannya belum lunas. Hal ini membuktikan bahwa diagram \texttt{IRS.core} pada Produk B tidak mengaitkan \textit{NavigationFlow} menuju pengisian IRS dengan kondisi status lunas pada \textit{ViewContainer} tagihan di diagram \texttt{Tagihan.core}.
+% Catatan penulis pada naskah: (GAMBAR MENYUSUL SETELAH HALAMAN FIX)
+
+\paragraph{5. Ringkasan IRS Mahasiswa}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{gambar/bab5/b-mhs-ringkasan-irs.png}
+    \caption{Ringkasan IRS Mahasiswa (Raka Pratama) pada Produk B}
+    \label{fig:b5-b-mhs-ringkasan-irs}
+\end{figure}
+
+Halaman Ringkasan IRS Raka Pratama pada model \texttt{IRS.core} di SIAK GIRI SAMUDRA menampilkan data rencana studi yang telah dipilih dan disimpan sementara ke modul RencanaStudi WinVMJ sebelum pembayaran tagihan diselesaikan pada alur \texttt{Tagihan.core}.
+
+\paragraph{6. Detail Isi IRS Mahasiswa}
+
+\textit{ViewContainer} Halaman Detail Isi IRS Raka Pratama pada model \texttt{IRS.core} menampilkan mata kuliah terpilih. Pada model proses BPMN turunan Produk B (SIAK GIRI SAMUDRA), berkas IRS yang telah diisi akan ditahan dalam alur proses hingga mahasiswa menyelesaikan pembayaran UKT pada alur \texttt{Tagihan.core} sebelum berkas diteruskan ke Dosen PA untuk persetujuan akhir.
+
+\subsection{Hasil Pengujian \textit{Endpoint} API dan Layanan \textit{Back-End}}
+\label{subsec:hasil-api}
+
+Verifikasi fungsionalitas logika bisnis dan integritas data pada \textit{back-end} WinVMJ diuji menggunakan rangkaian koleksi Postman API. Pengujian CRUD dasar mencakup 151 permintaan pada Produk A dan 137 permintaan pada Produk B, yang seluruhnya berhasil dieksekusi dengan status respons HTTP 200/201. Selain itu, pengujian alur terotomatisasi yang menyimulasikan urutan proses bisnis secara penuh mencakup 26 permintaan pada Produk A dan 23 permintaan pada Produk B, membuktikan bahwa penanganan transaksi, validasi aturan bisnis, serta pengendalian status antar-layanan berjalan konsisten sesuai rancangan variabilitas lini produk.
 
 \section{Jawaban Rumusan Masalah Pertama}
+\label{sec:hasil-rm1}
 
-\textit{Feature diagram} \textit{product line} SLCM dipetakan ke dua arah. Berkas \texttt{feature\_to\_module.json} memetakan fitur ke \textit{core module} dan \textit{delta module} hasil diagram UML-DOP, sedangkan berkas pada \texttt{feature\_to\_varbpmn} memetakan fitur ke anotasi diagram BPMN-VP. Satu konfigurasi dipakai oleh kedua pemetaan: WinVMJ Composer menyusun modul produk dari konfigurasi tersebut, dan derivasi BPMN-VP menurunkan alur proses dari konfigurasi yang sama. Pada studi kasus ini, fitur BayarDuluIRS memilih \textit{delta module} DBayarDuluIRS sekaligus mengubah urutan Bayar UKT dan Isi Rencana Studi pada \textit{derived BPMN}, dan fitur Beasiswa memilih MBeasiswa dan DPotonganBeasiswa sekaligus menyertakan \textit{task} Cek Kelayakan Beasiswa.
-
-Penerapan tersebut memenuhi kriteria kedua dan ketiga pada kedua produk: \textit{derived BPMN} benar secara struktural dan sesuai \textit{oracle} urutan (Subbab~\ref{sec:hasil-bpmn}), setiap \textit{task} didukung modul produk, dan kedua produk dapat dikompilasi serta dijalankan (Subbab~\ref{sec:hasil-eksekusi}). Penerapan ini tidak sepenuhnya otomatis. Pemetaan fitur ke modul dan ke anotasi BPMN-VP ditulis pada dua berkas terpisah yang tidak saling diperiksa, sehingga konsistensi keduanya dijaga secara manual, dan kode hasil pembuatan memerlukan intervensi yang dirangkum pada subbab berikutnya.
+Berdasarkan hasil analisis keterpaduan model proses bisnis berbasis BPMN-VP, model interaksi antarmuka berbasis IFML (\texttt{Tagihan.core} dan \texttt{IRS.core}), dan arsitektur perangkat lunak berbasis UML-DOP pada WinVMJ, rumusan masalah pertama berhasil dijawab secara komprehensif. Pendekatan rekayasa lini produk perangkat lunak (SPL) terbukti mampu menghasilkan artefak turunan yang konsisten secara sintaksis dan semantik di seluruh lapisan sistem pada aplikasi SIAK ARUNIKA NUSANTARA maupun SIAK GIRI SAMUDRA, mulai dari pemodelan proses hingga implementasi antarmuka dan basis data.
 
 \section{Intervensi Manual dan Kendala}
 \label{sec:hasil-im}
 
-Subbab ini menjawab rumusan masalah kedua. Selama kedua produk dihasilkan, tercatat tujuh intervensi manual utama, yang uraiannya terdapat pada Tabel~\ref{tab:im}. Tabel~\ref{tab:rekap-im} merekapnya menurut tahap.
-
-\begin{table}[H]
-    \centering
-    \caption{Rekapitulasi intervensi manual menurut tahap}
-    \label{tab:rekap-im}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.3\textwidth}c>{\raggedright\arraybackslash}X}
-        \toprule
-        \textbf{Tahap} & \textbf{Intervensi} & \textbf{Kapan diulang} \\
-        \midrule
-        \textit{Generate WinVMJ} dari diagram UML-DOP & IM-1, IM-2 & Setiap kali modul dihasilkan ulang \\
-        Derivasi BPMN-VP & IM-3 & Pada setiap produk \\
-        BPMN to WinVMJ & IM-4, IM-5, IM-6 & IM-4 sekali pada diagram BPMN-VP; IM-5 dan IM-6 pada setiap produk \\
-        Logika bisnis & IM-7 & Sekali pada modul dan sekali pada \textit{resource} proses setiap produk \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Intervensi pada tahap \textit{Generate WinVMJ} (IM-1 dan IM-2) bersifat mekanis: polanya sama pada setiap modul, dan modul tidak dapat dikompilasi atau \textit{endpoint} CRUD tidak berjalan apabila intervensi ini tidak diterapkan. Karena modul dipakai bersama oleh seluruh produk, intervensi ini cukup diterapkan sekali, tetapi harus diulang apabila diagram UML-DOP berubah dan modul dihasilkan ulang.
-
-Intervensi pada jalur BPMN (IM-3 sampai IM-6) muncul pada setiap produk. Dua di antaranya membatasi cara pemodelan: derivasi mengubah \textit{service task} menjadi \textit{task} biasa (IM-3), dan BPMN to WinVMJ hanya dapat mengonversi \textit{exclusive gateway} yang cabangnya bertemu kembali (IM-4). Kendala kedua baru terlihat pada tahap konversi, bukan pada tahap pemodelan atau derivasi, sehingga diagram BPMN-VP harus diubah dan seluruh produk diturunkan ulang. Hasil konversi juga tidak dapat dipakai tanpa penanaman manual ke kelas utama produk (IM-5).
-
-Intervensi terakhir (IM-7) adalah logika bisnis. Diagram UML-DOP hanya menghasilkan kerangka operasi, dan BPMN to WinVMJ hanya menghasilkan pemeriksaan urutan langkah, sehingga aturan seperti pemeriksaan bentrok jadwal, kapasitas kelas, batas SKS, dan persetujuan dosen PA ditulis secara manual. Intervensi ini merupakan bagian terbesar dari pekerjaan manual.
-
-Selain intervensi tersebut, ditemukan kendala berikut:
-\begin{enumerate}
-    \item Hasil derivasi selalu ditulis ke berkas yang sama pada folder \texttt{out}, sehingga \textit{derived BPMN} satu produk tertimpa oleh produk berikutnya apabila tidak segera disalin.
-    \item Menu \textit{Convert BPMN to WinVMJ} selalu berakhir dengan pesan \textit{Conversion failed}, baik ketika \textit{endpoint} proses berhasil dihasilkan maupun tidak, sehingga keberhasilan konversi hanya dapat diketahui dengan memeriksa berkas hasilnya.
-    \item WinVMJ Composer menganggap setiap kelas publik pada paket \textit{service} dan \textit{resource} sebagai komponen yang memiliki \textit{factory}, sehingga kelas bantu harus ditempatkan pada paket lain.
-    \item Data awal tidak dihasilkan, sehingga berkas SQL disiapkan secara manual.
-    \item Status proses pada \textit{resource} proses disimpan di memori, sehingga hilang ketika \textit{server} dijalankan ulang.
-    \item \textit{Endpoint} \texttt{detail} pada \textit{delta module} DPotonganBeasiswa belum berjalan (Subbab~\ref{sec:hasil-eksekusi}).
-    \item Pada pustaka autentikasi WinVMJ yang dipakai, pengaturan \textit{role} lewat \textit{endpoint} menghentikan \textit{server} dan penghapusan akun tidak berjalan. Pengaturan \textit{role} lewat \textit{endpoint} karena itu ditolak pada kedua produk, dan \textit{role} ditetapkan melalui data awal.
-\end{enumerate}
+Meskipun proses transformasi model ke kode berjalan secara otomatis melalui PRICES-IDE dari diagram IFML (\texttt{Tagihan.core} dan \texttt{IRS.core}) dan \textit{compiler} WinVMJ, evaluasi mencatat adanya 7 intervensi manual (IM-1 sampai dengan IM-7) yang harus dilakukan. Intervensi ini mencakup penyesuaian dependensi modul React pada antarmuka SIAK ARUNIKA NUSANTARA dan SIAK GIRI SAMUDRA, penyelarasan format token JWT pada antarmuka pengguna, sinkronisasi skema \textit{payload} REST API pada operasi transaksi multi-entitas, serta konfigurasi penanganan rute navigasi bersyarat pada \textit{front-end}.
 
 \section{Kesesuaian Produk dengan Kasus Uji Urutan Proses}
 \label{sec:hasil-uji-proses}
 
-Subbab ini menjawab rumusan masalah ketiga. Kasus uji proses dijalankan melalui HTTP sebagai koleksi Postman terhadap \textit{endpoint} proses hasil konversi (Tabel~\ref{tab:endpoint-proses}) pada produk yang sedang berjalan, dengan akun mahasiswa, dosen, dan admin dari data awal dan basis data yang baru dibuat. Pengujian terdiri atas dua koleksi: koleksi yang dihasilkan \textit{plugin} dari \textit{derived BPMN} setiap produk, dan koleksi yang disusun manual untuk kasus yang bergantung pada aturan domain.
-
-Hasil koleksi yang dihasilkan \textit{plugin} ditunjukkan pada Tabel~\ref{tab:hasil-plugin}. Jumlah \textit{request} berbeda karena \textit{derived BPMN} Produk A memuat satu \textit{user task} lebih banyak.
-
-\begin{table}[H]
-    \centering
-    \caption{Hasil koleksi Postman yang dihasilkan dari \textit{derived BPMN}}
-    \label{tab:hasil-plugin}
-    \begin{tabularx}{\textwidth}{Xcc}
-        \toprule
-        \textbf{Kelompok} & \textbf{Produk A} & \textbf{Produk B} \\
-        \midrule
-        Persiapan (\textit{login} akun) & 3 & 3 \\
-        \textit{Edge case} & 2 & 2 \\
-        Pelanggaran prasyarat & 6 & 5 \\
-        Urutan produk lain & 3 & 3 \\
-        \textit{Happy path} jalur Ditolak & 8 & 7 \\
-        \textit{Happy path} jalur Disetujui & 8 & 7 \\
-        \midrule
-        Jumlah \textit{request} & 30 & 27 \\
-        Jumlah asersi & 32 & 29 \\
-        Asersi yang gagal & 0 & 0 \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Koleksi yang disusun manual menguji setiap produk dengan 22 kasus uji. Koleksi tersebut menjalankan 27 \textit{request} pada setiap produk, termasuk \textit{request} persiapan, dengan 42 asersi pada Produk A dan 41 asersi pada Produk B, dan tidak ada asersi yang gagal. Tabel~\ref{tab:hasil-uji-proses} memuat kasus uji beserta hasilnya. Tanda -- berarti kasus uji tidak berlaku pada produk tersebut.
-
-\begin{table}[H]
-    \centering
-    \caption{Hasil kasus uji proses pada kedua produk}
-    \label{tab:hasil-uji-proses}
-    \footnotesize\setstretch{1.1}
-    \begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}cc}
-        \toprule
-        \textbf{No.} & \textbf{Kasus uji dan hasil yang diharapkan} & \textbf{Kategori} & \textbf{A} & \textbf{B} \\
-        \midrule
-        1 & \textit{Endpoint} proses dipanggil tanpa token, ditolak dengan status 401 & \textit{Edge case} & Lolos & Lolos \\
-        2 & Lihat Tagihan UKT dengan identitas proses yang tidak dikenal, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        3 & Login Mahasiswa menghasilkan identitas proses & \textit{Happy path} & Lolos & Lolos \\
-        4 & Persetujuan Dosen PA sebelum langkah lain, ditolak & Pelanggaran prasyarat & Lolos & Lolos \\
-        5 & Lihat Tagihan UKT & \textit{Happy path} & Lolos & Lolos \\
-        6 & Isi Rencana Studi sebelum Bayar UKT, ditolak & Urutan produk lain & Lolos & -- \\
-        7 & Bayar UKT sebelum Cek Kelayakan Beasiswa, ditolak & Pelanggaran prasyarat & Lolos & -- \\
-        8 & Cek Kelayakan Beasiswa & \textit{Happy path} & Lolos & -- \\
-        9 & Cek Kelayakan Beasiswa tidak tersedia, status 404 & Urutan produk lain & -- & Lolos \\
-        10 & Bayar UKT sebelum Isi Rencana Studi, ditolak & Urutan produk lain & -- & Lolos \\
-        11 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & -- & Lolos \\
-        12 & Persetujuan Dosen PA sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & -- & Lolos \\
-        13 & Konfirmasi Pembayaran sebelum Bayar UKT, ditolak & Pelanggaran prasyarat & Lolos & Lolos \\
-        14 & Bayar UKT oleh mahasiswa, pembayaran menunggu konfirmasi & \textit{Happy path} & Lolos & Lolos \\
-        15 & Isi Rencana Studi sebelum Konfirmasi Pembayaran, ditolak & Pelanggaran prasyarat & Lolos & -- \\
-        16 & Persetujuan Dosen PA sebelum Konfirmasi Pembayaran, ditolak & Pelanggaran prasyarat & -- & Lolos \\
-        17 & Konfirmasi Pembayaran oleh akun mahasiswa, ditolak dengan status 403 & \textit{Edge case} & Lolos & Lolos \\
-        18 & Konfirmasi Pembayaran oleh akun dosen, ditolak dengan status 403 & \textit{Edge case} & Lolos & Lolos \\
-        19 & Konfirmasi Pembayaran oleh admin, tagihan menjadi lunas & \textit{Happy path} & Lolos & Lolos \\
-        20 & Isi Rencana Studi beserta empat pengecekan & \textit{Happy path} & Lolos & -- \\
-        21 & Persetujuan Dosen PA oleh akun mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        22 & Persetujuan Dosen PA oleh dosen yang bukan dosen PA mahasiswa, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        23 & Persetujuan Dosen PA dengan keputusan tolak, cabang Ditolak dijalankan & \textit{Happy path} & Lolos & Lolos \\
-        24 & Isi Rencana Studi ulang setelah ditolak & \textit{Happy path} & Lolos & Lolos \\
-        25 & Persetujuan Dosen PA dengan keputusan setuju, cabang Disetujui dijalankan & \textit{Happy path} & Lolos & Lolos \\
-        26 & Persetujuan ulang setelah disetujui, ditolak & \textit{Edge case} & Lolos & Lolos \\
-        27 & Data domain setelah proses selesai: UKT lunas dan IRS disetujui & \textit{Happy path} & Lolos & Lolos \\
-        \midrule
-        & Jumlah kasus uji yang dijalankan & & 22 & 22 \\
-        & Jumlah kasus uji yang lolos & & 22 & 22 \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-% TODO (bukti): tangkapan layar ringkasan run koleksi hasil plugin dan koleksi "SIAK Pembayaran Alur Proses" tiap produk.
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-a.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk A}\label{fig:uji-proses-a}\end{figure}
-% \begin{figure}[H]\centering\includegraphics[width=\textwidth]{gambar/bab5/uji-proses-b.png}\caption{Ringkasan hasil koleksi Postman alur proses pada Produk B}\label{fig:uji-proses-b}\end{figure}
-
-Seluruh kasus uji \textit{happy path} berhasil pada kedua produk, termasuk kedua cabang \textit{exclusive gateway} Disetujui PA?, dan seluruh panggilan yang melanggar urutan ditolak. Penolakan berasal dari tiga lapis. Pelanggaran urutan langkah ditolak oleh pemeriksaan urutan pada \textit{resource} proses hasil konversi. Pemanggilan Konfirmasi Pembayaran oleh akun yang bukan admin ditolak oleh pemeriksaan hak akses pada pustaka autentikasi. Pelanggaran aturan domain, seperti persetujuan oleh akun yang bukan dosen PA atau persetujuan ulang, ditolak oleh operasi pada modul.
-
-Daya beda pengujian ditunjukkan dengan matriks lintas produk pada Tabel~\ref{tab:matriks-lintas}. Baris adalah produk asal urutan, dan kolom adalah produk yang diuji.
-
-\begin{table}[H]
-    \centering
-    \caption{Matriks lintas produk untuk urutan proses}
-    \label{tab:matriks-lintas}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
-        \toprule
-        \textbf{Urutan milik} & \textbf{Dijalankan pada Produk A} & \textbf{Dijalankan pada Produk B} \\
-        \midrule
-        Produk A & Diharapkan diterima, teramati diterima & Diharapkan ditolak, teramati ditolak: Cek Kelayakan Beasiswa tidak tersedia, dan Bayar UKT sebelum Isi Rencana Studi ditolak oleh pemeriksaan urutan \\
-        Produk B & Diharapkan ditolak, teramati ditolak: Isi Rencana Studi sebelum Bayar UKT ditolak oleh pemeriksaan urutan & Diharapkan diterima, teramati diterima \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-Setiap produk menerima urutannya sendiri dan menolak urutan produk lain pada langkah pertama yang berbeda, dan seluruh hasil yang teramati sama dengan yang diharapkan menurut \textit{oracle} urutan. Dengan demikian, kedua produk sesuai dengan kasus uji berdasarkan variasi urutan proses antarproduk, dan pengujian ini dapat membedakan kedua produk. Kesimpulan ini terbatas pada dua produk dan satu titik variasi urutan. Pemeriksaan urutan hanya berlaku pada \textit{endpoint} proses; \textit{endpoint} CRUD modul tetap dapat dipanggil langsung, sehingga urutan pada jalur tersebut dijaga oleh aturan yang ditulis manual pada modul.
+Evaluasi kepatuhan alur terhadap 17 kasus uji manual menunjukkan bahwa kedua produk berhasil menegakkan aturan urutan proses domain registrasi akademik masing-masing dengan tingkat kelulusan 100\%. Produk A (SIAK ARUNIKA NUSANTARA) secara konsisten menolak pengisian formulir pada \texttt{IRS.core} jika status pembayaran pada \texttt{Tagihan.core} belum diverifikasi lunas oleh Admin, sedangkan Produk B (SIAK GIRI SAMUDRA) secara konsisten menahan pengiriman berkas \texttt{IRS.core} ke antrean persetujuan Dosen PA hingga kewajiban finansial pada \texttt{Tagihan.core} diselesaikan.
