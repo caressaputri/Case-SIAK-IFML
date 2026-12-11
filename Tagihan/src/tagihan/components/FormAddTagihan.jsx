@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import toast from "react-hot-toast";
@@ -32,6 +32,9 @@ const FormAddTagihan = ({ pilihan }) => {
   const pesanSudahAda = sudahAda
     ? `${mahasiswa.nama} sudah memiliki tagihan pada semester ${semester.kode}. Hapus tagihan tersebut lewat halaman Detail Tagihan apabila ingin membuat tagihan baru.`
     : "";
+  useEffect(() => {
+    if (sudahAda) toast.error(pesanSudahAda, { id: "tagihan-ganda" });
+  }, [sudahAda, pesanSudahAda]);
   const ditetapkan = tetapan(mahasiswa);
   const fakultas = watch("fakultas");
   const tarif = tarifProdi(fakultas, watch("programStudi"));
@@ -47,7 +50,7 @@ const FormAddTagihan = ({ pilihan }) => {
 
   const kirim = (data) => {
     if (sudahAda) {
-      toast.error(pesanSudahAda);
+      toast.error(pesanSudahAda, { id: "tagihan-ganda" });
       return;
     }
     const ukt = tetapan(pilihan.mahasiswa.find((m) => m.id === data.mahasiswaimpl));
@@ -103,11 +106,6 @@ const FormAddTagihan = ({ pilihan }) => {
     <Form title="Tambah Tagihan" onSubmit={handleSubmit(kirim)}>
       {pilih("mahasiswaimpl", "Mahasiswa", pilihan.mahasiswa, "Pilih mahasiswa")}
       {pilih("semesterimpl", "Semester", pilihan.semester, "Pilih semester")}
-      {sudahAda && (
-        <div role="alert" className="alert alert-warning text-sm">
-          {pesanSudahAda}
-        </div>
-      )}
       {ditetapkan?.dariProfil && (
         <p className="text-sm">
           Fakultas: {mahasiswa.fakultas}
