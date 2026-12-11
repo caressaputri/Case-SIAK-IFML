@@ -60,14 +60,18 @@ useEffect(() => {
 		buttons={
 			<>
 			<Layouts.ViewContainerButtonLayout>
-			  	{mahasiswa && (
+			  	{mahasiswa && (akun.bolehIsiIrs === false ? (
+			  	<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary" disabled>
+			  		  Isi IRS
+			  		</Button>
+			  	) : (
 			  	<Link to={`/irs/tambah
 			  	`}>
 			  		<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary">
 			  		  Isi IRS
 			  		</Button>
 			  	</Link>
-			  	)}
+			  	))}
 			  	{mahasiswa && (
 			  	<Link to={`/irs/ringkasan
 			  	`}>

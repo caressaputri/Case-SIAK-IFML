@@ -72,8 +72,8 @@ ubah(NAV, '      {isAuthenticated && (\n        <button',
      'akun?.nama')
 
 # FE-5 (sisa): tombol per peran (belum ada role/permission mahasiswa-dosen di seed), header Tahun Ajaran/Kurikulum,
-# tabel per semester (GroupBy butuh endpoint berkelompok). Kotak oranye "Menunggu pembayaran" dan tombol Isi IRS
-# yang dinonaktifkan DIBUANG: mahasiswa membuka form, backend yang menolak, pesannya tampil sebagai toast bawaan.
+# tabel per semester (GroupBy butuh endpoint berkelompok). Kotak oranye "Menunggu pembayaran" DIBUANG; alasannya
+# tampil sebagai toast, dan tombol Isi IRS tidak aktif selama UKT semester aktif belum lunas (Produk A).
 HAL = 'pengisianIRS/containers/TableMataKuliahPage.jsx'
 ubah(HAL, "import getListMataKuliah from '../services/getListMataKuliah'",
      "import getListMataKuliah from '../services/getListMataKuliah'\nimport useAkun from '@/commons/hooks/useAkun'\nimport { rapikanStatus } from '@/commons/utils/tampilan'")
@@ -92,7 +92,11 @@ if 'daftarTerm.map((term)' not in s:
         assert m, jalur
         return m
     m = tombol('tambah')
-    s = s.replace(m.group(0), '{mahasiswa && (\n\t\t\t  \t' + m.group(0) + '\n\t\t\t  \t)}')
+    tombol_isi = re.search(r'<Button.*?</Button>', m.group(0), flags=re.S).group(0)
+    tombol_mati = tombol_isi.replace('variant="primary">', 'variant="primary" disabled>', 1)
+    assert tombol_mati != tombol_isi
+    s = s.replace(m.group(0), '{mahasiswa && (akun.bolehIsiIrs === false ? (\n\t\t\t  \t' + tombol_mati
+                  + '\n\t\t\t  \t) : (\n\t\t\t  \t' + m.group(0) + '\n\t\t\t  \t))}')
     m = tombol('ringkasan')
     s = s.replace(m.group(0), '{mahasiswa && (\n\t\t\t  \t' + m.group(0) + '\n\t\t\t  \t)}')
     m = tombol('persetujuan')
