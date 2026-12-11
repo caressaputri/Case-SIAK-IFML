@@ -29,6 +29,8 @@ const FormTambahkanUser = ({ roles, allowedPermissions }) => {
     const cleanData = cleanFormData(data);
     saveUser({
       ...cleanData,
+      allowedPermissions: "",
+      roleIds: "",
     })
       .then(({ data: { data } }) => {
         navigate(`/settings/user`);
@@ -78,33 +80,6 @@ const FormTambahkanUser = ({ roles, allowedPermissions }) => {
             label="Password"
             placeholder="Masukkan password"
             type="password"
-            fieldState={fieldState}
-            {...field}
-            isRequired={false}
-          />
-        )}
-      />
-      <Controller
-        name="allowedPermissions"
-        control={control}
-        render={({ field, fieldState }) => (
-          <InputField
-            label="Allowed Permissions"
-            placeholder="Masukkan allowed permissions"
-            fieldState={fieldState}
-            {...field}
-            isRequired={false}
-          />
-        )}
-      />
-      <Controller
-        name="@/roleIds"
-        control={control}
-        render={({ field, fieldState }) => (
-          <MultiSelectionField
-            label="Roles"
-            options={roles}
-            placeholder="Masukkan roles"
             fieldState={fieldState}
             {...field}
             isRequired={false}

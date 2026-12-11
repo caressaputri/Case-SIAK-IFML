@@ -47,30 +47,72 @@ const DetailPersetujuan = ({ data }) => {
                   featureName: "status",
                 }
         ,        {
-            id: "semester",
-            condition: "",
-            label: "Semester",
-            featureName: "periode",
-          }
-  ,        {
-            id: "keterangan",
-            condition: "",
-            label: "Keterangan",
-            featureName: "keteranganStatus",
-          }
-  ,        {
-            id: "statusUKT",
-            condition: "",
-            label: "Status UKT",
-            featureName: "statusUkt",
-          }
-  ,        {
-            id: "dosenPA",
-            condition: "",
-            label: "Dosen PA",
-            featureName: "dosenPa",
-          }
-  ,        {
+                  id: "semester",
+                  condition: "",
+                  label: "Semester",
+                  featureName: "periode",
+                }
+        ,        {
+                  id: "keterangan",
+                  condition: "",
+                  label: "Keterangan",
+                  featureName: "keteranganStatus",
+                }
+        ,        {
+                  id: "statusUKT",
+                  condition: "",
+                  label: "Status UKT",
+                  featureName: "statusUkt",
+                }
+        ,        {
+                  id: "dosenPA",
+                  condition: "",
+                  label: "Dosen PA",
+                  featureName: "dosenPa",
+                }
+        ,        {
+                  id: "iPSSemesterLalu",
+                  condition: "",
+                  label: "IPS Semester Lalu",
+                  featureName: "ips",
+                }
+        ,        {
+                  id: "iPK",
+                  condition: "",
+                  label: "IPK",
+                  featureName: "ipk",
+                }
+        ,        {
+                  id: "sKSMaksimal",
+                  condition: "",
+                  label: "SKS Maksimal",
+                  featureName: "batasSks",
+                }
+        ,        {
+                  id: "ringkasanBentrok",
+                  condition: "",
+                  label: "Ringkasan Bentrok",
+                  featureName: "ringkasanBentrok",
+                }
+        ,        {
+                  id: "peringatanSKS",
+                  condition: "",
+                  label: "Peringatan SKS",
+                  featureName: "peringatanSks",
+                }
+        ,        {
+                  id: "fakultas",
+                  condition: "",
+                  label: "Fakultas",
+                  featureName: "fakultas",
+                }
+        ,        {
+                  id: "programStudi",
+                  condition: "",
+                  label: "Program Studi",
+                  featureName: "programStudi",
+                }
+        ,        {
                   id: "totalSKS",
                   condition: "",
                   label: "Total SKS",
@@ -85,19 +127,17 @@ const DetailPersetujuan = ({ data }) => {
         
       ]}
       itemsEvents={[
-          <Button
+          data.bolehDiproses === true && <Button
             id="_zwTkzrI7EfG-v_SjnFPC1a"
             variant="secondary"
-            disabled={!data.bolehDiproses}
             onClick={() => setujui()}
           >
             Setujui
           </Button>
         ,
-          <Button
+          data.bolehDiproses === true && <Button
           id="_9wxhRmFSEfG-v_SjnFPC1a"
           variant="secondary"
-          disabled={!data.bolehDiproses}
           onClick={() => tolak()}
         >
           Tolak

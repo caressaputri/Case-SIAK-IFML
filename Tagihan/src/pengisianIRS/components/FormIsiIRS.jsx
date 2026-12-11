@@ -17,10 +17,9 @@ import {
   findAllowedPermission,
 } from "@/commons/constants/allowedPermission";
 import cleanFormData from "@/commons/utils/cleanFormData";
-import saveKelasMahasiswa from '../services/ubahKelasMahasiswa'
+import ubahKelasMahasiswa from '../services/ubahKelasMahasiswa'
 import { notifyError, notifySuccess} from "@/commons/utils/toaster";
 import * as Layouts from "@/commons/layouts";
-import PilihKelasField from "./PilihKelasField";
 
 const FormIsiIRS = ({ 
 	pilihanKelas
@@ -37,12 +36,12 @@ const FormIsiIRS = ({
   
   const save = (data) => {
     const cleanData = cleanFormData(data)
-    saveKelasMahasiswa({
+    ubahKelasMahasiswa({
       ...cleanData,
     })
     .then(({ data: { data } }) => {
       navigate(`/irs/ringkasan`)
-  	notifySuccess(`IRS berhasil disimpan`);
+  	notifySuccess(`Ubah Kelas Mahasiswa berhasil!`);
     })
     .catch((error) => {
       console.error(error);
@@ -68,9 +67,8 @@ const FormIsiIRS = ({
 	        key="kelasimpl"
 	        name="kelasimpl"
 	        control={control}
-	        rules={{ required: "Harap pilih kelas" }} 
 	        render={({ field, fieldState }) => (
-	        <PilihKelasField
+	        <MultiSelectionField
 	          
 	          label="Kelas"
 	          options={pilihanKelas}
@@ -79,7 +77,7 @@ const FormIsiIRS = ({
 	          placeholder="Masukkan kelas"
 	          fieldState={fieldState}
 	          {...field}
-	          isRequired={true}
+	          isRequired={false}
 	        />
 	        )}
 	      />

@@ -9,6 +9,9 @@ import deleteUser from "../services/deleteUser.js";
 const DetailUser = ({ user }) => {
   const { checkPermission } = useAuth();
   const navigate = useNavigate();
+  const targetAdmin =
+    String(user?.userRolesName ?? "").includes("Administrator") ||
+    String(user?.allowedPermissions ?? "").includes("administrator");
   const [showModalKonfirmasiHapusUser, setShowModalKonfirmasiHapusUser] =
     React.useState(false);
 
@@ -37,22 +40,9 @@ const DetailUser = ({ user }) => {
       </div>
       <div className="card-actions justify-end">
         {/* View Element Event User Element*/}
-        {checkPermission("administrator") && (
+        {checkPermission("administrator") && !targetAdmin && (
           <Button variant="secondary" onClick={ubah}>
             Ubah
-          </Button>
-        )}
-        {checkPermission("administrator") && (
-          <Button variant="secondary" onClick={pilihRole}>
-            Pilih Role
-          </Button>
-        )}
-        {checkPermission("administrator") && (
-          <Button
-            variant="tertiary"
-            onClick={() => setShowModalKonfirmasiHapusUser(true)}
-          >
-            Hapus
           </Button>
         )}
       </div>

@@ -29,7 +29,6 @@ const [listMataKuliah, setListMataKuliah] = useState()
 const akun = useAkun()
 const mahasiswa = akun?.peran === "MAHASISWA"
 const dosen = akun?.peran === "DOSEN"
-const menungguPembayaran = mahasiswa && akun.bolehIsiIrs === false
 const daftarTerm = [...new Set((listMataKuliah || []).map((k) => k.term))].sort((a, b) => a - b)
 const kurikulum = [...new Set((listMataKuliah || []).map((k) => k.kurikulum))].join(", ")
 
@@ -55,18 +54,14 @@ useEffect(() => {
 		buttons={
 			<>
 			<Layouts.ViewContainerButtonLayout>
-			  	{mahasiswa && (menungguPembayaran ? (
-			  	<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary" disabled>
-			  		  Isi IRS
-			  		</Button>
-			  	) : (
+			  	{mahasiswa && (
 			  	<Link to={`/irs/tambah
 			  	`}>
 			  		<Button id="_fbRdr0JUEfG-v_SjnFPC1a" className="p-2" variant="primary">
 			  		  Isi IRS
 			  		</Button>
 			  	</Link>
-			  	))}
+			  	)}
 			  	{mahasiswa && (
 			  	<Link to={`/irs/ringkasan
 			  	`}>
@@ -94,9 +89,7 @@ useEffect(() => {
 		{mahasiswa && <div className="text-sm">Status UKT: {rapikanStatus(akun.statusUkt)}</div>}
 	</div>
 )}
-{menungguPembayaran ? (
-	<div role="alert" className="alert alert-warning">Menunggu pembayaran. {akun.alasanIrs}</div>
-) : daftarTerm.length === 0 ? (
+{daftarTerm.length === 0 ? (
 <Layouts.ListContainerTableLayout
 	title={"Table Mata Kuliah"}
 	singularName={"Mata"}

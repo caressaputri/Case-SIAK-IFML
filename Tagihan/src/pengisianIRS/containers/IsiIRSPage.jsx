@@ -9,9 +9,8 @@ import { useSearchParams } from "react-router";
 import FormIsiIRS from '../components/FormIsiIRS'
 import getPilihanKelas from '../services/getPilihanKelas'
 import DataMahasiswa from '../components/DataMahasiswa'
+import { rapikan } from '@/commons/utils/tampilan'
 import getDataMahasiswa from '../services/getDataMahasiswa'
-import { notifyError } from '@/commons/utils/toaster'
-import { rapikanStatus } from '@/commons/utils/tampilan'
 
 const IsiIRSPage = props => {
   const [isLoading, setIsLoading] = useState({
@@ -39,7 +38,6 @@ const [pilihanKelas, setPilihanKelas] = useState()
 	fetch()
   }, [])
 const [dataMahasiswa, setDataMahasiswa] = useState()
-useEffect(() => { if (dataMahasiswa?.bolehIsiIrs === false) notifyError(dataMahasiswa.alasanIrs) }, [dataMahasiswa])
 useEffect(() => {
 		const fetchData = async () => {
 			try {
@@ -65,7 +63,7 @@ useEffect(() => {
 		singularName={"IRS"}
 		isLoading={isLoading.isiIRS}
 	>
-		{dataMahasiswa?.bolehIsiIrs === false ? (<div role="alert" className="alert alert-warning">{dataMahasiswa.peran === "MAHASISWA" ? "Menunggu pembayaran. " : ""}{dataMahasiswa.alasanIrs}</div>) : pilihanKelas && dataMahasiswa ? 
+		{pilihanKelas ? 
 		(<>
 		 <FormIsiIRS
 			{...{ 
@@ -81,8 +79,7 @@ useEffect(() => {
 	isLoading={isLoading.dataMahasiswa}
 	isCorrelatedWithAnotherComponent={false}
 >
-	<DataMahasiswa {...{ data : { ...dataMahasiswa }}} />
-	{dataMahasiswa?.peran === "MAHASISWA" && <p className="text-sm mt-2">Tahun Ajaran {dataMahasiswa.periode} | Status UKT: {rapikanStatus(dataMahasiswa.statusUkt) ?? "-"} | Dosen PA: {dataMahasiswa.dosenPa ?? "-"}</p>}
+	<DataMahasiswa {...{ data : { ...rapikan(dataMahasiswa) }}} />
 </Layouts.DetailContainerLayout>
 
 	</Layouts.ViewContainerLayout>

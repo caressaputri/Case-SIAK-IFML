@@ -15,28 +15,28 @@ const MataTable = ({ listMataKuliah,
   	  items={[listMataKuliah]}
   	  itemsAttrs={[
           {
-            id: "kodeMataKuliah",
+            id: "kode",
             condition: "",
             label: "Kode",
             featureName: "kodeMataKuliah",
             editable: false
           }
   ,        {
-            id: "namaMataKuliah",
+            id: "mataKuliah",
             condition: "",
             label: "Mata Kuliah",
             featureName: "namaMataKuliah",
             editable: false
           }
   ,        {
-            id: "namaKelas",
+            id: "kelas",
             condition: "",
             label: "Kelas",
             featureName: "nama",
             editable: false
           }
   ,        {
-            id: "sks",
+            id: "sKS",
             condition: "",
             label: "SKS",
             featureName: "sks",

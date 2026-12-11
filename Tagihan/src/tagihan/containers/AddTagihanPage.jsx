@@ -1,43 +1,33 @@
+import React, { useEffect, useState } from "react";
+import { Spinner } from "@/commons/components";
+import { useAuth } from "@/commons/auth";
 
-import React, { useEffect, useState, useContext} from 'react'
-import { Button, Spinner } from "@/commons/components"
-import * as Layouts from '@/commons/layouts';
-import { Link } from "react-router";
-import { useParams } from "@/commons/hooks/useParams"
-import { HeaderContext } from "@/commons/components"
-import { useSearchParams } from "react-router";
-import FormAddTagihan from '../components/FormAddTagihan'
+import getPilihanTagihan from "../services/getPilihanTagihan";
+import FormAddTagihan from "../components/FormAddTagihan";
 
-const AddTagihanPage = props => {
-  const [isLoading, setIsLoading] = useState({
-	addTagihan: false,
-
-  });
-  const { setTitle } = useContext(HeaderContext);
+const AddTagihanPage = () => {
+  const { checkPermission } = useAuth();
+  const [pilihan, setPilihan] = useState();
 
   useEffect(() => {
-    setTitle("Add Tagihan Page")
+    getPilihanTagihan().then(setPilihan);
   }, []);
 
-  return (
-	<Layouts.ViewContainerLayout
-		buttons={
-			<>
-			<></>
-			</>
-		}
-	>
-<Layouts.FormContainerLayout
-		singularName={"Tagihan"}
-		
-	>
-		<FormAddTagihan
-			{...props}
-		/>
-	</Layouts.FormContainerLayout>
+  if (!checkPermission("administrator")) {
+    return (
+      <div role="alert" className="alert alert-warning">
+        Halaman tambah tagihan hanya untuk admin.
+      </div>
+    );
+  }
 
-	</Layouts.ViewContainerLayout>
-  )
-}
-export default AddTagihanPage
+  return pilihan ? (
+    <FormAddTagihan pilihan={pilihan} />
+  ) : (
+    <div className="py-8 text-center">
+      <Spinner />
+    </div>
+  );
+};
 
+export default AddTagihanPage;

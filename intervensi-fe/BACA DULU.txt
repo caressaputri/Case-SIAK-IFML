@@ -1,0 +1,57 @@
+PAKET IFML UNTUK CESA (11 Des 2026, versi 2)
+
+Isi:
+- PengisianRencanaStudi.core, Tagihan.core : model IFML yang sudah diubah
+  (atribut Ringkasan Bentrok/Peringatan SKS/Keterangan/Status UKT dll., tombol Setujui/Tolak
+  dengan Activation Expression bolehDiproses, Edit IRS/Hapus dengan bolehDiubah, Required di slot
+  kelasimpl dihapus, Action "Ubah Kelas Mahasiswa", Viewpoint administrator untuk Konfirmasi
+  Pembayaran dan Hapus Tagihan, modal konfirmasi Hapus Tagihan).
+- terapkan_fe_v2.py + folder fe-manual : intervensi manual yang masih perlu (nama akun navbar,
+  format Rp, Tambah Tagihan, dll.). Skrip mencari fe-manual di folder yang sama, jadi jangan dipisah.
+  Versi 2 tidak lagi memasang tabel pilih kelas (PilihKelasField) dan ringkasan/daftar kelas IRS
+  (RingkasanIRS, DaftarKelasIRS). Kedua halaman IRS itu sekarang hasil generator apa adanya.
+
+Langkah:
+1. Tutup PRICES-IDE. Cadangkan folder eclipse-workspace\PembayaranSLCM-IFML (salin ke luar workspace).
+2. Salin PengisianRencanaStudi.core dan Tagihan.core ke eclipse-workspace\PembayaranSLCM-IFML, timpa yang lama.
+   Pembayaran.core dan representations.aird TIDAK diganti.
+3. Buka PRICES-IDE, klik proyek PembayaranSLCM-IFML, tekan F5 (refresh).
+4. Buat folder kosong eclipse-workspace\PembayaranSLCM-Frontend\Regen_IFML, salin file SelectedFeature
+   dari ProductA_BayarDuluIRS ke situ, F5.
+5. Klik kanan Pembayaran.core > IFML UI Generator > Generate UI > pilih folder Regen_IFML,
+   template Standard, nama aplikasi Tagihan.
+6. Salin Regen_IFML\src menjadi Regen_IFML\src-im, lalu jalankan:
+      python terapkan_fe_v2.py "<path ke>\Regen_IFML\src-im"
+   Kalau dijalankan ke folder src lama yang masih berisi tambalan versi 1, hasilnya bisa campur.
+   Selalu pakai src hasil generate yang baru.
+7. Ganti SELURUH folder src di ProductA_BayarDuluIRS dan ProductB_IRSDuluBayar dengan src-im.
+8. Cek di lokal (backend di port 7776, npm run start):
+   - Halaman Isi IRS (/irs/tambah) sekarang tampil seperti halaman hasil generator biasa:
+     form dengan daftar checkbox "Kelas" (label: kode kelas - mata kuliah (SKS) | jadwal | dosen),
+     tombol Save, dan kartu Data Mahasiswa (NPM, nama, fakultas, prodi, IPS, IPK, SKS maksimal,
+     tahun ajaran, status UKT, dosen PA). Tidak ada lagi tabel per semester dan tidak ada kotak oranye.
+   - Produk A, mahasiswa belum lunas: Save di Isi IRS -> toast merah "4000 - Bad Request: UKT ... belum lunas".
+   - Produk A/B, mahasiswa yang boleh: centang kelas, Save -> toast "Ubah Kelas Mahasiswa berhasil!",
+     pindah ke /irs/ringkasan.
+   - Halaman Detail IRS (/irs/:id) dan Detail Persetujuan dosen sekarang hanya kartu detail hasil
+     generator: Semester, Keterangan, Status UKT, Dosen PA, IPS, IPK, SKS Maksimal, Ringkasan Bentrok,
+     Peringatan SKS, Fakultas, Program Studi, Total SKS, dll. sebagai atribut biasa. Tidak ada lagi
+     blok "Isian Rencana Studi", kotak "Pengecekan IRS" hijau/oranye, maupun tabel "Mata Kuliah Dipilih".
+   - Dosen PA: Setujui/Tolak hanya muncul untuk IRS Diajukan yang UKT-nya lunas.
+     Mahasiswa: Edit IRS/Hapus hilang setelah IRS disetujui.
+   - Admin: Tambah Tagihan, Tambah User, Konfirmasi Pembayaran masih jalan; Hapus Tagihan membuka modal
+     "Konfirmasi Hapus Tagihan" (teks bawaan "Are you sure want to proceed?"); nama akun di navbar
+     dan format Rp benar.
+
+Yang hilang dibanding versi sebelumnya (sengaja, karena kembali ke bawaan generator):
+- Isi IRS: pengelompokan kelas per semester, kolom Penyelenggara/Kapasitas/Peminat/Keterangan,
+  penonaktifan kelas penuh dan kelas kedua dari mata kuliah yang sama (backend tetap menolak dan
+  pesannya muncul sebagai toast), hitungan "Total SKS dipilih", peringatan bentrok/SKS saat memilih,
+  baris "IPS semester lalu | IPK | SKS maksimal" (pindah ke kartu Data Mahasiswa).
+  Saat Edit IRS, kelas yang sudah dipilih TIDAK tercentang otomatis; centang ulang semua kelas
+  yang ingin dipertahankan sebelum Save (Save mengganti seluruh isi IRS).
+- Detail IRS / Detail Persetujuan: daftar kelas yang dipilih tidak tampil sama sekali (belum ada
+  endpoint yang mengembalikan kelas per IRS sebagai array; call/kelasmahasiswa/list berisi semua
+  mahasiswa tanpa filter), juga total SKS di kaki tabel (Total SKS tetap ada sebagai atribut).
+
+Catatan: paket ini sudah diuji lokal oleh Hishah (backend A dan B di port 7776, build Vite).

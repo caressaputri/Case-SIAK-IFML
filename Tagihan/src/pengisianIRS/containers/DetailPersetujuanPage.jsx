@@ -7,7 +7,6 @@ import { useParams } from "@/commons/hooks/useParams"
 import { HeaderContext } from "@/commons/components"
 
 import DetailPersetujuan from '../components/DetailPersetujuan'
-import DaftarKelasIRS from '../components/DaftarKelasIRS'
 import { rapikan } from '@/commons/utils/tampilan'
 import useAkun from '@/commons/hooks/useAkun'
 import getDetailPersetujuan from '../services/getDetailPersetujuan'
@@ -57,9 +56,7 @@ useEffect(() => {
 	isLoading={isLoading.detailPersetujuan}
 	isCorrelatedWithAnotherComponent={false}
 >
-	{detailPersetujuan && detailPersetujuan.bolehDiproses === false && (<div role="alert" className="alert alert-warning mb-2">{detailPersetujuan.keteranganStatus}. Tombol Setujui dan Tolak tidak aktif.</div>)}
 	<DetailPersetujuan {...{ data : { ...rapikan(detailPersetujuan) }}} />
-	<DaftarKelasIRS daftarKelas={detailPersetujuan?.daftarKelas} />
 </Layouts.DetailContainerLayout>
 ) : akun ? (
 <div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>

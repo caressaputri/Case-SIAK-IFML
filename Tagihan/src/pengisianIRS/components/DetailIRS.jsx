@@ -46,30 +46,72 @@ const DetailIRS = ({ data }) => {
                   featureName: "status",
                 }
         ,        {
-            id: "semester",
-            condition: "",
-            label: "Semester",
-            featureName: "periode",
-          }
-  ,        {
-            id: "keterangan",
-            condition: "",
-            label: "Keterangan",
-            featureName: "keteranganStatus",
-          }
-  ,        {
-            id: "statusUKT",
-            condition: "",
-            label: "Status UKT",
-            featureName: "statusUkt",
-          }
-  ,        {
-            id: "dosenPA",
-            condition: "",
-            label: "Dosen PA",
-            featureName: "dosenPa",
-          }
-  ,        {
+                  id: "semester",
+                  condition: "",
+                  label: "Semester",
+                  featureName: "periode",
+                }
+        ,        {
+                  id: "keterangan",
+                  condition: "",
+                  label: "Keterangan",
+                  featureName: "keteranganStatus",
+                }
+        ,        {
+                  id: "statusUKT",
+                  condition: "",
+                  label: "Status UKT",
+                  featureName: "statusUkt",
+                }
+        ,        {
+                  id: "dosenPA",
+                  condition: "",
+                  label: "Dosen PA",
+                  featureName: "dosenPa",
+                }
+        ,        {
+                  id: "iPSSemesterLalu",
+                  condition: "",
+                  label: "IPS Semester Lalu",
+                  featureName: "ips",
+                }
+        ,        {
+                  id: "iPK",
+                  condition: "",
+                  label: "IPK",
+                  featureName: "ipk",
+                }
+        ,        {
+                  id: "sKSMaksimal",
+                  condition: "",
+                  label: "SKS Maksimal",
+                  featureName: "batasSks",
+                }
+        ,        {
+                  id: "ringkasanBentrok",
+                  condition: "",
+                  label: "Ringkasan Bentrok",
+                  featureName: "ringkasanBentrok",
+                }
+        ,        {
+                  id: "peringatanSKS",
+                  condition: "",
+                  label: "Peringatan SKS",
+                  featureName: "peringatanSks",
+                }
+        ,        {
+                  id: "fakultas",
+                  condition: "",
+                  label: "Fakultas",
+                  featureName: "fakultas",
+                }
+        ,        {
+                  id: "programStudi",
+                  condition: "",
+                  label: "Program Studi",
+                  featureName: "programStudi",
+                }
+        ,        {
                   id: "totalSKS",
                   condition: "",
                   label: "Total SKS",
@@ -96,19 +138,17 @@ const DetailIRS = ({ data }) => {
         
       ]}
       itemsEvents={[
-          <Button
+          data.bolehDiubah !== false && <Button
             id="_7Oqtm03HEfG-v_SjnFPC1a"
             variant="secondary"
-            disabled={data.bolehDiubah === false}
             onClick={() => editIRS()}
           >
             Edit IRS
           </Button>
         ,
-          <Button
+          data.bolehDiubah !== false && <Button
           id="_Mx_P7gH3EfG-v_SjnFPC1a"
           variant="secondary"
-          disabled={data.bolehDiubah === false}
           onClick={() => hapus()}
         >
           Hapus

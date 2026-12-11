@@ -13,12 +13,10 @@ const TableCell = ({
   const format_currency = (children) => {
     const amount = parseInt(children);
     if (Number.isNaN(amount)) return "";
+    // Tanda "Rp" sudah ditampilkan terpisah, jadi angka diformat tanpa simbol mata uang.
     const format = new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-    })
-      .format(amount < 0 ? -amount : amount)
-      .replace("IDR", "");
+      maximumFractionDigits: 0,
+    }).format(amount < 0 ? -amount : amount);
     return amount < 0 ? `(${format})` : format;
   };
 

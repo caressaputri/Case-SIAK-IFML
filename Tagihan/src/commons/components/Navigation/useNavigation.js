@@ -8,10 +8,12 @@ export default function useNavigation() {
   const isNotAuthPage = !["/register", "/login", "/forgot-password"].includes(
     pathname,
   );
-  const navbarMenus = [
-    ...menus,
-    ...(checkPermission("administrator") ? settingsMenu : []),
+  const menuAdmin = [
+    { id: "admin-tambah-tagihan", route: "/tagihan/tambah", label: "Tambah Tagihan", permission: "administrator", subMenus: [] },
+    { id: "admin-tambah-user", route: "/settings/user/tambah", label: "Tambah User", permission: "administrator", subMenus: [] },
+    { id: "admin-konfirmasi", route: "/tagihan", label: "Konfirmasi Pembayaran", permission: "administrator", subMenus: [] },
   ];
+  const navbarMenus = checkPermission("administrator") ? menuAdmin : menus;
   const navigate = useNavigate();
   const handleLogout = () => {
     logout();
