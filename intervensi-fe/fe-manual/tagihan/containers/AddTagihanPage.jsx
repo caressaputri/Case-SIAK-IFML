@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Spinner } from "@/commons/components";
 import { useAuth } from "@/commons/auth";
+import TolakAkses from "@/commons/components/TolakAkses";
 
 import getPilihanTagihan from "../services/getPilihanTagihan";
 import FormAddTagihan from "../components/FormAddTagihan";
@@ -15,9 +16,7 @@ const AddTagihanPage = () => {
 
   if (!checkPermission("administrator")) {
     return (
-      <div role="alert" className="alert alert-warning">
-        Halaman tambah tagihan hanya untuk admin.
-      </div>
+      <TolakAkses pesan="Halaman tambah tagihan hanya untuk admin." />
     );
   }
 

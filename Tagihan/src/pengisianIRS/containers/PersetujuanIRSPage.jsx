@@ -11,6 +11,7 @@ import PersetujuanTable from "../components/PersetujuanTable";
 import getListPersetujuan from '../services/getListPersetujuan'
 import { rapikan, rapikanDaftar } from '@/commons/utils/tampilan'
 import useAkun from '@/commons/hooks/useAkun'
+import TolakAkses from '@/commons/components/TolakAkses'
 
 const PersetujuanIRSPage = props => {
   const { checkPermission } = useAuth();
@@ -64,7 +65,7 @@ useEffect(() => {
 	/>
 </Layouts.ListContainerTableLayout>
 ) : akun ? (
-<div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>
+<TolakAkses pesan="Halaman persetujuan IRS hanya untuk dosen pembimbing akademik." />
 ) : null}
 
 	</Layouts.ViewContainerLayout>

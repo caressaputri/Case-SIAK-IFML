@@ -9,6 +9,7 @@ import { HeaderContext } from "@/commons/components"
 import DetailPersetujuan from '../components/DetailPersetujuan'
 import { rapikan } from '@/commons/utils/tampilan'
 import useAkun from '@/commons/hooks/useAkun'
+import TolakAkses from '@/commons/components/TolakAkses'
 import getDetailPersetujuan from '../services/getDetailPersetujuan'
 
 const DetailPersetujuanPage = props => {
@@ -59,7 +60,7 @@ useEffect(() => {
 	<DetailPersetujuan {...{ data : { ...rapikan(detailPersetujuan) }}} />
 </Layouts.DetailContainerLayout>
 ) : akun ? (
-<div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>
+<TolakAkses pesan="Halaman persetujuan IRS hanya untuk dosen pembimbing akademik." />
 ) : null}
 
 	</Layouts.ViewContainerLayout>

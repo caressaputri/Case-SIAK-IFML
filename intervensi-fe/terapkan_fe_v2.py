@@ -11,6 +11,7 @@ Sudah dipindah ke model IFML (blok lama dihapus dari skrip ini):
   FE-12 Viewpoint "administrator"                 -> Konfirmasi Pembayaran khusus admin
   FE-13 Action + IFMLWindow isModal + Danger      -> Hapus Tagihan dengan modal konfirmasi
   FE-2/FE-9 kotak peringatan oranye dihapus       -> Ringkasan Bentrok / Peringatan SKS jadi atribut biasa
+  FE-10/FE-14 kotak oranye 'khusus dosen/admin' -> toast lalu kembali ke beranda
   FE-1  tabel pilih kelas manual dibuang          -> SelectionField multi hasil generator
   FE-9  RingkasanIRS/DaftarKelasIRS dibuang       -> Details hasil generator saja
 """
@@ -57,7 +58,7 @@ def salin(daftar):
 
 
 # FE-4 (useAkun), FE-11 (tampilan)
-salin(['commons/hooks/useAkun.js', 'commons/utils/tampilan.js'])
+salin(['commons/hooks/useAkun.js', 'commons/utils/tampilan.js', 'commons/components/TolakAkses.jsx'])
 
 # FE-4: nama akun di navbar (Navbar ada di src/commons, tidak ada elemen IFML untuk navbar)
 NAV = 'commons/components/Navigation/Navbar.jsx'
@@ -163,7 +164,7 @@ ubah('tagihan/containers/DetailTagihanPage.jsx', '<DetailTagihan {...{ data : { 
      '<DetailTagihan {...{ data : { ...rapikan(detailTagihan, true) }}} />')
 
 # FE-10: halaman persetujuan khusus dosen (Viewpoint butuh role/permission dosen di seed, belum ada)
-KHUSUS_DOSEN = '<div role="alert" className="alert alert-warning">Halaman persetujuan IRS hanya untuk dosen pembimbing akademik.</div>'
+KHUSUS_DOSEN = '<TolakAkses pesan="Halaman persetujuan IRS hanya untuk dosen pembimbing akademik." />'
 
 
 def khusus_dosen(rel, state, pola):
@@ -171,6 +172,7 @@ def khusus_dosen(rel, state, pola):
     if 'khususDosen' in s:
         return
     assert s.count(state) == 1, (rel, state)
+    s = s.replace("import useAkun from '@/commons/hooks/useAkun'", "import useAkun from '@/commons/hooks/useAkun'\nimport TolakAkses from '@/commons/components/TolakAkses'", 1)
     s = s.replace(state, state + '\nconst akun = useAkun()\nconst khususDosen = akun?.peran === "DOSEN"')
     m = re.search(pola, s, flags=re.S)
     assert m, rel
